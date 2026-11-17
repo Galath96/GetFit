@@ -187,3 +187,28 @@ def test_login_rate_limit(client):
         ).status_code
         == 429
     )
+
+
+def test_pages_reference_versioned_styles_and_scripts(client):
+    import re
+
+    page = client.get("/")
+    for name in ["app.css", "app.js", "favicon.svg"]:
+        match = re.search(r"/static/" + re.escape(name) + r"\?v=[a-f0-9]{16}", page.text)
+        assert match, name
+        response = client.get(match.group())
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-cache"
+    assert page.headers["cache-control"] == "no-store"
+
+
+def test_asset_address_changes_when_file_content_changes(tmp_path, monkeypatch):
+    from getfit.web import context
+
+    (tmp_path / "static").mkdir()
+    path = tmp_path / "static" / "app.css"
+    path.write_text("body{background:#101422}")
+    monkeypatch.setattr(context, "ROOT", tmp_path)
+    old_url = context.asset_url("app.css")
+    path.write_text("body{background:#FFFFFF}")
+    assert context.asset_url("app.css") != old_url

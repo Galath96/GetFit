@@ -31,3 +31,7 @@ O propunere devine inutilizabilă dacă versiunea, profilul sau dovezile relevan
 Migrarea `0001 → 0002` adaugă programe, pointerul programului curent, versiuni, sesiuni detaliate, feedback și propuneri. Tabelele vechi nu sunt șterse. Ștergerea unui plan salvat păstrează programele începute din el și istoricul; ștergerea explicită a unei sesiuni din jurnal elimină și detaliile sale. Exporturile JSON/CSV mai vechi rămân disponibile prin rutele de compatibilitate.
 
 Launcherul Windows necesită Python 3.12, verifică importurile și arhivează un mediu virtual defect înainte de refacere. Execuția nativă a fișierului BAT necesită Windows; verificările automate ale aplicației sunt executate în Linux/Python 3.12 și Chromium.
+
+## Corecție de afișare — 17 noiembrie 2026
+
+La actualizarea unei instalări vechi, browserul putea combina HTML-ul nou cu CSS-ul vechi păstrat în cache. Adresele resurselor includ acum o versiune calculată din conținut; serverul solicită revalidarea resurselor statice. Pentru o instalare făcută înainte de această corecție, Ctrl+F5 forțează recitirea fișierelor.

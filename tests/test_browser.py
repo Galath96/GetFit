@@ -6,7 +6,9 @@ import socket
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
@@ -58,6 +60,10 @@ def test_browser_consumer_flow(tmp_path, monkeypatch):
                 page.get_by_label("Confirmă parola", exact=True).fill("Browser-password-2026")
                 page.get_by_role("button", name="Creează cont").click()
                 page.wait_for_url("**/profile")
+                weekday = datetime.now(ZoneInfo("Europe/Chisinau")).weekday()
+                chosen_days = {weekday, (weekday + 2) % 7, (weekday + 4) % 7}
+                for day in range(7):
+                    page.locator(f'input[name="days"][value="{day}"]').set_checked(day in chosen_days)
                 page.get_by_role("button", name="Salvează și continuă").click()
                 page.wait_for_url("**/generate")
                 page.get_by_role("button", name="Generează cele 3 programe").click()
@@ -108,3 +114,64 @@ def test_browser_consumer_flow(tmp_path, monkeypatch):
             except subprocess.TimeoutExpired:
                 server.kill()
                 server.wait(timeout=5)
+
+
+def test_cached_dark_styles_do_not_override_updated_light_interface(client):
+    """Reproduce an old, fresh-in-cache /static/app.css on the same origin."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    executable = shutil.which("chromium") or shutil.which("google-chrome")
+    if not executable:
+        pytest.skip("Chromium nu este disponibil.")
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            if self.path == "/old-installation":
+                data = b'<html><head><link rel="stylesheet" href="/static/app.css"></head><body>Old app</body></html>'
+                content_type = "text/html"
+                cache = "no-store"
+            elif self.path == "/static/app.css":
+                data = b"body{background:#101422;color:white}"
+                content_type = "text/css"
+                cache = "public,max-age=31536000,immutable"
+            else:
+                response = client.get(self.path)
+                data = response.content
+                content_type = response.headers.get("content-type", "text/plain")
+                cache = response.headers.get("cache-control", "no-cache")
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", cache)
+            self.end_headers()
+            self.wfile.write(data)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(
+                executable_path=executable, headless=True, args=["--no-sandbox"]
+            )
+            page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            base = f"http://127.0.0.1:{server.server_address[1]}"
+            page.goto(base + "/old-installation")
+            assert (
+                page.locator("body").evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(16, 20, 34)"
+            )
+            page.goto(base + "/")
+            assert (
+                page.locator("body").evaluate("e => getComputedStyle(e).backgroundColor")
+                == "rgb(255, 255, 255)"
+            )
+            assert page.locator(".site-header").evaluate("e => getComputedStyle(e).display") == "flex"
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)

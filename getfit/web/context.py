@@ -28,7 +28,18 @@ from getfit.services import ALGORITHM_NAMES
 ROOT = Path(__file__).resolve().parents[1]
 PASSWORDS = PasswordHasher()
 TEMPLATES = Jinja2Templates(directory=str(ROOT / "templates"))
+
+
+def asset_url(name: str) -> str:
+    """Content versions keep cached assets from an older installation separate."""
+    if name not in {"app.css", "app.js", "favicon.svg"}:
+        raise ValueError("Resursă statică necunoscută.")
+    version = hashlib.sha256((ROOT / "static" / name).read_bytes()).hexdigest()[:16]
+    return f"/static/{name}?v={version}"
+
+
 TEMPLATES.env.globals.update(
+    asset_url=asset_url,
     days=DAYS,
     goals=GOALS,
     environments=ENVIRONMENTS,

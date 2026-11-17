@@ -347,7 +347,7 @@ def test_recommendation_is_shown_automatically_after_relevant_workouts(account):
 
 
 def test_optional_recommendation_never_discards_last_week_log(account):
-    pid = make_program(account, started_days_ago=49)
+    pid = make_program(account, started_days_ago=55)
     response = record(account, pid, week=8, weekday=0)
     assert response.status_code == 200
     with account.app.state.sessions() as db:

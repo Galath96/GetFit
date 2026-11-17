@@ -56,6 +56,8 @@ def create_app(database_url: str | None = None, use_processes: bool = True) -> F
     @app.middleware("http")
     async def headers(request, call_next):
         response = await call_next(request)
+        if request.url.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-cache"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "same-origin"
