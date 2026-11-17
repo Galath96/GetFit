@@ -1,0 +1,2 @@
+# Păstrăm textele licențelor terțe exact cum sunt distribuite upstream.
+device/web/licenses/* -text -whitespace

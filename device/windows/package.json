@@ -1,0 +1,8 @@
+{
+  "name": "getfit-device",
+  "version": "1.0.0",
+  "description": "GetFit — programe și alimentație pe dispozitiv",
+  "main": "main.cjs",
+  "author": "GetFit",
+  "license": "UNLICENSED"
+}

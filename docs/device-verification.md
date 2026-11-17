@@ -1,0 +1,17 @@
+# Verificarea aplicației de dispozitiv — 17 noiembrie 2026
+
+- `pytest -q`: **98 passed**, 0 failed, 0 skipped, 88,35 s. Un avertisment existent Starlette/httpx, fără eroare de test.
+- `node --test device/tests/nutrition.test.mjs`: **3 passed**, 0 failed.
+- `ruff check` și `ruff format --check`, inclusiv `device/`: reușite, 51 de fișiere Python.
+- Chromium cu rețeaua dezactivată, active locale interceptate la originea HTTPS Android: motor Pyodide/Pydantic real, trei programe, alegerea programului, schimbarea săptămânii, înregistrarea seriilor, greutatea corporală și graficul, trei meniuri, 21 de mese, înlocuirea unui preparat, fotografie și rețetă integrală, schimbare PIN, PIN vechi respins, reîncărcare cu persistență, export/import și maximum patru profiluri. Zero cereri către servicii externe și zero erori JavaScript în acest test.
+- Testele Python verifică respectarea restricțiilor, recomandările după dovezi repetate, acceptarea explicită, păstrarea săptămânilor trecute și a prescripțiilor, respingerea propunerilor expirate și a jurnalelor duplicate.
+- Toate cele 78 de rețete au fotografie JPEG locală, ingrediente, preparare completă, calorii și timp preluate din DOCX. Testele de alimentație acoperă cele 9 combinații obiectiv/stil alimentar, excluderi, alternative, pool insuficient și legătura cu zilele/versiunea programului.
+- Exportul vechi citește o bază SQLite în WAL, nu modifică fișierul original și nu exportă hash-uri de parole sau sesiuni.
+- APK construit cu SDK 35/build-tools 35.0.0, verificat cu `apksigner`: schemele v2 și v3 valide, un semnatar. `aapt dump badging`: pachet `ro.getfit.app`, versiune 1.0.0, min SDK 26, target SDK 35, activitate de lansare validă. Nu conține permisiunea INTERNET.
+- Windows: runtime Electron x64 original verificat prin SHA-256, surse și runtime Python/WASM incluse în `resources/app/web`; executabilul are antet PE valid. Este pachet portabil, fără semnătură comercială de editor.
+- Instalatorul text (~179 KB) a fost testat cu documentul original, runtime-urile oficiale deja verificate și extragere completă Windows. Cele 107 active sunt verificate SHA-256. APK-ul reconstruit este identic octet cu octet cu APK-ul semnat în cloud; cheia privată nu se livrează. Testul de reconstrucție este inclus în cele 98 de teste.
+- Inspecție vizuală la 1440 px și 390 px: versiune luminoasă și întunecată, navigare laterală/pe telefon, buton de temă lângă GetFit. La 390 px nu există depășire orizontală.
+
+Mediul de lucru este Linux: APK-ul nu a fost executat pe un telefon fizic, iar executabilul Windows nu a fost lansat nativ. Instalarea, selectarea fișierelor și integrarea cu sistemul de operare trebuie probate și pe dispozitivele utilizatorului. Nu s-a publicat nimic în GitHub, Play Store sau pe un server.
+
+Capturile și pachetele binare se păstrează în workspace/dist, nu în Git. Cheia Android este privată, în cache-ul local de construire; trebuie păstrată pentru semnarea actualizărilor.

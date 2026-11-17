@@ -1,0 +1,21 @@
+GetFit folosește următoarele componente nemodificate:
+
+Pyodide 314.0.8 — MPL 2.0
+Surse: https://github.com/pyodide/pyodide
+Pachetul exact: https://registry.npmjs.org/pyodide/-/pyodide-314.0.8.tgz
+
+CPython 3.14.2 — Python Software Foundation License
+Surse: https://github.com/python/cpython/tree/v3.14.2
+
+Pydantic 2.12.5 și pydantic-core 2.41.5 — MIT
+Surse: https://github.com/pydantic/pydantic și https://github.com/pydantic/pydantic-core
+
+annotated-types 0.7.0 — MIT
+typing-inspection 0.4.2 — MIT
+typing-extensions 4.15.0 — PSF License
+Licențele din pachetele wheel originale sunt alăturate.
+
+Windows: Electron 42.0.0 — MIT; LICENSE și LICENSES.chromium.html sunt incluse în folderul executabilului.
+Surse: https://github.com/electron/electron/tree/v42.0.0
+
+Fotografiile și rețetele au fost furnizate de proprietarul proiectului în Retete_fitness.docx.

@@ -2,7 +2,11 @@
 
 Programe personalizate de antrenament, în română, cu trei variante la alegere, un ciclu de 8 săptămâni și jurnal pe exerciții.
 
-## Pornire pe Windows
+## Aplicația locală Windows și Android
+
+Noua aplicație este în `device/`: maximum 4 profiluri cu PIN, funcționare offline fără server, alimentație din 78 de rețete, temă de noapte și animații. Instrucțiunile de construire, instalare și transfer al datelor sunt în [device/README.md](device/README.md). Versiunea web de mai jos este păstrată pentru compatibilitate și pentru istoricul SQLite.
+
+## Pornire pe Windows — versiunea web existentă
 
 1. Instalează Python **3.12**, cu opțiunea de adăugare în PATH.
 2. Extrage proiectul într-un folder și deschide **porneste.bat**. Prima instalare necesită Internet.
@@ -56,4 +60,4 @@ Testul de browser folosește Chromium instalat în sistem și o bază temporară
 
 SA, TS și ACO rămân în backend. Interfața obișnuită nu afișează numele lor, parametri, scoruri, măsurători de execuție sau curbe de căutare. Comanda tehnică `python -m scripts.run_benchmarks` și documentația inițială din `docs/` sunt păstrate separat pentru dezvoltare și analiză.
 
-Engleza și aplicația mobilă nativă sunt etape viitoare. Versiunea web este adaptată și pentru telefon. Detaliile actualizării și acoperirea cerințelor sunt în `docs/consumer-release.md`.
+Engleza rămâne o etapă viitoare. Versiunea de dispozitiv pentru Android și Windows este documentată în `device/README.md`. Detaliile actualizării și acoperirea cerințelor sunt în `docs/consumer-release.md`.

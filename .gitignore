@@ -12,3 +12,7 @@ build/
 dist/
 playwright-report/
 test-results/
+
+# Cheile de semnare ale aplicației nu se distribuie cu sursele.
+*.keystore
+*.jks

@@ -1,0 +1,69 @@
+# GetFit pe dispozitiv
+
+Aplicație în română pentru Windows x64 și Android 8+, cu planuri de 8 săptămâni, jurnal, recomandări explicite și alimentație. Aceleași fișiere HTML/CSS/JS rulează în Electron pe Windows și în Android System WebView pe telefon. Nu există server HTTP în aplicație și nu se instalează Python pe telefon.
+
+## Ce conține
+
+- Maximum 4 profiluri locale, fiecare cu PIN de 6 cifre; schimbarea profilului blochează sesiunea precedentă. Datele sunt criptate AES-GCM, cheia fiind derivată din PIN cu PBKDF2-SHA256, 310.000 iterații. Numele profilului rămâne vizibil pe ecranul de alegere.
+- Trei programe diferite cu același obiectiv și orar. Algoritmii și validările din `getfit/` se execută în Python WebAssembly, într-un worker; nu sunt înlocuite cu rezultate predefinite. Măsurarea RSS/tracemalloc se omite în această versiune, fără a schimba căutarea.
+- Jurnal pe serii, repetări/secunde, greutate externă și dificultate; greutate corporală opțională. Feedback săptămânal. Ajustările au nevoie de dovezi repetate și se aplică numai după acceptare, în săptămâni viitoare. Se păstrează prescripțiile originale și versiunile anterioare.
+- 78 de rețete și fotografii din `Retete_fitness.docx`. Ingrediente și preparare complete. Trei propuneri de meniu, fiecare cu 7 zile × 3 mese. Alegerea unui meniu îl salvează, iar fiecare înlocuire păstrează o copie a meniului anterior.
+- Preferințe alimentare: obiectiv, general/vegan/fără lactoză, termeni de ingrediente excluse, reper caloric opțional. Programul ales determină zilele de antrenament; prânzul preferă preparate mai consistente în acele zile. Nu se estimează calorii arse sau necesar personal din numele exercițiilor. Fiecare preparat folosește o porție din document; totalul real și diferența față de reper sunt afișate. Nu sunt inventate valori pentru proteine, grăsimi sau carbohidrați.
+- Temă luminoasă implicită, buton de noapte imediat după GetFit, tranziții pentru navigare și săptămâni; respectă `prefers-reduced-motion`.
+- Export/import criptat `.getfit`; importul creează un profil separat și respectă limita de 4. Nu există sincronizare automată între dispozitive. PIN-ul vechilor copii nu se schimbă când este schimbat PIN-ul curent. Nu există recuperare online a PIN-ului.
+
+PIN-ul are entropie limitată; criptarea și temporizarea încercărilor nu înlocuiesc blocarea sistemului de operare pentru protejarea unui dispozitiv pierdut. Sesiunea se blochează după 15 minute de inactivitate. Copiile trebuie păstrate periodic, separat de dispozitiv.
+
+## Construire
+
+Din rădăcina proiectului, cu acces Internet pentru runtime-uri:
+
+```bash
+python device/tools/prepare.py
+python device/tools/package.py --windows --android
+python device/tools/build_installer.py
+```
+
+`prepare.py` verifică integritatea npm SHA-512 a Pyodide 314.0.8 și SHA-256 al pachetelor Pydantic. `package.py` verifică runtime-ul Electron 42.0.0 cu lista oficială SHA-256 și SDK-ul Android cu metadatele HTTPS oficiale. Activele finale sunt inventariate SHA-256. Cache-ul și cheia de semnare rămân în `.getfit-build` în afara checkout-ului; nu se comit în Git.
+
+Android se construiește pe Linux cu Java JDK (compiler module), SDK 35 și build-tools 35.0.0. Cheia locală de instalare este creată la prima construire. Păstrează privat keystore-ul pentru actualizări compatibile; variabilele `GETFIT_KEYSTORE` și `GETFIT_KEYSTORE_PASSWORD` permit cheia proprie. Pachetul nu este publicat în Play Store și nu are permisiunea INTERNET. Un Android System WebView actualizat este necesar pentru WebAssembly, module workers, WebCrypto și IndexedDB.
+
+Rezultate în `dist/device/`: `GetFit-Windows.zip`, folderul cu `GetFit.exe`, `GetFit-Android.apk`, `SHA256SUMS.txt`, activele `web/`. Windows nu are încă semnătură comercială de editor. Android are semnătură APK v2/v3 de construire locală. Nu se publică nimic automat.
+
+Pentru reimportarea documentului sursă:
+
+```bash
+python device/tools/prepare.py --recipes /cale/Retete_fitness.docx
+```
+
+## Instalare când descărcarea ZIP nu merge
+
+`build_installer.py` generează în workspace `instaleaza_getfit_aplicatie.py` și copia `.txt`, pentru deschidere/copiere din interfața chatului. Pe Windows, pune documentul `Retete_fitness.docx` lângă script și rulează:
+
+```powershell
+python .\instaleaza_getfit_aplicatie.py
+```
+
+Este suficient Python 3.12+ pentru instalator; nu instalează pachete pip. Prima pregătire descarcă runtime-urile oficiale, verifică fotografiile din document, reconstruiește exact APK-ul deja semnat și verifică hash-ul complet. Cheia de semnare nu este inclusă. Deschide apoi `GetFit-Windows/GetFit.exe`; copiază APK-ul rezultat pe telefon și instalează-l. Utilizarea aplicațiilor este offline după această pregătire.
+
+Instalatorul creează un folder nou, nu înlocuiește versiunea Python/web și nu modifică `var/getfit.db`. Opțiuni: `--recipes "cale.docx"`, `--output "folder-nou"`, `--no-start`, `--prepare-only` (active și APK, fără runtime Windows).
+
+## Transfer din baza veche
+
+```powershell
+python device\tools\export_legacy.py "E:\cale\GetFit-instalat\var\getfit.db" "profiluri-vechi.json"
+```
+
+În aplicație: „Importă din versiunea veche”, alege exportul, e-mailul contului și un PIN nou. Exportul folosește o copie SQLite consistentă, inclusiv WAL, deschisă numai pentru citire; nu exportă parole sau sesiuni. Jurnalele fără detalii pe exerciții se păstrează distinct, fără a inventa serii. Exportul intermediar JSON este necriptat și rămâne local.
+
+## Verificare
+
+```bash
+python device/tools/prepare.py
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check getfit scripts migrations tests device
+.venv/bin/ruff format --check getfit scripts migrations tests device
+node --test device/tests/nutrition.test.mjs
+```
+
+Testul de browser livrează activele din memorie la aceeași origine HTTPS folosită de Android, cu rețeaua dezactivată. El verifică motorul WebAssembly real, jurnalul, rețetele, PIN-ul, persistența, criptarea și copiile. Acest test nu înlocuiește proba APK-ului pe telefon sau a executabilului pe Windows; mediul de construire este Linux.
