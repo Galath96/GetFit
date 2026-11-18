@@ -1,3 +1,4 @@
+import { themeIcon, createMobileMenu } from "./appearance.mjs";
 import * as store from "./storage.mjs";
 import {
   buildMenu,
@@ -132,16 +133,24 @@ function header() {
   const s = store.current();
   $("#profile-button").textContent = s ? s.row.name + " · Profil" : "Profiluri";
 }
+const mobileNavigation = createMobileMenu();
+window.GetFitNavigation = { closeIfOpen: () => mobileNavigation.close() };
 function theme(value) {
   document.documentElement.dataset.theme = value;
   localStorage.setItem("getfit-theme", value);
-  $("#theme").textContent = value === "dark" ? "☀" : "☾";
+  $("#theme").innerHTML = themeIcon(value);
+  $("#theme").dataset.themeIcon = value;
   $("#theme").setAttribute(
     "aria-label",
-    value === "dark" ? "Activează tema luminoasă" : "Activează tema întunecată",
+    value === "dark"
+      ? "Tema întunecată. Activează tema luminoasă"
+      : "Tema luminoasă. Activează tema întunecată",
   );
-  document.querySelector("meta[name=theme-color]").content =
-    value === "dark" ? "#101422" : "#A8DCE7";
+  $("#theme").title =
+    value === "dark"
+      ? "Tema întunecată · Schimbă în tema luminoasă"
+      : "Tema luminoasă · Schimbă în tema întunecată";
+  document.querySelector("meta[name=theme-color]").content = "#101422";
 }
 theme(localStorage.getItem("getfit-theme") || "light");
 $("#theme").onclick = async () => {
@@ -158,16 +167,6 @@ $("#theme").onclick = async () => {
       toast(errorText(e));
     }
   }
-};
-$("#navigation").addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    $("#navigation").classList.remove("open");
-    $("#menu-toggle").setAttribute("aria-expanded", "false");
-  }
-});
-$("#menu-toggle").onclick = () => {
-  const open = $("#navigation").classList.toggle("open");
-  $("#menu-toggle").setAttribute("aria-expanded", String(open));
 };
 $("#profile-button").onclick = () => {
   if (busy) return toast("Așteaptă finalizarea operației.");
@@ -537,8 +536,7 @@ function settings() {
 async function render() {
   const token = ++routeToken;
   header();
-  $("#navigation").classList.remove("open");
-  $("#menu-toggle").setAttribute("aria-expanded", "false");
+  mobileNavigation.close();
   const route = location.hash.slice(1) || "home";
   $("#navigation").innerHTML = navItems
     .map(
@@ -546,6 +544,7 @@ async function render() {
         `<a href="#${id}" class="${route.split("/")[0] === id ? "active" : ""}"><span>${name}</span></a>`,
     )
     .join("");
+  mobileNavigation.updateLinks($("#navigation").innerHTML);
   if (!data()) {
     await profileScreen();
     return;

@@ -20,7 +20,13 @@ PIN-ul are entropie limitată; criptarea și temporizarea încercărilor nu înl
 
 Android folosește pictograma adaptivă din `res/mipmap-anydpi-v26/ic_launcher.xml`, cu cele două linii bleu pe alb. Windows include `web/app.ico` în fereastră și în resursele PE ale `GetFit.exe`, în toate dimensiunile originale. `windows_icon.py` înlocuiește resursele în spațiul alocat, păstrează structura executabilului și nu prezintă o semnătură de editor pentru binarul modificat. Instalatorul aplică aceeași pictogramă după verificarea runtime-ului oficial. Nu rămâne sigla implicită Electron.
 
-Versiunea 1.0.1 păstrează identitatea aplicației, originea IndexedDB și cheia Android a construirii precedente, pentru a permite actualizarea cu păstrarea datelor.
+Versiunea 1.0.2 păstrează identitatea aplicației, originea IndexedDB și cheia Android a construirii precedente, pentru a permite actualizarea cu păstrarea datelor.
+
+## Navigarea pe telefon și tema
+
+Butonul „Meniu” deschide un panou din dreapta. Pagina rămâne pe loc, cu fundal întunecat ușor și blur. Panoul are animații de intrare/ieșire și se închide prin X, alegerea opțiunii, atingerea fundalului, Escape sau Back pe Android. Preferința de mișcare redusă elimină animațiile. Desktopul păstrează navigarea în antet.
+
+Pictogramele soare/lună cu stele reprezintă tema activă; sunt SVG, fără emoji. Barele Android de sus/jos sunt închise (`#101422`) cu simboluri albe în ambele teme. Fundalul rădăcinii și setările de contrast țin cont și de comportamentul edge-to-edge din Android 15.
 
 ## Construire
 

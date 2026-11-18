@@ -6,6 +6,9 @@ import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -27,10 +30,12 @@ public final class MainActivity extends Activity {
     private String backup;
     private static final String ORIGIN="https://appassets.androidplatform.net";
     private static final int IMPORT=10, EXPORT=11;
+    private static final int SYSTEM_BAR_COLOR=0xff101422;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        configureSystemBars();
         FrameLayout root=new FrameLayout(this);
-        root.setBackgroundColor(0xffffffff);
+        root.setBackgroundColor(SYSTEM_BAR_COLOR);
         root.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});
         web=new WebView(this);
         web.setBackgroundColor(0xffffffff);
@@ -79,6 +84,16 @@ public final class MainActivity extends Activity {
         if(request==IMPORT&&chooser!=null){chooser.onReceiveValue(result==RESULT_OK&&data!=null?new Uri[]{data.getData()}:null);chooser=null;}
         if(request==EXPORT){if(result==RESULT_OK&&data!=null&&backup!=null){try(OutputStream output=getContentResolver().openOutputStream(data.getData())){output.write(backup.getBytes(StandardCharsets.UTF_8));notice("Copia de siguranță a fost salvată.");}catch(Exception error){notice("Nu am putut salva copia. Încearcă alt folder.");}}backup=null;}
     }
-    @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
+    private void configureSystemBars(){
+        getWindow().setStatusBarColor(SYSTEM_BAR_COLOR);
+        getWindow().setNavigationBarColor(SYSTEM_BAR_COLOR);
+        View decor=getWindow().getDecorView();
+        decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
+        if(Build.VERSION.SDK_INT>=29){getWindow().setNavigationBarContrastEnforced(false);getWindow().setStatusBarContrastEnforced(false);}
+        if(Build.VERSION.SDK_INT>=30){WindowInsetsController controller=getWindow().getInsetsController();if(controller!=null)controller.setSystemBarsAppearance(0,WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);}
+    }
+    @Override protected void onResume(){super.onResume();configureSystemBars();}
+    private void navigateBack(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
+    @Override public void onBackPressed(){web.evaluateJavascript("Boolean(window.GetFitNavigation && window.GetFitNavigation.closeIfOpen())",value->{if(!"true".equals(value))navigateBack();});}
     @Override protected void onDestroy(){if(chooser!=null)chooser.onReceiveValue(null);web.removeJavascriptInterface("GetFitAndroid");web.destroy();super.onDestroy();}
 }

@@ -1,5 +1,15 @@
 # Verificarea aplicației de dispozitiv
 
+## 18 noiembrie 2026 — panou mobil, tema activă și barele Android
+
+- `pytest -q`: **103 passed**, 0 failed, 0 skipped, 95,76 s. După alinierea finală a opțiunilor meniului, cele două teste de aspect mobil și reconstrucția APK au fost repetate: **3 passed**. Cele 3 teste Node de alimentație și verificările Ruff au trecut.
+- „Meniu” nu mai are simbol hamburger. Opțiunile apar într-un dialog modal ancorat la dreapta, cu animații de intrare și ieșire, fundal întunecat ușor și blur. Pagina nu se deplasează.
+- Închiderea este verificată prin X, click pe fundal, Escape, alegerea unei opțiuni, repetarea opțiunii curente, helperul pentru Back nativ și redimensionarea la desktop. Preferința de mișcare redusă închide imediat. Focusul revine la butonul de meniu.
+- Pictograme SVG pentru tema activă: soare în tema luminoasă și lună cu stele în tema întunecată; fără emoji. Starea, aria-label și persistența după reîncărcare sunt verificate.
+- Android configurează barele sistemului și fundalul rădăcinii cu `#101422`, iconografie albă și controlul contrastului. Setările sunt reaplicate la revenirea în aplicație și acoperă fundalul pentru edge-to-edge. Resursele APK compilate confirmă culorile și cele două atribute windowLight false. Aspectul real al barelor sistemului necesită verificarea pe un telefon; mediul este Linux.
+- APK 1.0.2 / versionCode 3 construit și verificat cu apksigner (v2/v3). Identitatea, originea datelor și cheia de semnare au fost păstrate.
+- Instalatorul text verifică 112 active și produce APK și EXE identice cu pachetele construite, inclusiv pictograma Windows. Capturi mobile pentru ambele teme și meniul deschis sunt în workspace/artifacts. Nu s-a publicat nimic automat.
+
 ## 18 noiembrie 2026 — designul aprobat și pictogramele native
 
 - `pytest -q`: **101 passed**, 0 failed, 0 skipped, 78,83 s. Cele 3 teste Node pentru alimentație au trecut. Verificările Ruff au trecut.

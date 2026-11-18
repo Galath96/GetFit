@@ -154,6 +154,9 @@ def install(payload_bytes, output, document, no_start=False, prepare_only=False)
             encoding="utf8",
         )
         if not no_start and not prepare_only and os.name == "nt":
+            print(
+                "Dacă GetFit este deja deschis, închide versiunea veche și pornește GetFit.exe din folderul nou."
+            )
             subprocess.Popen([str(output / "GetFit-Windows" / "GetFit.exe")], cwd=output / "GetFit-Windows")
     print("\nGata. Folderul aplicației:", output, flush=True)
     print("Versiunea veche și baza sa de date au rămas la locul lor.")
