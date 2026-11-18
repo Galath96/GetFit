@@ -39,7 +39,7 @@ def windows():
     app = target / "resources" / "app"
     app.mkdir(parents=True, exist_ok=True)
     shutil.copytree(OUT, app / "web", dirs_exist_ok=True)
-    for name in ["main.cjs", "package.json"]:
+    for name in ["main.cjs", "startup.cjs", "package.json"]:
         shutil.copyfile(DEVICE / "windows" / name, app / name)
     (target / "CITESTE.txt").write_text(
         "GETFIT\n\nDeschide GetFit.exe. Nu necesită Python sau Internet.\nProfilurile sunt păstrate în datele utilizatorului Windows.\nExportă periodic o copie din Preferințe.\n\nAplicația portabilă nu are încă o semnătură comercială Windows.\nNu este necesar să dezactivezi antivirusul sau SmartScreen.\n",

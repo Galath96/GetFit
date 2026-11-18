@@ -28,6 +28,20 @@ Butonul „Meniu” deschide un panou din dreapta. Pagina rămâne pe loc, cu fu
 
 Pictogramele soare/lună cu stele reprezintă tema activă; sunt SVG, fără emoji. Barele Android de sus/jos sunt închise (`#101422`) cu simboluri albe în ambele teme. Fundalul rădăcinii și setările de contrast țin cont și de comportamentul edge-to-edge din Android 15.
 
+## Repararea cache-ului pe Windows
+
+Windows 1.0.3 oprește complet pornirea unei a doua instanțe înainte de inițializarea Chromium. Pentru aplicația offline, cache-ul HTTP pe disc și cache-ul shaderelor GPU sunt dezactivate prin comutatoare Electron/Chromium aplicate înainte de `whenReady`. Locațiile `userData` și `sessionData`, IndexedDB și profilurile nu se schimbă; accelerarea grafică rămâne disponibilă.
+
+Pentru o instalare existentă nu este necesară descărcarea completă. `python device/tools/build_windows_repair.py` generează în workspace scriptul mic `repara_cache_getfit.py` și copia `.txt`. Pune-l în folderul aplicației sau în folderul părinte, închide GetFit și rulează:
+
+```powershell
+python .\repara_cache_getfit.py
+```
+
+Poți indica precis folderul executabilului cu `--app "E:\cale\GetFit-Windows"`. Scriptul verifică identitatea aplicației, păstrează copii ale fișierelor de pornire, înlocuiește mai întâi dependența nouă și revine la sursele inițiale dacă înlocuirea e refuzată. Nu accesează sau șterge datele profilurilor ori vechea bază SQLite. După reparare, deschide `GetFit.exe`.
+
+Teste pentru pornirea Windows: `node --test device/tests/windows-startup.test.cjs`. Android rămâne la 1.0.2; această corecție se aplică Windows.
+
 ## Construire
 
 Din rădăcina proiectului, cu acces Internet pentru runtime-uri:

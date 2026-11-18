@@ -79,7 +79,7 @@ def build():
                 and "food" not in file.relative_to(OUT).parts
             ):
                 z.write(file, "app/web/" + str(file.relative_to(OUT)))
-        for name in ["main.cjs", "package.json"]:
+        for name in ["main.cjs", "startup.cjs", "package.json"]:
             z.write(DEVICE / "windows" / name, "app/" + name)
         z.write(DEVICE / "tools/export_legacy.py", "export_legacy.py")
         z.write(DEVICE / "tools/windows_icon.py", "windows_icon.py")

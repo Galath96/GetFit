@@ -1,5 +1,13 @@
 # Verificarea aplicației de dispozitiv
 
+## 18 noiembrie 2026 — pornire Windows și cache blocat
+
+- 4 teste Node verifică comutatoarele înainte de inițializarea sesiunii, păstrarea datelor și execuția punctului real `main.cjs` pentru instanța principală/secundară. Toate au trecut. Cele 3 teste Node de alimentație au trecut.
+- 4 teste Python pentru reparare au trecut: descoperirea instalării, copie a surselor, aplicare repetată, păstrarea profilurilor și executabilului, revenire după `PermissionError` și rularea scriptului livrat într-o cale cu spații.
+- Windows 1.0.3 include `startup.cjs` atât în pachet, cât și în instalator. Aplicația dezactivează cache-urile HTTP și shader GPU pe disc; nu schimbă `userData`/`sessionData` și nu mută IndexedDB. O a doua instanță nu mai continuă inițializarea după `app.quit()`.
+- Scriptul mic de reparare este disponibil separat (~7 KB), cu copie de siguranță a fișierelor de pornire și fără reinstalare, Internet sau dependențe pip.
+- Pachetul Windows și instalatorul complet au fost regenerate. APK-ul Android și activele interfeței nu se schimbă. Testarea nativă pe Windows rămâne de făcut pe dispozitiv; în cloud au fost verificate fluxul de pornire și repararea.
+
 ## 18 noiembrie 2026 — panou mobil, tema activă și barele Android
 
 - `pytest -q`: **103 passed**, 0 failed, 0 skipped, 95,76 s. După alinierea finală a opțiunilor meniului, cele două teste de aspect mobil și reconstrucția APK au fost repetate: **3 passed**. Cele 3 teste Node de alimentație și verificările Ruff au trecut.
