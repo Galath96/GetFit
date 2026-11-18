@@ -159,6 +159,16 @@ $("#theme").onclick = async () => {
     }
   }
 };
+$("#navigation").addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    $("#navigation").classList.remove("open");
+    $("#menu-toggle").setAttribute("aria-expanded", "false");
+  }
+});
+$("#menu-toggle").onclick = () => {
+  const open = $("#navigation").classList.toggle("open");
+  $("#menu-toggle").setAttribute("aria-expanded", String(open));
+};
 $("#profile-button").onclick = () => {
   if (busy) return toast("Așteaptă finalizarea operației.");
   store.lock();
@@ -260,31 +270,40 @@ function unlockForm(id, name) {
   );
   setTimeout(() => dialog.querySelector("input")?.focus(), 50);
 }
+function calendarArt(marked) {
+  return `<div class="calendar-art" aria-hidden="true"><div class="calendar-rings"><i></i><i></i><i></i><i></i></div><div class="calendar-top">Săptămâna ta</div><div class="calendar-cells">${["L", "Ma", "Mi", "J", "V", "S", "D"].map((n) => `<span>${n}</span>`).join("")}${Array.from({ length: 14 }, (_, i) => `<i class="${marked.includes(i % 7) ? "filled" : ""}">${marked.includes(i % 7) ? "━" : ""}</i>`).join("")}</div><span class="calendar-note">Un pas înainte, în fiecare săptămână.</span></div>`;
+}
 function home() {
-  const d = data(),
-    p = active(),
-    logs = d.programs.flatMap((p) => p.logs),
-    next = p
-      ? p.weeks
-          .flatMap((w, i) =>
-            w.plan.days.map((day) => ({
-              date: dateFor(p, i + 1, day.weekday),
-              week: i + 1,
-              day,
-            })),
-          )
-          .filter(
-            (t) =>
-              t.date >= today() &&
-              !p.logs.some(
-                (l) => l.week === t.week && l.weekday === t.day.weekday,
-              ),
-          )
-          .sort((a, b) => a.date.localeCompare(b.date))[0]
-      : null;
-  page(
-    `${head("Bună, " + escape(store.current().row.name) + " 👋", "Fă loc pentru mișcare, puțin câte puțin.", `<a href="#settings" class="ghost">Preferințe</a>`)}<section class="hero"><div><div class="eyebrow">ANTRENAMENTE CARE ȚIN PASUL CU TINE</div><h1>${p ? "Consecvența începe<br>cu următorul pas." : "Un plan pentru tine.<br>Un ritm al tău."}</h1><p>${p ? "Programul este pregătit. Înregistrează fiecare antrenament și decide tu când accepți o ajustare." : "Trei variante, același obiectiv. Alege programul de 8 săptămâni și construiește-ți rutina."}</p><a class="button" href="${p ? "#plans" : "#generate"}">${p ? "Vezi programul meu" : "Construiește-mi programul"} →</a></div><div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="weekly-card"><span class="eyebrow">SĂPTĂMÂNA TA</span><br><strong>${p ? "Ai un plan. E rândul tău." : "Mai multă energie."}</strong><div class="week-dots">${["L", "Ma", "Mi", "J", "V", "S", "D"].map((n, i) => `<span class="${(p ? p.weeks[Math.min(7, currentWeek(p) - 1)].plan.days.map((d) => d.weekday) : [0, 2, 4]).includes(i) ? "filled" : ""}">${n}</span>`).join("")}</div><div class="hero-foot">Un pas înainte, în fiecare săptămână.</div></div></div></section><div class="grid stats"><div class="card"><span class="stat-icon">↗</span><strong>${logs.length}</strong><p>Antrenamente înregistrate</p></div><div class="card"><span class="stat-icon">◷</span><strong>${p ? Math.min(8, currentWeek(p)) + "/8" : "8"}</strong><p>${p ? "Săptămâna programului" : "Săptămâni pentru consecvență"}</p></div><div class="card"><span class="stat-icon">♡</span><strong>${d.menu ? "21" : "78"}</strong><p>${d.menu ? "Mese în meniul ales" : "Rețete cu fotografii"}</p></div></div><div class="grid two"><div class="card"><div class="eyebrow">URMĂTORUL ANTRENAMENT</div><h2>${next ? catalog.days[next.day.weekday] + " · " + formatDate(next.date) : p ? "Ai ajuns la finalul programului" : "Începe cu un program"}</h2><p class="muted">${next ? next.day.items.length + " exerciții, cu încălzire inclusă." : p ? "Păstrează jurnalul și alege un program nou când ești pregătit." : "Spune-ne obiectivul, zilele disponibile și echipamentul."}</p><a href="${p ? "#plans" : "#generate"}" class="ghost">${p ? "Deschide programul" : "Alege obiectivul"} →</a></div><div class="card"><div class="eyebrow">ALIMENTAȚIE ÎN RITMUL TĂU</div><h2>Mai puține decizii la masă.</h2><p class="muted">Alege un meniu de 7 zile. Trei mese pe zi și libertatea de a înlocui orice preparat.</p><a href="#nutrition" class="ghost">Descoperă meniul →</a></div></div>${p?.proposal ? `<div class="notice">Ai o recomandare de ajustare. Citește motivul și decide dacă o accepți. <a href="#plans"><strong>Vezi recomandarea →</strong></a></div>` : ""}`,
-  );
+  const p = active(),
+    profile = data().profile,
+    w = p ? Math.min(8, currentWeek(p)) : 1;
+  const days = p
+      ? [...p.weeks[w - 1].plan.days].sort((a, b) =>
+          dateFor(p, w, a.weekday).localeCompare(dateFor(p, w, b.weekday)),
+        )
+      : [],
+    marked = p
+      ? days.map((d) => d.weekday)
+      : profile.availability.map((d) => d.weekday);
+  const total = p ? p.weeks.reduce((sum, w) => sum + w.plan.days.length, 0) : 0;
+  page(`<section class="hero dashboard-hero"><div><div class="eyebrow">BINE AI REVENIT</div><h1>Mai multă claritate.<br>În ritmul tău.</h1><p>${p ? "Continuă programul ales și notează fiecare antrenament." : "Un program potrivit începe cu obiectivul și timpul tău."}</p><a class="button" href="${p ? "#plans" : "#generate"}">${p ? "Continuă programul" : "Generează un program"} →</a></div>${calendarArt(marked)}</section>
+  <div class="stats-grid"><article class="stat"><span>Obiectivul tău</span><strong>${catalog.goals[profile.goal]}</strong></article><article class="stat"><span>Ritmul săptămânal</span><strong>${profile.frequency} zile</strong></article><article class="stat"><span>Programul meu</span><strong>${p ? "Săptămâna " + w + " / 8" : "Pregătit pentru tine"}</strong></article></div>
+  <div class="dashboard-grid"><section class="card"><div class="section-heading"><h2>${p ? "Programul în curs" : "Planurile mele"}</h2><a href="#plans">Vezi toate →</a></div>${
+    p
+      ? `<p>${p.logs.length} din ${total} antrenamente înregistrate</p><progress max="${total}" value="${p.logs.length}">${p.logs.length}</progress><div class="week-preview">${days
+          .map((day) => {
+            const log = p.logs.find(
+              (l) => l.week === w && l.weekday === day.weekday,
+            );
+            return `<a href="#plans"><strong>${catalog.days[day.weekday]}</strong><small>${day.items.length} exerciții</small><span>${log ? "Înregistrat ✓" : formatDate(dateFor(p, w, day.weekday))}</span></a>`;
+          })
+          .join(
+            "",
+          )}</div><a class="text-link" href="#plans">Vezi programul de 8 săptămâni →</a>`
+      : '<div class="empty compact"><h3>Alege prima ta variantă.</h3><p>Obiectiv, zile și echipament. Restul îl construim împreună.</p><a class="ghost" href="#generate">Generează program →</a></div>'
+  }</section>
+  <section class="card dark-card"><span class="journal-icon" aria-hidden="true">${icon("plans")}</span><h2>Cum a fost antrenamentul?</h2><p>Notează seriile, repetările, greutatea de lucru și dificultatea exercițiilor.</p><a class="button" href="${p ? "#plans" : "#progress"}">${p ? "Înregistrează un antrenament" : "Deschide jurnalul"} →</a></section></div>
+  ${p?.proposal ? '<div class="notice section-title">Ai o recomandare de ajustare. Citește motivul și decide dacă o accepți. <a href="#plans"><strong>Vezi recomandarea →</strong></a></div>' : ""}`);
 }
 function generateForm() {
   const p = data().profile;
@@ -518,11 +537,13 @@ function settings() {
 async function render() {
   const token = ++routeToken;
   header();
+  $("#navigation").classList.remove("open");
+  $("#menu-toggle").setAttribute("aria-expanded", "false");
   const route = location.hash.slice(1) || "home";
   $("#navigation").innerHTML = navItems
     .map(
       ([id, name]) =>
-        `<a href="#${id}" class="${route.split("/")[0] === id ? "active" : ""}">${icon(id)}<span>${name}</span></a>`,
+        `<a href="#${id}" class="${route.split("/")[0] === id ? "active" : ""}"><span>${name}</span></a>`,
     )
     .join("");
   if (!data()) {

@@ -140,7 +140,11 @@ def install(payload_bytes, output, document, no_start=False, prepare_only=False)
         if not prepare_only:
             electron = download(config["windows"]["url"], config["windows"]["sha256"], cache)
             safe_extract(electron, output / "GetFit-Windows")
-            (output / "GetFit-Windows" / "electron.exe").rename(output / "GetFit-Windows" / "GetFit.exe")
+            executable = output / "GetFit-Windows" / "GetFit.exe"
+            (output / "GetFit-Windows" / "electron.exe").rename(executable)
+            icon_tools = {}
+            exec(compile(z.read("windows_icon.py"), "windows_icon.py", "exec"), icon_tools)
+            icon_tools["patch_executable_icon"](executable, web / "app.ico")
             (output / "Porneste GetFit.bat").write_text(
                 '@echo off\r\nstart "GetFit" "%~dp0GetFit-Windows\\GetFit.exe"\r\n', encoding="utf8"
             )

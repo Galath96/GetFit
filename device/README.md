@@ -2,6 +2,8 @@
 
 Aplicație în română pentru Windows x64 și Android 8+, cu planuri de 8 săptămâni, jurnal, recomandări explicite și alimentație. Aceleași fișiere HTML/CSS/JS rulează în Electron pe Windows și în Android System WebView pe telefon. Nu există server HTTP în aplicație și nu se instalează Python pe telefon.
 
+Designul aprobat și regulile de păstrare sunt în [DESIGN.md](DESIGN.md). Antetul rămâne orizontal, fundalul alb și calendarul pe panou bleu. Pictograma conține cele două linii bleu din logo, fără literă sau text.
+
 ## Ce conține
 
 - Maximum 4 profiluri locale, fiecare cu PIN de 6 cifre; schimbarea profilului blochează sesiunea precedentă. Datele sunt criptate AES-GCM, cheia fiind derivată din PIN cu PBKDF2-SHA256, 310.000 iterații. Numele profilului rămâne vizibil pe ecranul de alegere.
@@ -9,10 +11,16 @@ Aplicație în română pentru Windows x64 și Android 8+, cu planuri de 8 săpt
 - Jurnal pe serii, repetări/secunde, greutate externă și dificultate; greutate corporală opțională. Feedback săptămânal. Ajustările au nevoie de dovezi repetate și se aplică numai după acceptare, în săptămâni viitoare. Se păstrează prescripțiile originale și versiunile anterioare.
 - 78 de rețete și fotografii din `Retete_fitness.docx`. Ingrediente și preparare complete. Trei propuneri de meniu, fiecare cu 7 zile × 3 mese. Alegerea unui meniu îl salvează, iar fiecare înlocuire păstrează o copie a meniului anterior.
 - Preferințe alimentare: obiectiv, general/vegan/fără lactoză, termeni de ingrediente excluse, reper caloric opțional. Programul ales determină zilele de antrenament; prânzul preferă preparate mai consistente în acele zile. Nu se estimează calorii arse sau necesar personal din numele exercițiilor. Fiecare preparat folosește o porție din document; totalul real și diferența față de reper sunt afișate. Nu sunt inventate valori pentru proteine, grăsimi sau carbohidrați.
-- Temă luminoasă implicită, buton de noapte imediat după GetFit, tranziții pentru navigare și săptămâni; respectă `prefers-reduced-motion`.
+- Temă luminoasă implicită, designul anterior păstrat, buton de noapte imediat după GetFit, tranziții pentru navigare și săptămâni; respectă `prefers-reduced-motion`.
 - Export/import criptat `.getfit`; importul creează un profil separat și respectă limita de 4. Nu există sincronizare automată între dispozitive. PIN-ul vechilor copii nu se schimbă când este schimbat PIN-ul curent. Nu există recuperare online a PIN-ului.
 
 PIN-ul are entropie limitată; criptarea și temporizarea încercărilor nu înlocuiesc blocarea sistemului de operare pentru protejarea unui dispozitiv pierdut. Sesiunea se blochează după 15 minute de inactivitate. Copiile trebuie păstrate periodic, separat de dispozitiv.
+
+## Pictograme native
+
+Android folosește pictograma adaptivă din `res/mipmap-anydpi-v26/ic_launcher.xml`, cu cele două linii bleu pe alb. Windows include `web/app.ico` în fereastră și în resursele PE ale `GetFit.exe`, în toate dimensiunile originale. `windows_icon.py` înlocuiește resursele în spațiul alocat, păstrează structura executabilului și nu prezintă o semnătură de editor pentru binarul modificat. Instalatorul aplică aceeași pictogramă după verificarea runtime-ului oficial. Nu rămâne sigla implicită Electron.
+
+Versiunea 1.0.1 păstrează identitatea aplicației, originea IndexedDB și cheia Android a construirii precedente, pentru a permite actualizarea cu păstrarea datelor.
 
 ## Construire
 

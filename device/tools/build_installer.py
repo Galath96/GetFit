@@ -82,6 +82,7 @@ def build():
         for name in ["main.cjs", "package.json"]:
             z.write(DEVICE / "windows" / name, "app/" + name)
         z.write(DEVICE / "tools/export_legacy.py", "export_legacy.py")
+        z.write(DEVICE / "tools/windows_icon.py", "windows_icon.py")
         z.writestr("android-template.bin", blob)
         z.writestr("distribution.json", json.dumps(config, ensure_ascii=False))
     data = payload.getvalue()

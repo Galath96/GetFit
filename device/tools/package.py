@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from prepare import CACHE, DEVICE, OUT, ROOT, fetch, prepare
+from windows_icon import patch_executable_icon
 
 OUTPUT = ROOT / "dist" / "device"
 
@@ -34,6 +35,7 @@ def windows():
     with zipfile.ZipFile(binary) as z:
         z.extractall(target)
     (target / "electron.exe").replace(target / "GetFit.exe")
+    patch_executable_icon(target / "GetFit.exe", OUT / "app.ico")
     app = target / "resources" / "app"
     app.mkdir(parents=True, exist_ok=True)
     shutil.copytree(OUT, app / "web", dirs_exist_ok=True)

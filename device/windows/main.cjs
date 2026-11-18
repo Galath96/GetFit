@@ -50,6 +50,7 @@ app.whenReady().then(() => {
     minWidth: 390,
     minHeight: 650,
     title: "GetFit",
+    icon: path.join(__dirname, "web", "app.ico"),
     backgroundColor: "#FFFFFF",
     autoHideMenuBar: true,
     webPreferences: {

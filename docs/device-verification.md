@@ -1,4 +1,16 @@
-# Verificarea aplicației de dispozitiv — 17 noiembrie 2026
+# Verificarea aplicației de dispozitiv
+
+## 18 noiembrie 2026 — designul aprobat și pictogramele native
+
+- `pytest -q`: **101 passed**, 0 failed, 0 skipped, 78,83 s. Cele 3 teste Node pentru alimentație au trecut. Verificările Ruff au trecut.
+- Interfața revine la referința din `device/design/approved-desktop.png`: antet orizontal, fundal alb, panou bleu cu calendar și cardul închis pentru jurnal. Funcțiile offline rămân disponibile. Browserul verifică și meniul pe telefon, închiderea lui pe pagina deja activă și absența depășirii orizontale la 390 px.
+- Logo-ul și pictogramele conțin cele două linii bleu cerute. Exportul PNG are două benzi separate, în culoarea RGB (168, 220, 231). Nu conține litere.
+- Windows: pictograma ICO este inclusă în fereastră și în toate cele 4 resurse de pictogramă ale executabilului (16, 32, 48, 256 px). Testul verifică datele fiecărei resurse, structura PE păstrată și aplicarea repetată identică.
+- Android: icon și roundIcon folosesc resursa adaptivă, cu marcaj bleu pe fundal alb. Versiune 1.0.1, versionCode 2; identitatea aplicației și cheia de semnare au fost păstrate. APK verificat cu apksigner, scheme v2 și v3 valide.
+- Instalatorul text actualizat verifică 111 active. Extragerea completă produce APK și EXE identice octet cu octet cu pachetele din cloud, inclusiv modificarea pictogramei Windows. Cheia privată nu este distribuită.
+- Pachetele sunt reconstruite; rularea nativă pe Windows și pe telefon fizic nu este disponibilă în mediul Linux. Nu s-a publicat nimic automat.
+
+## 17 noiembrie 2026 — funcțiile offline
 
 - `pytest -q`: **98 passed**, 0 failed, 0 skipped, 88,35 s. Un avertisment existent Starlette/httpx, fără eroare de test.
 - `node --test device/tests/nutrition.test.mjs`: **3 passed**, 0 failed.

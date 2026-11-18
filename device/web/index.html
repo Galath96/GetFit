@@ -17,28 +17,42 @@
     <link rel="manifest" href="manifest.json" />
   </head>
   <body>
-    <header>
-      <a href="#home" class="brand"><span class="brand-icon">g.</span>GetFit</a
-      ><button
+    <header class="site-header">
+      <a href="#home" class="brand"
+        ><img
+          class="brand-mark"
+          src="brand-mark.svg"
+          alt=""
+          width="39"
+          height="35"
+        />GetFit</a
+      >
+      <button
         id="theme"
         class="icon-button"
         aria-label="Activează tema întunecată"
         title="Schimbă tema"
       >
-        ☾</button
-      ><span class="device-badge">Pe dispozitivul tău</span
-      ><button id="profile-button" class="profile-button">Profiluri</button>
+        ☾
+      </button>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        Meniu ☰
+      </button>
+      <nav id="navigation" aria-label="Navigare principală"></nav>
+      <button id="profile-button" class="profile-button">Profiluri</button>
     </header>
-    <aside>
-      <div class="nav-label">SPAȚIUL TĂU</div>
-      <nav id="navigation"></nav>
-      <div class="sidebar-bottom">
-        <span class="status-dot"></span> Pregătit pentru offline<br /><small
-          >Pașii mici contează.</small
-        >
-      </div>
-    </aside>
     <main id="main" tabindex="-1"></main>
+    <footer class="site-footer">
+      <a href="#home" class="brand">GetFit</a
+      ><span>Obiectivul tău. Timpul tău. Programul tău.</span
+      ><a href="#nutrition" aria-label="Descoperă alimentația">Alimentație</a><a href="#settings">Preferințe</a>
+    </footer>
     <div id="toast" role="status" aria-live="polite"></div>
     <dialog id="dialog">
       <div id="dialog-content"></div>
