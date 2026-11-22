@@ -11,11 +11,13 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-OUT = Path("/workspace/artifacts/exercise-squat-muscular")
 parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path, default=Path("/workspace/artifacts/exercise-squat-muscular"))
+parser.add_argument("--prepare-only", action="store_true")
 parser.add_argument("--preview", action="store_true")
 parser.add_argument("--validate-only", action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
+OUT = args.output
 bpy.ops.wm.open_mainfile(filepath=str(OUT / "human-base.blend"))
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_EEVEE_NEXT"
@@ -298,7 +300,9 @@ def pose(t):
 
 pose(0)
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "muscular-squat.blend"))
-if args.validate_only:
+if args.prepare_only:
+    pass
+elif args.validate_only:
     metrics = [pose(i / 96) for i in range(96)]
     (OUT / "motion-checks.json").write_text(json.dumps(metrics, indent=2))
     for phase in [0, 0.275, 0.5]:
