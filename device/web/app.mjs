@@ -67,10 +67,26 @@ function loading(text = "Pregătim spațiul tău…") {
 }
 function page(html) {
   window.scrollTo(0, 0);
+  const route = location.hash.slice(1).split("/")[0] || "home";
+  const currentPage = !data() || route === "profiles" ? "profiles" : route;
+  document.body.dataset.page = currentPage;
+  document.body.dataset.scene =
+    {
+      profiles: "gym",
+      home: "gym",
+      generate: "training",
+      choices: "training",
+      exercises: "training",
+      plans: "recovery",
+      workout: "recovery",
+      progress: "recovery",
+      nutrition: "nutrition",
+      settings: "gym",
+    }[currentPage] || "gym";
   main.innerHTML = `<div class="view-enter">${html}</div>`;
 }
 function head(title, subtitle = "", action = "") {
-  return `<div class="page-top"><div><div class="eyebrow">GETFIT · ÎN RITMUL TĂU</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
+  return `<div class="page-top photo-panel photo-heading"><div><div class="eyebrow">GETFIT · ÎN RITMUL TĂU</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
 }
 const button = (label, action, cls = "primary", extra = "") =>
   `<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
@@ -255,7 +271,7 @@ function initialData() {
 async function profileScreen() {
   const rows = await store.profiles();
   page(
-    `<div class="center-heading"><div class="eyebrow">BINE AI VENIT ÎN GETFIT</div><h1>Spațiul tău. Ritmul tău.</h1><p class="muted">Alege un profil pentru a continua. Planurile și jurnalul rămân pe acest dispozitiv.</p></div><div class="profile-grid">${rows.map((r) => `<button class="profile-tile" data-action="unlock" data-id="${r.id}" data-name="${escape(r.name)}"><span class="avatar">${escape(r.name[0].toUpperCase())}</span><span><strong>${escape(r.name)}</strong><small>Deblochează cu PIN →</small></span></button>`).join("")}${rows.length < 4 ? `<button class="profile-tile" data-action="new-profile"><span class="avatar">＋</span><span><strong>Creează un profil</strong><small>${rows.length}/4 profiluri pe dispozitiv</small></span></button>` : ""}</div><div class="center-heading"><button class="ghost" data-action="import">Importă o copie de siguranță</button> <button class="ghost" data-action="legacy">Importă din versiunea veche</button><p class="fine-print">Profilurile sunt locale. Pentru alt dispozitiv, exportă și importă o copie. PIN-ul nu poate fi recuperat automat.</p></div>`,
+    `<section class="photo-panel profile-stage" aria-labelledby="welcome-title"><div class="center-heading"><div class="eyebrow">BINE AI VENIT ÎN GETFIT</div><h1 id="welcome-title">Spațiul tău. Ritmul tău.</h1><p class="muted">Alege un profil pentru a continua. Planurile și jurnalul rămân pe acest dispozitiv.</p></div><div class="profile-grid">${rows.map((r) => `<button class="profile-tile" data-action="unlock" data-id="${r.id}" data-name="${escape(r.name)}"><span class="avatar">${escape(r.name[0].toUpperCase())}</span><span><strong>${escape(r.name)}</strong><small>Deblochează cu PIN →</small></span></button>`).join("")}${rows.length < 4 ? `<button class="profile-tile" data-action="new-profile"><span class="avatar">＋</span><span><strong>Creează un profil</strong><small>${rows.length}/4 profiluri pe dispozitiv</small></span></button>` : ""}</div><div class="center-heading"><button class="ghost" data-action="import">Importă o copie de siguranță</button> <button class="ghost" data-action="legacy">Importă din versiunea veche</button><p class="fine-print">Profilurile sunt locale. Pentru alt dispozitiv, exportă și importă o copie. PIN-ul nu poate fi recuperat automat.</p></div></section>`,
   );
 }
 function profileForm() {
@@ -285,7 +301,7 @@ function home() {
       ? days.map((d) => d.weekday)
       : profile.availability.map((d) => d.weekday);
   const total = p ? p.weeks.reduce((sum, w) => sum + w.plan.days.length, 0) : 0;
-  page(`<section class="hero dashboard-hero"><div><div class="eyebrow">BINE AI REVENIT</div><h1>Mai multă claritate.<br>În ritmul tău.</h1><p>${p ? "Continuă programul ales și notează fiecare antrenament." : "Un program potrivit începe cu obiectivul și timpul tău."}</p><a class="button" href="${p ? "#plans" : "#generate"}">${p ? "Continuă programul" : "Generează un program"} →</a></div>${calendarArt(marked)}</section>
+  page(`<section class="hero dashboard-hero photo-panel"><div><div class="eyebrow">BINE AI REVENIT</div><h1>Mai multă claritate.<br>În ritmul tău.</h1><p>${p ? "Continuă programul ales și notează fiecare antrenament." : "Un program potrivit începe cu obiectivul și timpul tău."}</p><a class="button" href="${p ? "#plans" : "#generate"}">${p ? "Continuă programul" : "Generează un program"} →</a></div>${calendarArt(marked)}</section>
   <div class="stats-grid"><article class="stat"><span>Obiectivul tău</span><strong>${catalog.goals[profile.goal]}</strong></article><article class="stat"><span>Ritmul săptămânal</span><strong>${profile.frequency} zile</strong></article><article class="stat"><span>Programul meu</span><strong>${p ? "Săptămâna " + w + " / 8" : "Pregătit pentru tine"}</strong></article></div>
   <div class="dashboard-grid"><section class="card"><div class="section-heading"><h2>${p ? "Programul în curs" : "Planurile mele"}</h2><a href="#plans">Vezi toate →</a></div>${
     p
@@ -419,7 +435,7 @@ function nutrition() {
         menu.program_version !== p.version ||
         menu.starts_on < today());
   page(
-    `${head("Mănâncă bine. Simplifică săptămâna.", "Rețete din documentul tău, cu fotografii și preparare completă.")}<div class="card"><h2>Un meniu potrivit preferințelor tale.</h2>${p ? prefsForm() : '<p class="muted">Poți explora rețetele acum. Pentru meniul legat de zilele de antrenament, alege întâi un program.</p><a class="button" href="#generate">Alege programul →</a>'}</div>${outdated ? '<div class="notice section-title">Programul sau perioada meniului s-a schimbat. Poți propune un meniu nou; tu alegi dacă îl păstrezi.</div>' : ""}${menus.length ? `<h2 class="section-title">Trei propuneri. Tu alegi.</h2><div class="grid">${menus.map((m, i) => `<div class="card"><span class="pill">MENIU ${i + 1}</span><div class="menu-preview">${m.days[0].meals.map((id) => `<img src="${recipes.find((r) => r.id === id).image}" alt="">`).join("")}</div><h3>7 zile · 21 de mese</h3><p class="muted">${dietNames[m.prefs.diet]} · ${nutritionGoals[m.prefs.goal]}</p><p class="fine-print">Zilele de antrenament sunt preluate din programul ales. Schimbarea preferințelor nu modifică meniul curent.</p><div class="actions">${button("Vezi cele 7 zile", "preview-menu", "ghost", `data-index="${i}"`)}${button("Aleg meniul", "choose-menu", "primary", `data-index="${i}"`)}</div></div>`).join("")}</div>` : ""}${menu ? `<div class="section-title row"><h2>Meniul tău · ${formatDate(menu.starts_on)}</h2><span class="pill">7 zile · 3 mese/zi</span></div>${menuHTML(menu)}` : ""}<h2 class="section-title">Toate rețetele</h2><div class="filter-row"><input id="recipe-search" type="search" placeholder="Caută o rețetă sau un ingredient…" aria-label="Caută o rețetă"><select id="diet-filter" aria-label="Stil alimentar"><option value="">Toate rețetele</option>${Object.entries(
+    `${head("Mănâncă bine. Simplifică săptămâna.", "Idei pentru mesele tale, cu ingrediente și preparare pas cu pas.")}<div class="card"><h2>Un meniu potrivit preferințelor tale.</h2>${p ? prefsForm() : '<p class="muted">Poți explora rețetele acum. Pentru meniul legat de zilele de antrenament, alege întâi un program.</p><a class="button" href="#generate">Alege programul →</a>'}</div>${outdated ? '<div class="notice section-title">Programul sau perioada meniului s-a schimbat. Poți propune un meniu nou; tu alegi dacă îl păstrezi.</div>' : ""}${menus.length ? `<h2 class="section-title">Trei propuneri. Tu alegi.</h2><div class="grid">${menus.map((m, i) => `<div class="card"><span class="pill">MENIU ${i + 1}</span><div class="menu-preview">${m.days[0].meals.map((id) => `<img src="${recipes.find((r) => r.id === id).image}" alt="">`).join("")}</div><h3>7 zile · 21 de mese</h3><p class="muted">${dietNames[m.prefs.diet]} · ${nutritionGoals[m.prefs.goal]}</p><p class="fine-print">Zilele de antrenament sunt preluate din programul ales. Schimbarea preferințelor nu modifică meniul curent.</p><div class="actions">${button("Vezi cele 7 zile", "preview-menu", "ghost", `data-index="${i}"`)}${button("Aleg meniul", "choose-menu", "primary", `data-index="${i}"`)}</div></div>`).join("")}</div>` : ""}${menu ? `<div class="section-title row"><h2>Meniul tău · ${formatDate(menu.starts_on)}</h2><span class="pill">7 zile · 3 mese/zi</span></div>${menuHTML(menu)}` : ""}<h2 class="section-title">Toate rețetele</h2><div class="filter-row"><input id="recipe-search" type="search" placeholder="Caută o rețetă sau un ingredient…" aria-label="Caută o rețetă"><select id="diet-filter" aria-label="Stil alimentar"><option value="">Toate rețetele</option>${Object.entries(
       dietNames,
     )
       .map(([id, n]) => `<option value="${id}">${n}</option>`)

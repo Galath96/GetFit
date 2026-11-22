@@ -1,0 +1,357 @@
+/* Fotografie editorială GetFit: aceeași paletă și aceeași tratare pe fiecare pagină. */
+body {
+  --scene-image: url("visuals/gym.webp");
+  --scene-position: 72% 46%;
+}
+body[data-scene="training"] {
+  --scene-image: url("visuals/training.webp");
+  --scene-position: 72% 10%;
+}
+body[data-scene="recovery"] {
+  --scene-image: url("visuals/recovery.webp");
+  --scene-position: 74% 10%;
+}
+body[data-scene="nutrition"] {
+  --scene-image: url("visuals/nutrition.webp");
+  --scene-position: 72% 55%;
+}
+#page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bg);
+  overflow: hidden;
+}
+#page-backdrop::before,
+#page-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#page-backdrop::before {
+  background-image: var(--scene-image);
+  background-size: cover;
+  background-position: var(--scene-position);
+  opacity: 0.1;
+  filter: saturate(0.45);
+}
+#page-backdrop::after {
+  background: linear-gradient(180deg, #ffffff10, #ffffffcc 72%, #ffffffee);
+}
+:root[data-theme="dark"] #page-backdrop::before {
+  opacity: 0.18;
+}
+:root[data-theme="dark"] #page-backdrop::after {
+  background: linear-gradient(180deg, #10142210, #101422b3 72%, #101422ee);
+}
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+.photo-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #101422;
+  color: #ffffff;
+  border: 1px solid #a8dce733;
+  border-radius: 26px;
+}
+.photo-panel::before,
+.photo-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.photo-panel::before {
+  background-image: var(--scene-image);
+  background-size: cover;
+  background-position: var(--scene-position);
+  filter: saturate(0.65);
+}
+.photo-panel::after {
+  background:
+    linear-gradient(
+      90deg,
+      #101422f2 0%,
+      #101422de 35%,
+      #10142273 66%,
+      #10142226 100%
+    ),
+    linear-gradient(0deg, #10142266, transparent 65%);
+}
+.photo-panel h1 {
+  color: #ffffff;
+  text-wrap: balance;
+}
+.photo-panel .eyebrow {
+  color: #a8dce7;
+}
+.photo-panel p {
+  color: #ffffff;
+  opacity: 0.87;
+}
+.photo-panel .button {
+  background: #a8dce7;
+  border-color: #a8dce7;
+  color: #101422;
+}
+.photo-panel > .ghost,
+.profile-stage .ghost {
+  background: #101422a6;
+  color: #ffffff;
+  border-color: #ffffff4d;
+  backdrop-filter: blur(10px);
+}
+.photo-panel > .ghost:hover,
+.profile-stage .ghost:hover {
+  background: #272b3b;
+  border-color: #a8dce7;
+}
+.photo-panel :focus-visible {
+  outline-color: #a8dce7;
+}
+.photo-heading {
+  min-height: 270px;
+  padding: 38px 40px;
+  gap: 24px;
+  margin-bottom: 28px;
+  align-items: flex-end;
+}
+.photo-heading > div {
+  max-width: 760px;
+}
+.photo-heading h1 {
+  max-width: 21ch;
+  font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+  margin-bottom: 16px;
+}
+.photo-heading p {
+  max-width: 58ch;
+  line-height: 1.65;
+}
+.photo-heading > .ghost {
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+.profile-stage {
+  min-height: 660px;
+  padding: 54px 44px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  --scene-position: 78% 50%;
+}
+.profile-stage::after {
+  background:
+    linear-gradient(
+      90deg,
+      #101422f2 0%,
+      #101422e6 32%,
+      #10142280 64%,
+      #10142226 100%
+    ),
+    linear-gradient(0deg, #10142299, transparent 75%);
+}
+.profile-stage .center-heading {
+  text-align: left;
+  max-width: 650px;
+  width: 100%;
+  margin: 0 0 28px;
+}
+.profile-stage h1 {
+  max-width: 13ch;
+  font-size: clamp(2.6rem, 4.3vw, 3.7rem);
+  margin-bottom: 20px;
+}
+.profile-stage .center-heading > p {
+  max-width: 52ch;
+}
+.profile-stage .profile-grid {
+  max-width: 650px;
+  width: 100%;
+  margin: 0;
+  gap: 14px;
+}
+.profile-stage .profile-tile {
+  flex-direction: row;
+  align-items: center;
+  padding: 20px;
+  min-height: 106px;
+  background: #101422cc;
+  color: #ffffff;
+  border: 1px solid #ffffff33;
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.profile-stage .profile-tile:hover {
+  background: #272b3bee;
+  border-color: #a8dce7;
+}
+.profile-stage .profile-tile > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profile-stage .avatar {
+  background: #a8dce729;
+  color: #a8dce7;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+}
+.profile-stage .profile-tile small {
+  color: #d8e1ea;
+}
+.profile-stage .center-heading:last-child {
+  margin: 26px 0 0;
+}
+.profile-stage .ghost {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+.profile-stage .fine-print {
+  font-size: 0.72rem;
+  opacity: 0.77;
+  margin: 6px 0 0;
+}
+.dashboard-hero.photo-panel {
+  min-height: 430px;
+  background-color: #a8dce7;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  padding: 42px;
+}
+.dashboard-hero.photo-panel > div:first-child {
+  align-self: center;
+}
+.dashboard-hero.photo-panel h1 {
+  font-size: clamp(2.3rem, 3.9vw, 3.65rem);
+}
+.dashboard-hero.photo-panel .calendar-art {
+  width: 100%;
+  max-width: 310px;
+  align-self: flex-end;
+  justify-self: end;
+  margin: 80px 5px 0;
+  box-shadow: 8px 10px 0 #a8dce726;
+}
+.stat {
+  background: var(--surface);
+}
+.filter-row input,
+.filter-row select {
+  background: var(--surface);
+}
+@media (max-width: 900px) {
+  .photo-heading {
+    padding: 32px;
+  }
+  .profile-stage {
+    padding: 42px 32px 32px;
+  }
+  .dashboard-hero.photo-panel {
+    padding: 34px;
+    gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .photo-panel {
+    border-radius: 21px;
+  }
+  .photo-panel::after {
+    background:
+      linear-gradient(90deg, #101422d9, #1014224d),
+      linear-gradient(0deg, #101422eb, #10142226 90%);
+  }
+  .photo-heading {
+    min-height: 330px;
+    padding: 28px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 20px;
+    --scene-position: 68% 40%;
+  }
+  .photo-heading h1 {
+    font-size: clamp(1.9rem, 7.6vw, 2.45rem);
+    max-width: 18ch;
+  }
+  .photo-heading p {
+    font-size: 0.85rem;
+    max-width: 36ch;
+  }
+  .photo-heading > .ghost {
+    align-self: flex-start;
+    white-space: normal;
+    min-height: 44px;
+    padding: 11px 16px;
+  }
+  .profile-stage {
+    padding: 36px 24px 28px;
+    min-height: 690px;
+    justify-content: flex-start;
+    --scene-position: 70% center;
+  }
+  .profile-stage::after {
+    background:
+      linear-gradient(90deg, #101422a6, #1014224d),
+      linear-gradient(0deg, #101422f2 5%, #101422b3 65%, #10142259);
+  }
+  .profile-stage h1 {
+    font-size: 2.55rem;
+    max-width: 11ch;
+  }
+  .profile-stage .center-heading > p {
+    font-size: 0.88rem;
+  }
+  .profile-stage .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .profile-stage .profile-tile {
+    padding: 18px;
+    min-height: 92px;
+  }
+  .profile-stage .center-heading:last-child {
+    margin-top: 24px;
+  }
+  .profile-stage .ghost {
+    width: 100%;
+    min-height: 44px;
+  }
+  .profile-stage .fine-print {
+    margin-top: 10px;
+  }
+  .dashboard-hero.photo-panel {
+    min-height: 420px;
+    padding: 32px 24px;
+    display: flex;
+    align-items: flex-end;
+    --scene-position: 70% 48%;
+  }
+  .dashboard-hero.photo-panel > div:first-child {
+    align-self: flex-end;
+  }
+  .dashboard-hero.photo-panel h1 {
+    font-size: 2.3rem;
+  }
+  .dashboard-hero.photo-panel p {
+    font-size: 0.9rem;
+  }
+  .dashboard-hero.photo-panel .calendar-art {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-stage .profile-tile {
+    transition: none;
+  }
+}

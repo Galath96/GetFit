@@ -72,7 +72,7 @@ public final class MainActivity extends Activity {
     }
     private boolean isLocal(Uri uri){return "https".equals(uri.getScheme())&&"appassets.androidplatform.net".equals(uri.getHost());}
     private static WebResourceResponse denied(){return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",null,new ByteArrayInputStream(new byte[0]));}
-    private static String mime(String path){String p=path.toLowerCase(Locale.ROOT);if(p.endsWith(".html"))return "text/html";if(p.endsWith(".js")||p.endsWith(".mjs"))return "text/javascript";if(p.endsWith(".css"))return "text/css";if(p.endsWith(".json"))return "application/json";if(p.endsWith(".wasm"))return "application/wasm";if(p.endsWith(".jpg"))return "image/jpeg";if(p.endsWith(".svg"))return "image/svg+xml";if(p.endsWith(".png"))return "image/png";return "application/octet-stream";}
+    private static String mime(String path){String p=path.toLowerCase(Locale.ROOT);if(p.endsWith(".html"))return "text/html";if(p.endsWith(".js")||p.endsWith(".mjs"))return "text/javascript";if(p.endsWith(".css"))return "text/css";if(p.endsWith(".json"))return "application/json";if(p.endsWith(".wasm"))return "application/wasm";if(p.endsWith(".jpg"))return "image/jpeg";if(p.endsWith(".svg"))return "image/svg+xml";if(p.endsWith(".png"))return "image/png";if(p.endsWith(".webp"))return "image/webp";return "application/octet-stream";}
     private void notice(String text){runOnUiThread(()->new AlertDialog.Builder(this).setMessage(text).setPositiveButton("Închide",null).show());}
     private final class BackupBridge{
         @JavascriptInterface public void exportBackup(String name,String text){

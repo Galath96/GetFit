@@ -1,0 +1,48 @@
+{
+  "created": "2026-11-23",
+  "origin": "Imagini originale generate pentru GetFit cu image_gen; scene decorative, fără identificarea unor persoane reale.",
+  "art_direction": "Fotografie editorială, lumină naturală de studio, tonuri reci desaturate, bleumarin și bleu #A8DCE7, subiecți în dreapta.",
+  "processing": "Conversie PNG în WebP pentru livrare offline; fără retușarea scenei. Originalele sunt păstrate în workspace/generated_images.",
+  "images": {
+    "gym.webp": {
+      "source": "exec-3fd13f9c-5654-4f21-a54e-4815f2ea5a35.png",
+      "source_sha256": "c79ea511064a10625c1724c29de50e24eee812dadad418dadb8125ef4e7d13ae",
+      "sha256": "53041577969de41bd8d851a05c5aed79329425285662a43bc02e38d61207c887",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 119786
+    },
+    "training.webp": {
+      "source": "exec-330dc193-8273-4b02-b8f2-d10245e9f645.png",
+      "source_sha256": "5ea9249d7631fe0cdc691035d27ca2b783bb8c050417aebdc04a7f36f6a4d877",
+      "sha256": "aa60d6104926c6ef3b4465079d510b996f80f568aca755f6bd3440d322181319",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 99538
+    },
+    "recovery.webp": {
+      "source": "exec-8cc50916-27e9-468a-87d0-e5a3c189ba14.png",
+      "source_sha256": "28e08b76438b9428641127ea435b083c667575af05f5aac8126ca2aa4ae627a2",
+      "sha256": "2a81fbe58dc2cc5f90a9a74c315263db9ba1b1626b2f0e298f92ad4ce19cfd01",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 122178
+    },
+    "nutrition.webp": {
+      "source": "exec-335126d4-c33e-4cd6-8a0a-51fabb02c251.png",
+      "source_sha256": "a305b3a04a90345310eb939e5603b30df1d200b96dbce01d9c9229c1c53751db",
+      "sha256": "418ee03ee6cb848b2e6cd65158841d4dc277b75c230d0bdc4e935457e5801cab",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 249736
+    }
+  }
+}

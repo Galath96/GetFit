@@ -2,7 +2,7 @@
 
 Aplicație în română pentru Windows x64 și Android 8+, cu planuri de 8 săptămâni, jurnal, recomandări explicite și alimentație. Aceleași fișiere HTML/CSS/JS rulează în Electron pe Windows și în Android System WebView pe telefon. Nu există server HTTP în aplicație și nu se instalează Python pe telefon.
 
-Designul aprobat și regulile de păstrare sunt în [DESIGN.md](DESIGN.md). Antetul rămâne orizontal, fundalul alb și calendarul pe panou bleu. Pictograma conține cele două linii bleu din logo, fără literă sau text.
+Designul aprobat și regulile de păstrare sunt în [DESIGN.md](DESIGN.md). Antetul rămâne orizontal, cu temă luminoasă/întunecată și calendarul păstrat. Actualizarea 1.1.0 adaugă fotografii în același stil editorial pe toate paginile, în paleta aprobată. Pictograma conține cele două linii bleu din logo, fără literă sau text.
 
 ## Ce conține
 
@@ -95,3 +95,7 @@ node --test device/tests/nutrition.test.mjs
 ```
 
 Testul de browser livrează activele din memorie la aceeași origine HTTPS folosită de Android, cu rețeaua dezactivată. El verifică motorul WebAssembly real, jurnalul, rețetele, PIN-ul, persistența, criptarea și copiile. Acest test nu înlocuiește proba APK-ului pe telefon sau a executabilului pe Windows; mediul de construire este Linux.
+
+## Fotografiile interfeței — 1.1.0
+
+Toate paginile folosesc același sistem vizual: panou fotografic cu gradient bleumarin, titluri albe și accente bleu, cu o versiune discretă a fotografiei în fundal. Formularele, cardurile și rețetele rămân lizibile în ambele teme. Cele patru imagini originale sunt incluse local ca WebP (aproximativ 580 KB în total), fără acces Internet la utilizare. Vezi `web/visuals/provenance.json` și `DESIGN.md`. Windows și Android sunt la 1.1.0; identitatea aplicației, originile de stocare, formatul datelor și cheia existentă Android se păstrează pentru actualizare.
