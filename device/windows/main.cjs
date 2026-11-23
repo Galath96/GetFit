@@ -51,6 +51,7 @@ startPrimary(app, () => {
       minWidth: 390,
       minHeight: 650,
       title: "GetFit",
+      show: false,
       icon: path.join(__dirname, "web", "app.ico"),
       backgroundColor: "#FFFFFF",
       autoHideMenuBar: true,
@@ -77,6 +78,7 @@ startPrimary(app, () => {
         filters: [{ name: "Profil GetFit", extensions: ["getfit"] }],
       });
     });
+    window.once("ready-to-show", () => window.show());
     window.setMenu(null);
     window.loadURL("getfit://app/index.html");
   });

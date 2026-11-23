@@ -1,3 +1,4 @@
+import { finishStartup } from "./startup.mjs";
 import { themeIcon, createMobileMenu } from "./appearance.mjs";
 import * as store from "./storage.mjs";
 import {
@@ -1077,8 +1078,10 @@ setInterval(() => {
   }
 }, 30000);
 window.addEventListener("pagehide", () => store.lock());
-render().catch((e) => {
+const initialView = render().catch((e) => {
   page(
     `<div class="card"><h2>Nu am putut porni GetFit.</h2><p class="error">${escape(errorText(e))}</p><p>Închide aplicația și deschide-o din nou. Datele rămân pe dispozitiv.</p></div>`,
   );
 });
+
+finishStartup(initialView);

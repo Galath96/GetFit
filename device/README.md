@@ -2,7 +2,7 @@
 
 Aplicație în română pentru Windows x64 și Android 8+, cu planuri de 8 săptămâni, jurnal, recomandări explicite și alimentație. Aceleași fișiere HTML/CSS/JS rulează în Electron pe Windows și în Android System WebView pe telefon. Nu există server HTTP în aplicație și nu se instalează Python pe telefon.
 
-Designul aprobat și regulile de păstrare sunt în [DESIGN.md](DESIGN.md). Antetul rămâne orizontal, cu temă luminoasă/întunecată și calendarul păstrat. Actualizarea 1.1.0 adaugă fotografii în același stil editorial pe toate paginile, în paleta aprobată. Pictograma conține cele două linii bleu din logo, fără literă sau text.
+Designul aprobat și regulile de păstrare sunt în [DESIGN.md](DESIGN.md). Antetul rămâne orizontal, cu temă luminoasă/întunecată și calendarul păstrat. Actualizarea 1.1.0 adaugă fotografii în același stil editorial pe toate paginile, în paleta aprobată. Versiunea 1.1.1 introduce logoul 06, monograma GF în pictograme și intro-ul de 2 secunde.
 
 ## Ce conține
 
@@ -18,7 +18,7 @@ PIN-ul are entropie limitată; criptarea și temporizarea încercărilor nu înl
 
 ## Pictograme native
 
-Android folosește pictograma adaptivă din `res/mipmap-anydpi-v26/ic_launcher.xml`, cu cele două linii bleu pe alb. Windows include `web/app.ico` în fereastră și în resursele PE ale `GetFit.exe`, în toate dimensiunile originale. `windows_icon.py` înlocuiește resursele în spațiul alocat, păstrează structura executabilului și nu prezintă o semnătură de editor pentru binarul modificat. Instalatorul aplică aceeași pictogramă după verificarea runtime-ului oficial. Nu rămâne sigla implicită Electron.
+Android folosește pictograma adaptivă din `res/mipmap-anydpi-v26/ic_launcher.xml`, cu monograma GF bleu pe fundal antracit. Windows include `web/app.ico` în fereastră și în resursele PE ale `GetFit.exe`, în toate dimensiunile originale. `windows_icon.py` înlocuiește resursele în spațiul alocat, păstrează structura executabilului și nu prezintă o semnătură de editor pentru binarul modificat. Instalatorul aplică aceeași pictogramă după verificarea runtime-ului oficial. Nu rămâne sigla implicită Electron.
 
 Versiunea 1.0.2 păstrează identitatea aplicației, originea IndexedDB și cheia Android a construirii precedente, pentru a permite actualizarea cu păstrarea datelor.
 
@@ -99,3 +99,11 @@ Testul de browser livrează activele din memorie la aceeași origine HTTPS folos
 ## Fotografiile interfeței — 1.1.0
 
 Toate paginile folosesc același sistem vizual: panou fotografic cu gradient bleumarin, titluri albe și accente bleu, cu o versiune discretă a fotografiei în fundal. Formularele, cardurile și rețetele rămân lizibile în ambele teme. Cele patru imagini originale sunt incluse local ca WebP (aproximativ 580 KB în total), fără acces Internet la utilizare. Vezi `web/visuals/provenance.json` și `DESIGN.md`. Windows și Android sunt la 1.1.0; identitatea aplicației, originile de stocare, formatul datelor și cheia existentă Android se păstrează pentru actualizare.
+
+## Logo și pornire — 1.1.1
+
+Logo-ul ales este varianta 06: GetFit cu litere înclinate și accent bleu, plus monograma GF pentru pictograme. Antetul și subsolul folosesc contururi vectoriale, fără dependență de fonturi. Geometria este în `design/logo06/geometry.json`; `python device/tools/render_brand.py` sincronizează SVG, HTML și Android, iar `python device/tools/render_icons.py` exportă PNG/ICO.
+
+Intro-ul se execută o singură dată la deschiderea ferestrei: GF se formează, apare numele, apoi estompare către profiluri/PIN, aproximativ 2 secunde în total. Tema salvată se aplică înainte de primul cadru. Mișcarea redusă elimină animația și scurtează așteptarea. Interfața nu rămâne blocată dacă încărcarea eșuează. Schimbarea paginilor sau a profilului nu repetă intro-ul.
+
+Windows și Android sunt la 1.1.1 (Android cod 5), cu identitatea și stocarea profilurilor păstrate. Verificări: `pytest tests/test_device_startup.py tests/test_device_icons.py tests/test_device_appearance.py tests/test_device_browser.py tests/test_device_transfer.py`.

@@ -19,41 +19,41 @@ def icon_tools():
     return module
 
 
-def test_launcher_mark_has_two_cyan_paths_and_no_letter():
+def test_launcher_monogram_matches_the_shared_brand_geometry():
+    import json
     import xml.etree.ElementTree as E
 
     ns = {"a": "http://schemas.android.com/apk/res/android"}
-    svg = E.fromstring((ROOT / "device/web/icon.svg").read_text())
-    assert not any(n.tag.endswith("text") for n in svg)
-    path = list(svg)[0]
-    assert path.attrib["fill"] == "#A8DCE7" and path.attrib["d"].count("M") + path.attrib["d"].count("m") == 2
+    master = json.loads((ROOT / "device/design/logo06/geometry.json").read_text())["symbol"]
+    expected = [layer["path"] for layer in master["layers"]]
+    for filename in ["brand-mark.svg", "icon.svg"]:
+        svg = E.fromstring((ROOT / "device/web" / filename).read_text())
+        assert not any(n.tag.endswith("text") for n in svg)
+        assert [n.attrib["d"] for n in svg.iter() if n.tag.endswith("path")] == expected
+    foreground = E.fromstring((ROOT / "device/android/res/drawable/icon_foreground.xml").read_text())
+    native = [n for n in foreground.iter() if n.tag == "path"]
+    assert [n.get("{" + ns["a"] + "}pathData") for n in native] == expected
+    assert all(n.get("{" + ns["a"] + "}fillColor") == "#A8DCE7" for n in native)
     manifest = (ROOT / "device/android/AndroidManifest.xml").read_text()
     assert 'android:icon="@mipmap/ic_launcher"' in manifest
     assert 'android:roundIcon="@mipmap/ic_launcher"' in manifest
-    foreground = E.fromstring((ROOT / "device/android/res/drawable/icon_foreground.xml").read_text())
-    colored = [n for n in foreground.iter() if n.get("{" + ns["a"] + "}fillColor") == "#A8DCE7"]
-    assert len(colored) == 1
-    assert colored[0].get("{" + ns["a"] + "}pathData").count("M") == 2
-    assert "g." not in (ROOT / "device/web/index.html").read_text()
+    assert "#272B3B" in (ROOT / "device/android/res/values/colors.xml").read_text()
 
 
-def test_raster_icon_has_two_separate_cyan_stripes():
+def test_raster_icon_uses_cyan_monogram_on_charcoal_with_transparent_corners():
+    from collections import Counter
+
     from PIL import Image
 
-    with Image.open(ROOT / "device/web/icon-512.png") as source:
-        image = source.convert("RGBA")
-        active_rows = [
-            any(image.getpixel((x, y))[3] > 128 for x in range(image.width)) for y in range(image.height)
-        ]
-        starts = sum(active and (y == 0 or not active_rows[y - 1]) for y, active in enumerate(active_rows))
-        assert starts == 2
-        colors = {
-            image.getpixel((x, y))[:3]
-            for y in range(image.height)
-            for x in range(image.width)
-            if image.getpixel((x, y))[3] == 255
-        }
-        assert colors == {(168, 220, 231)}
+    for size in [192, 512]:
+        with Image.open(ROOT / f"device/web/icon-{size}.png") as source:
+            image = source.convert("RGBA")
+            assert image.getpixel((0, 0))[3] == 0
+            pixels = list(getattr(image, "get_flattened_data", image.getdata)())
+            common = [color for color, _ in Counter(pixels).most_common(2)]
+            assert set(common) == {(39, 43, 59, 255), (168, 220, 231, 255)}
+            # Ambele forme au o suprafață vizibilă, fără a confunda fundalul cu simbolul.
+            assert sum(pixel[:3] == (168, 220, 231) for pixel in pixels) > size * size * 0.1
 
 
 def test_pe_patch_preserves_layout_and_sets_each_native_icon(tmp_path):
