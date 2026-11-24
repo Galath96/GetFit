@@ -47,9 +47,9 @@ def warp_layer(layer,quad):
     return cv2.warpPerspective(layer,matrix,(W,H),flags=cv2.INTER_LINEAR)
 
 def track_phone(source,out):
-    start,end=15.5,19.5
+    start,end=15.3,19.9
     gray=[cv2.cvtColor(f,cv2.COLOR_BGR2GRAY) for f in frames(source,start,end-start,960,540)]
-    ref=24  # 16.3 s
+    ref=30  # 16.3 s
     quad=np.float32([[797,190],[1149,206],[1048,886],[691,839]])/2
     mask=np.zeros(gray[ref].shape,np.uint8);cv2.fillConvexPoly(mask,quad.astype(np.int32),255)
     points=cv2.goodFeaturesToTrack(gray[ref],maxCorners=180,qualityLevel=.01,minDistance=6,mask=mask)
@@ -70,6 +70,36 @@ def track_phone(source,out):
     data={'source_start':start,'fps':FPS,'reference_time':16.3,'quads':[q.tolist() for q in np.array(qs)*2],'quality':stats}
     (out/'phone-tracking.json').write_text(json.dumps(data,indent=2))
     return np.array(qs)*2
+
+def fitness_layers(source,quad,icon):
+    """Înlocuiește pictograma Fitness existentă și eticheta selectată."""
+    ref=next(frames(source,16.3,1/FPS))
+    flat=cv2.warpPerspective(ref,cv2.getPerspectiveTransform(
+        quad.astype(np.float32),np.float32([[0,0],[389,0],[389,759],[0,759]])),(390,760))
+    mask=np.zeros((760,390),np.uint8)
+    cv2.circle(mask,(152,361),43,255,-1)
+    clean=cv2.inpaint(flat,mask,5,cv2.INPAINT_TELEA)
+    def patch(canvas,image,box):
+        x0,y0,x1,y1=box
+        yy,xx=np.mgrid[y0:y1,x0:x1]
+        a=np.clip(np.minimum.reduce([xx-x0,x1-1-xx,yy-y0,y1-1-yy])/4,0,1)*255
+        tile=np.dstack([image[y0:y1,x0:x1],a.astype(np.uint8)])
+        canvas.alpha_composite(Image.fromarray(cv2.cvtColor(tile,cv2.COLOR_BGRA2RGBA)),(x0,y0))
+    layers=[]
+    for state in ['normal','selectat','apasat']:
+        canvas=Image.new('RGBA',(390,760));patch(canvas,clean,(105,315,200,411))
+        draw=ImageDraw.Draw(canvas)
+        if state!='normal':
+            draw.rounded_rectangle((113,322,191,401),radius=24,outline=(168,220,231,255),width=2)
+            # Noul cartuș acoperă eticheta existentă, fără un petic de fundal static.
+            draw.rounded_rectangle((137,636,255,694),radius=25,fill=(16,20,34,255))
+            font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',22)
+            draw.text((160,652),'GetFit',font=font,fill=(255,255,255,255))
+        size=56 if state=='apasat' else 64
+        tile=cv2.resize(icon,(size,size),interpolation=cv2.INTER_AREA)
+        canvas.alpha_composite(Image.fromarray(cv2.cvtColor(tile,cv2.COLOR_BGRA2RGBA)),(152-size//2,361-size//2))
+        layers.append(cv2.cvtColor(np.array(canvas),cv2.COLOR_RGBA2BGRA))
+    return layers
 
 def make_audio(out):
     sr=48000;t=np.arange(int(DURATION*sr))/sr;rng=np.random.default_rng(606)
@@ -93,7 +123,7 @@ def make_audio(out):
         ix=(t>=start+.01)&(t<start+.4);tt=t[ix]-start-.01;pluck=.025*(np.sin(2*np.pi*f*tt)+.25*np.sin(2*np.pi*2*f*tt))*np.exp(-tt*11)
         left[ix]+=pluck;right[ix]+=pluck*.85
     # Accent discret la deschidere și o tranziție aerată la apropiere.
-    for start in [6.8]:
+    for start in [7.65]:
         ix=(t>=start)&(t<start+.18);tt=t[ix]-start;s=.035*np.sin(2*np.pi*(880*tt-1000*tt*tt))*np.exp(-tt*30);left[ix]+=s;right[ix]+=s
     ix=(t>=8.45)&(t<9.5);tt=(t[ix]-8.45)/1.05
     swoosh=rng.normal(0,.009,len(tt))*np.sin(np.pi*tt)**2;left[ix]+=swoosh;right[ix]+=swoosh
@@ -111,11 +141,7 @@ def main():
     assets=args.assets
     icon=cv2.imread(str(assets/'icon-512.png'),cv2.IMREAD_UNCHANGED)
     if icon.shape[2]==3:icon=cv2.cvtColor(icon,cv2.COLOR_BGR2BGRA)
-    # Eticheta e desenată la rezoluția ecranului, apoi proiectată pe planul telefonului.
-    layer=Image.new('RGBA',(390,760));layer.paste(Image.fromarray(cv2.cvtColor(cv2.resize(icon,(66,66)),cv2.COLOR_BGRA2RGBA)),(160,510))
-    d=ImageDraw.Draw(layer);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',21)
-    d.text((160,583),'GetFit',font=font,fill=(255,255,255,255),stroke_width=1,stroke_fill=(16,20,34,180))
-    icon_layer=cv2.cvtColor(np.array(layer),cv2.COLOR_RGBA2BGRA)
+    icon_layers=fitness_layers(by['215711'],quads[30],icon)
     native=list(frames(out.parent/'GetFit-pornire-telefon-1.1.1.mp4',0,1.5,390,760))
     # Siglă vectorială rasterizată la dimensiunea cadrului, pentru o tranziție curată.
     word=cv2.imread(str(out/'wordmark.png'),cv2.IMREAD_UNCHANGED)
@@ -129,35 +155,45 @@ def main():
     appmeta['path']=str(Path(appmeta['path']) if Path(appmeta['path']).is_absolute() else out/appmeta['path'])
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-of','json',appmeta['path']]))
     apptotal=float(probe['format']['duration']);appframes=frames(appmeta['path'],max(0,apptotal-4.5),4.4)
-    house=frames(by['215430'],.45,2.8);phone=frames(by['215711'],12.8,6.7)
+    house=frames(by['215430'],.45,2.8)
+    phone_a=frames(by['215711'],12.8,3.2)
+    phone_b=frames(by['215711'],18.1,53/FPS)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','pipe:0','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart','-y',str(out/'picture.mp4')],stdin=subprocess.PIPE)
-    previews={60:'01-acasa',170:'02-pictograma',220:'03-getfit-in-telefon',273:'04-tranzitie',340:'05-aplicatie',445:'06-final'}
+    previews={60:'01-acasa',170:'02-pictograma',218:'02b-selectie',229:'02c-apasare',245:'03-getfit-in-telefon',273:'04-tranzitie',340:'05-aplicatie',445:'06-final'}
     lastapp=None
+    lastphone=None
     for i in range(round(DURATION*FPS)):
         t=i/FPS
         if t<2.8:
             frame=next(house);frame=over(frame,titlegradient);frame=over(frame,introcopy,smooth((t-.25)/.55)*smooth((2.8-t)/.35));frame=(frame*smooth(t/.35)).astype(np.uint8)
         elif t<9.5:
-            frame=next(phone);source_t=12.8+t-2.8
-            if source_t>=15.5:
-                q=quads[min(round((source_t-15.5)*FPS),len(quads)-1)]
-                q=q.mean(axis=0)+(q-q.mean(axis=0))*1.009
-                opacity=smooth((source_t-15.5)/.2)
-                frame=over(frame,warp_layer(icon_layer,q),opacity)
-                if source_t>=16.8:
-                    age=source_t-16.8
+            if t<6:
+                frame=next(phone_a);source_t=12.8+t-2.8
+            elif t<6+53/FPS:
+                frame=next(phone_b);source_t=18.1+t-6
+            else:
+                frame=lastphone.copy();source_t=18.1+52/FPS
+            lastphone=frame.copy()
+            if source_t>=15.3:
+                q=quads[min(round((source_t-15.3)*FPS),len(quads)-1)]
+                # Selecția nativă ajunge la Fitness după cele două pictograme precedente.
+                state=2 if 7.55<=t<7.65 else 1 if source_t>=19.3 else 0
+                frame=over(frame,warp_layer(icon_layers[state],q))
+                if t>=7.65:
+                    age=t-7.65
                     screen=cv2.cvtColor(native[min(int(max(.12,age)*FPS),len(native)-1)],cv2.COLOR_BGR2BGRA)
                     # Deschiderea pornește din pictogramă și umple ecranul în 0,28 s.
-                    f=smooth(age/.28);rect=np.float32([[160,510],[226,510],[226,576],[160,576]])
+                    f=smooth(age/.28);rect=np.float32([[120,329],[184,329],[184,393],[120,393]])
                     full=np.float32([[0,0],[389,0],[389,759],[0,759]])
-                    m=cv2.getPerspectiveTransform(full,q.astype(np.float32));launch=cv2.perspectiveTransform((rect*(1-f)+full*f).reshape(1,4,2),m)[0]
+                    screen_quad=q.mean(axis=0)+(q-q.mean(axis=0))*1.009
+                    m=cv2.getPerspectiveTransform(full,screen_quad.astype(np.float32));launch=cv2.perspectiveTransform((rect*(1-f)+full*f).reshape(1,4,2),m)[0]
                     frame=over(frame,warp_layer(screen,launch),smooth(age/.08))
-                if source_t>18.6:
-                    z=smooth((source_t-18.6)/.9);scale=1+1.35*z
+                if t>8.6:
+                    z=smooth((t-8.6)/.9);scale=1+1.35*z
                     center=q.mean(axis=0);target=(1-z)*center+z*np.array([W/2,H/2])
                     mat=np.float32([[scale,0,target[0]-scale*center[0]],[0,scale,target[1]-scale*center[1]]])
                     frame=cv2.warpAffine(frame,mat,(W,H),borderMode=cv2.BORDER_REFLECT101)
-                    cross=smooth((source_t-19.05)/.45);frame=cv2.addWeighted(frame,1-cross,brand,cross,0)
+                    cross=smooth((t-9.05)/.45);frame=cv2.addWeighted(frame,1-cross,brand,cross,0)
         elif t<13.8:
             try:lastapp=next(appframes)
             except StopIteration:pass
@@ -168,7 +204,7 @@ def main():
         encoder.stdin.write(frame.tobytes())
         if i%90==0:print(f'Render {t:.1f}/{DURATION}s',flush=True)
     encoder.stdin.close();assert encoder.wait()==0
-    house.close();phone.close();appframes.close()
+    house.close();phone_a.close();phone_b.close();appframes.close()
     make_audio(out)
     subprocess.run(['ffmpeg','-v','error','-i',str(out/'picture.mp4'),'-i',str(out/'muzica-originala.wav'),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest','-y',str(out/'GetFit-proba-telefon.mp4')],check=True)
     print(out/'GetFit-proba-telefon.mp4')
