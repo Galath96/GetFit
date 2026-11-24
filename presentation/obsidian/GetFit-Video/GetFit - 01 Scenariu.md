@@ -38,7 +38,7 @@ Durată propusă: **03:45**. Povestea urmărește o zi a lui Jason: acasă, antr
 
 **Text principal:** „În ritmul tău.”
 
-**Notă de producție:** Scena există conform utilizatorului; fișierul și timpii exacți nu au fost încă verificați.
+**Notă de producție:** Casa din `215430` și telefonul din `215711` sunt verificate. Proba separată este disponibilă în [[GetFit - 07 Proba telefon]].
 
 ## S02 — Identitatea GetFit
 

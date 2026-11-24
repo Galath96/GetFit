@@ -11,8 +11,8 @@ tags:
 
 # Introducerea GTA — maximum 12 secunde
 
-> [!todo] Sursa necesară
-> Înregistrarea utilizatorului, în care personajul scoate telefonul și ecranul se vede clar. Înainte de montaj se verifică perspectiva, mișcarea și eventualele degete care acoperă ecranul.
+> [!success] Probă realizată
+> Sursele au fost primite și verificate. [[GetFit - 07 Proba telefon]] include înlocuirea ecranului și trecerea în aplicație; așteaptă evaluarea utilizatorului.
 
 ## Intrarea acasă la Jason
 
@@ -27,9 +27,9 @@ Folosim scena de acasă înregistrată de utilizator, nu o introducere generică
 
 Profilul principal propus este **Jason**; **Lucia** poate apărea ca profil secundar. Interfața actuală folosește inițiale pentru avatar; nu pretindem că are deja o funcție de încărcare a portretelor.
 
-## Ce trebuie primit
+## Surse primite
 
-Un fișier MP4 sau MOV original, de aproximativ 10–20 secunde, preferabil 1080p și sub 30 MB. Ideal, sunt 1–2 secunde înainte de gest, ecranul este orientat spre cameră cel puțin 2–3 secunde, apoi încă puțin timp după gest. Nu este necesară o înregistrare a GetFit din partea utilizatorului.
+Casa din `215430` și telefonul din `215711` sunt folosite în probă. `220035` oferă al doilea telefon, potrivit pentru Alimentație. Vezi [[GetFit - 06 Materiale GTA]].
 
 ## Alegerea tehnicii după verificarea sursei
 
@@ -39,7 +39,7 @@ Un fișier MP4 sau MOV original, de aproximativ 10–20 secunde, preferabil 1080
 
 Aceasta este o introducere creativă prin montaj. GetFit rulează separat; nu prezentăm un mod sau o integrare tehnică deja realizată în joc.
 
-[[GetFit - 01 Scenariu#S01 — Intrarea din joc]] · [[GetFit - 04 Materiale si decizii]]
+[[GetFit - 01 Scenariu#S01 — Acasă la Jason]] · [[GetFit - 04 Materiale si decizii]]
 
 
 Lista surselor și starea descărcării: [[GetFit - 06 Materiale GTA]].

@@ -1,0 +1,26 @@
+---
+title: "GetFit — proba de telefon"
+project: GetFit
+date: 2026-11-24
+status: asteapta-feedback
+language: ro
+tags:
+  - getfit
+  - video
+---
+
+# Proba cu telefonul
+
+![[GetFit - proba telefon.mp4]]
+
+15,8 secunde · 1920 × 1080 · 30 fps · MP4 H.264/AAC.
+
+1. Casa lui Jason și titlul „Fiecare zi începe cu tine.”
+2. Telefonul și pictograma GetFit, urmărită în perspectivă.
+3. Lansarea GetFit, păstrând mișcarea telefonului.
+4. Apropiere și trecere la aplicația reală, cu profilul fictiv Jason.
+5. Identitatea GetFit și „În ritmul tău”.
+
+Muzică instrumentală originală, fără voce. Este o probă scurtă pentru evaluarea montajului; filmul complet rămâne în lucru. Fișierele și scriptul editabil sunt păstrate separat, în pachetul `GetFit-proba-telefon-editabil.zip`.
+
+[[GetFit - 06 Materiale GTA]] · [[GetFit - 01 Scenariu]]

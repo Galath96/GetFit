@@ -32,7 +32,7 @@ tags:
 - Câteva exerciții.
 - 2–3 mese, cu intrări în telefon.
 
-Confirmarea privește existența înregistrărilor; nu sunt încă descărcate și verificate în workspace. Vezi [[GetFit - 06 Materiale GTA]].
+Toate cele opt înregistrări au fost descărcate și verificate în workspace. Vezi [[GetFit - 06 Materiale GTA]].
 
 ## Disponibil
 
@@ -44,10 +44,11 @@ Confirmarea privește existența înregistrărilor; nu sunt încă descărcate �
 
 ## De primit / realizat
 
-- [ ] Clipul GTA original — blocaj numai pentru introducerea în joc.
+- [x] Cele opt clipuri GTA originale.
 - [ ] Muzică finală aleasă sau pregătită.
 - [ ] Înregistrări noi, cu profilurile de prezentare și demonstrația recomandării.
-- [ ] Urmărirea ecranului din joc și montajul introductiv.
+- [x] Urmărirea ecranului și proba introductivă de 15,8 secunde.
+- [ ] Evaluarea probei de către utilizator.
 - [ ] Montaj complet, text, sunet și export final.
 
 Capturile din Media sunt repere ale interfeței, nu un înlocuitor al înregistrărilor finale cu interacțiuni. Niciun fișier de muzică sau clip GTA nu este marcat ca disponibil dacă nu a fost primit.

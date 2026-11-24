@@ -15,7 +15,7 @@ proposed_duration_seconds: 225
 # GetFit — proiectul video
 
 > [!summary] Confirmat
-> Public: profesorul și asistenții. Limba: română. Fără narațiune/voice-over; muzică instrumentală și texte scurte. Accent: programul de antrenament se adaptează utilizatorului, cu acceptarea explicită a modificărilor. Utilizatorul va furniza o înregistrare în care personajul scoate telefonul și ecranul este vizibil.
+> Public: profesorul și asistenții. Limba: română. Fără narațiune/voice-over; muzică instrumentală și texte scurte. Accent: programul de antrenament se adaptează utilizatorului, cu acceptarea explicită a modificărilor. Opt înregistrări au fost primite și verificate, inclusiv două secvențe cu telefonul vizibil.
 
 > [!note] Propunere de montaj, încă editabilă
 > 3 minute și 45 de secunde, format orizontal 16:9, 1920 × 1080. Intro GTA scurt; cea mai mare parte a timpului arată aplicația și mecanismul de adaptare. Durata, numele profilurilor și muzica se pot schimba.
@@ -41,7 +41,8 @@ Acest pachet a fost creat în workspace. Nu reprezintă o scriere directă în v
 - [x] Fără narațiune; texte în română.
 - [x] Logo 06 și intro real GetFit disponibile.
 - [x] Scenariu, texte temporizate și Canvas pregătite.
-- [ ] Primirea și verificarea clipului GTA.
+- [x] Primirea și verificarea celor opt clipuri GTA.
+- [x] Proba cu telefonul, pictograma și trecerea în GetFit.
 - [ ] Înregistrarea parcursului GetFit cu profilurile de prezentare.
 - [ ] Alegerea sau pregătirea muzicii instrumentale.
 - [ ] Montajul complet și verificarea pe un ecran de prezentare.
@@ -50,6 +51,6 @@ Termen comunicat: prezentare joi. Nu este fixată o dată calendaristică în ac
 
 Editarea directă prin CLI de pe calculator ar necesita Obsidian deschis și activarea CLI în setările aplicației, conform [documentației oficiale](https://help.obsidian.md/cli). Pachetul de față se poate deschide fără această configurare.
 
-## Revizia v2
+## Revizia v3
 
-Utilizatorul a confirmat că a înregistrat o scenă acasă la Jason, câteva exerciții și 2–3 mese cu intrări în telefon. Povestea urmărește acest fir narativ. Fișierele nu sunt încă inspectate: conexiunea din workspace către Google Drive a primit 403 înainte de listarea folderului.
+Toate sursele au fost primite direct în chat. Proba de 15,8 secunde este disponibilă în [[GetFit - 07 Proba telefon]]. Montajul complet și demonstrația adaptării rămân de realizat.

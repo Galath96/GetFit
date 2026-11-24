@@ -17,7 +17,7 @@
       "shot": "Pornim din scena de acasă a lui Jason. Gestul de a scoate telefonul introduce pictograma GF și tranziția în GetFit.",
       "caption": "În ritmul tău.",
       "asset": "GTA_HOME_PHONE",
-      "notes": "Scena există conform utilizatorului; fișierul și timpii exacți nu au fost încă verificați."
+      "notes": "Casa din 215430 și telefonul din 215711 sunt verificate; proba de telefon este realizată."
     },
     {
       "id": "S02",
@@ -141,7 +141,8 @@
       "notes": "Încheiere curată; funcțiile viitoare pot fi menționate separat doar ca planuri, dacă se dorește."
     }
   ],
-  "revision": "v2 - o zi cu Jason",
+  "revision": "v3 - surse primite; proba telefon",
   "source_folder": "https://drive.google.com/drive/folders/1rhZF9VnZwl5hdhMM1KFDlxFMNIp-OFAe?usp=sharing",
-  "source_inspection_status": "pending; HTTP tunnel 403 before folder listing"
+  "source_inspection_status": "8 clips downloaded directly and inspected",
+  "preview_duration_seconds": 15.8
 }
