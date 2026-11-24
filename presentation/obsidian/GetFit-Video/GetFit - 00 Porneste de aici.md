@@ -9,7 +9,7 @@ tags:
   - video
 deadline: joi
 voiceover: false
-proposed_duration_seconds: 225
+proposed_duration_seconds: 120
 ---
 
 # GetFit — proiectul video
@@ -18,21 +18,21 @@ proposed_duration_seconds: 225
 > Public: profesorul și asistenții. Limba: română. Fără narațiune/voice-over; muzică instrumentală și texte scurte. Accent: programul de antrenament se adaptează utilizatorului, cu acceptarea explicită a modificărilor. Opt înregistrări au fost primite și verificate, inclusiv două secvențe cu telefonul vizibil.
 
 > [!note] Propunere de montaj, încă editabilă
-> 3 minute și 45 de secunde, format orizontal 16:9, 1920 × 1080. Intro GTA scurt; cea mai mare parte a timpului arată aplicația și mecanismul de adaptare. Durata, numele profilurilor și muzica se pot schimba.
+> 2 minute, format orizontal 16:9, 1920 × 1080. Intro GTA scurt; cea mai mare parte a timpului arată aplicația și mecanismul de adaptare. Durata, numele profilurilor și muzica se pot schimba.
 
 ## Deschidere în Obsidian
 
-Descarcă și dezarhivează pachetul. În Obsidian, folosește „Open folder as vault” și alege folderul `GetFit-Video`. Deschide [[GetFit - Montaj.canvas]] pentru planșa scenelor. Alternativ, fișierele Markdown se pot copia într-un vault existent; pentru Canvas, păstrează fișierele din pachet la rădăcina vault-ului, cu subfolderul `Media`.
+Descarcă și dezarhivează pachetul. În Obsidian, folosește „Open folder as vault” și alege folderul `GetFit-Video`. Deschide [[GetFit - Film complet.canvas]] pentru planșa scenelor. Alternativ, fișierele Markdown se pot copia într-un vault existent; pentru Canvas, păstrează fișierele din pachet la rădăcina vault-ului, cu subfolderul `Media`.
 
 Acest pachet a fost creat în workspace. Nu reprezintă o scriere directă în vault-ul personal de pe calculator. Nu are nevoie de extensii comunitare sau de CLI pentru a fi deschis și editat.
 
 ## Documente de lucru
 
-- [[GetFit - 01 Scenariu]] — ordinea scenelor și timpul pentru fiecare.
-- [[GetFit - 02 Texte pe ecran]] — formulările în română și fișierul SRT.
+- [[GetFit - 10 Film complet]] — scenariul curent de două minute.
+- Fișierul `GetFit - Texte 2 minute.srt` — propunerea curentă de texte temporizate în română.
 - [[GetFit - 03 Intro GTA]] — telefonul, pictograma și trecerea în aplicație.
 - [[GetFit - 04 Materiale si decizii]] — ce este disponibil și ce mai lipsește.
-- [[GetFit - 05 Plan de capturare]] — înregistrările reale ale GetFit și datele de prezentare.
+- [[GetFit - 05 Plan de capturare]] — repere tehnice pentru înregistrare; se captează numai scenele păstrate în [[GetFit - 10 Film complet]].
 - [[GetFit - 06 Materiale GTA]] — scena de acasă, exercițiile și mesele înregistrate în joc.
 
 ## Starea proiectului
@@ -65,4 +65,8 @@ Toate sursele au fost primite direct în chat. Proba de 16,8 secunde este dispon
 
 ## Scenariul complet — în discuție
 
-Tranziția din [[GetFit - 09 Tranzitie continua]] este aprobată. [[GetFit - 10 Film complet]] și [[GetFit - Film complet.canvas]] propun un film de 4 minute, cu locurile exacte ale cadrelor de joc și blocul tehnic de 20 s solicitat de utilizator. Scenariul complet nu este încă aprobat.
+Tranziția din [[GetFit - 09 Tranzitie continua]] este aprobată. [[GetFit - 10 Film complet]] și [[GetFit - Film complet.canvas]] propun un film de 2 minute, cu locurile cadrelor de joc, fără capitolele eliminate prin ultima cerere a utilizatorului. Scenariul complet nu este încă aprobat.
+
+## Revizia curentă — 02:00
+
+[[GetFit - 10 Film complet]] este scenariul curent de exact 120 s. Blocul tehnic solicitat anterior a fost eliminat la cererea ulterioară a utilizatorului, împreună cu prezentarea progresului, istoricului, backup-ului, platformelor și temelor.

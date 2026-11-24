@@ -2,11 +2,16 @@
   "updated": "2026-11-25",
   "approved_transition": "Media/GetFit - tranzitie continua 60fps.mp4",
   "approval": "Explicit user approval: ИДЕЛАЬНО; щас шикарно",
-  "required_technical_block_seconds": [
-    15,
-    20
-  ],
-  "proposed_full_duration_seconds": 240,
-  "full_scenario_status": "under discussion",
-  "music_file_status": "pending"
+  "proposed_full_duration_seconds": 120,
+  "full_scenario_status": "timing revised to user constraints",
+  "music_file_status": "pending",
+  "required_full_duration_seconds": 120,
+  "technical_block_status": "removed_by_latest_user_request",
+  "removed_video_sections": [
+    "Progres și istoric ca secțiune separată",
+    "Copie de siguranță",
+    "Windows / Android",
+    "Teme",
+    "Bloc tehnic pentru profesor"
+  ]
 }

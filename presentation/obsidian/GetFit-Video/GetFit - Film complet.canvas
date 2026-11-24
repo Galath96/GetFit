@@ -1,158 +1,126 @@
 {
   "nodes": [
     {
-      "id": "374aee5fb0c84e5e",
+      "id": "0a650ad51e1c474b",
       "type": "text",
       "x": 0,
       "y": 0,
       "width": 460,
       "height": 450,
-      "text": "## 00:00–00:16\n**Acasă la Jason**\n\nCasa, personajul și primul telefon. Păstrăm tranziția continuă aprobată. După pornire începem parcursul unui profil nou.\n\n> O zi. Un ritm. GetFit.\n\nJoc: 215430, 215711\n\n[[GetFit - 10 Film complet#F01 — Acasă la Jason]]"
+      "text": "## 00:00–00:12 · 12 s\n**Jason și primul telefon**\n\nCasa, personajul și tranziția continuă aprobată. Animația pornește în telefon, apoi camera intră în GetFit.\n\n> În ritmul tău.\n\nJoc: 215430, 215711\n\n[[GetFit - 10 Film complet#F01 — Jason și primul telefon]]"
     },
     {
-      "id": "9d87441f5d4246d0",
+      "id": "a09e8001c8284aa8",
       "type": "text",
       "x": 510,
       "y": 0,
       "width": 460,
       "height": 450,
-      "text": "## 00:16–00:40\n**Profil și preferințe**\n\nCreăm profilul fictiv Jason, setăm PIN-ul și alegem obiectivul, experiența, sala, echipamentul, zilele și minutele disponibile.\n\n> Obiectivul tău. Timpul tău.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F02 — Profil și preferințe]]"
+      "text": "## 00:12–00:27 · 15 s\n**Profil și preferințe**\n\nCreăm profilul Jason cu PIN. Alegem obiectivul, sala, zilele și minutele disponibile; completările se arată în tăieturi scurte.\n\n> Obiectivul tău. Timpul tău.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F02 — Profil și preferințe]]"
     },
     {
-      "id": "13cabb95f2f94e85",
+      "id": "8a385c85e86e4648",
       "type": "text",
       "x": 1020,
       "y": 0,
       "width": 460,
       "height": 450,
-      "text": "## 00:40–01:10\n**Trei programe și alegerea**\n\nGenerăm trei variante, deschidem două zile pentru a vedea diferențele și păstrăm un program. Arătăm cele opt săptămâni.\n\n> 3 variante. Tu alegi.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F03 — Trei programe și alegerea]]"
+      "text": "## 00:27–00:45 · 18 s\n**Trei variante, un program**\n\nGenerăm trei variante, comparăm vizual câteva exerciții, alegem una și arătăm programul de opt săptămâni.\n\n> 3 variante. Tu alegi.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F03 — Trei variante, un program]]"
     },
     {
-      "id": "6a3a90d902c449ea",
+      "id": "dd9891baff1c4d9f",
       "type": "text",
       "x": 1530,
       "y": 0,
       "width": 460,
       "height": 450,
-      "text": "## 01:10–01:28\n**Din plan în mișcare**\n\nO zi de antrenament, încălzire și instrucțiuni; intercalăm 2–3 s din câteva exerciții din joc.\n\n> 8 săptămâni. Un plan clar.\n\nJoc: 215502, 215540, 215617, 215711\n\n[[GetFit - 10 Film complet#F04 — Din plan în mișcare]]"
+      "text": "## 00:45–00:57 · 12 s\n**Antrenamentul**\n\nDeschidem o zi și instrucțiunile unui exercițiu. Trei inserții din joc leagă programul de mișcare.\n\n> Un plan clar. Trecem la mișcare.\n\nJoc: 215540, 215617, 215711\n\n[[GetFit - 10 Film complet#F04 — Antrenamentul]]"
     },
     {
-      "id": "ea764760fc6c4bab",
-      "type": "text",
-      "x": 2040,
-      "y": 0,
-      "width": 460,
-      "height": 450,
-      "text": "## 01:28–01:56\n**Jurnalul**\n\nÎnregistrăm seriile, repetările, greutatea de lucru și dificultatea. Se vede salvarea antrenamentului.\n\n> Fiecare antrenament contează.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F05 — Jurnalul]]"
-    },
-    {
-      "id": "4e96f1b2edeb4e37",
+      "id": "176df1df41e54a8c",
       "type": "text",
       "x": 0,
       "y": 510,
       "width": 460,
       "height": 450,
-      "text": "## 01:56–02:36\n**Adaptarea cu acordul utilizatorului**\n\nArătăm istoricul mai multor antrenamente, solicităm recomandarea, citim motivul și confirmăm schimbarea pentru săptămânile viitoare.\n\n> Planul evoluează. Tu decizi.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F06 — Adaptarea cu acordul utilizatorului]]"
+      "text": "## 00:57–01:12 · 15 s\n**Înregistrarea antrenamentului**\n\nNotăm seriile, repetările, greutatea de lucru și dificultatea. Salvăm antrenamentul.\n\n> Notezi cum a fost.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F05 — Înregistrarea antrenamentului]]"
     },
     {
-      "id": "2e99ec8aef72469b",
+      "id": "e6a409a444174062",
       "type": "text",
       "x": 510,
       "y": 510,
       "width": 460,
       "height": 450,
-      "text": "## 02:36–03:14\n**Mese și Alimentație**\n\nBăutură sau masă, apoi al doilea telefon. O versiune scurtă a tranziției conduce la Alimentație: preferințe, trei meniuri, alegere și rețetă cu ingrediente și preparare.\n\n> Mișcare și alimentație, în același ritm.\n\nJoc: 215815, 215902, 220035\n\n[[GetFit - 10 Film complet#F07 — Mese și Alimentație]]"
+      "text": "## 01:12–01:34 · 22 s\n**Recomandarea și alegerea**\n\nDupă câteva antrenamente demonstrative, arătăm recomandarea, motivul, confirmarea utilizatorului și programul viitor actualizat.\n\n> Planul evoluează. Tu decizi.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F06 — Recomandarea și alegerea]]"
     },
     {
-      "id": "bfcfb0036aef4d9d",
+      "id": "a9b7fa703fdc44e1",
       "type": "text",
       "x": 1020,
       "y": 510,
       "width": 460,
       "height": 450,
-      "text": "## 03:14–03:34\n**Progres și continuitate**\n\nIstoricul și progresul din date introduse, greutatea opțională, copia de siguranță; scurt Windows/Android și tema luminoasă/întunecată.\n\n> Vezi ce ai făcut. Știi ce urmează.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F08 — Progres și continuitate]]"
+      "text": "## 01:34–01:56 · 22 s\n**Alimentație**\n\nMasă sau băutură, al doilea telefon și o tranziție scurtă către Alimentație. Alegem preferințe, un meniu și deschidem fotografia, ingredientele și prepararea rețetei.\n\n> Mișcare și alimentație, în același ritm.\n\nJoc: 215815, 215902, 220035\n\n[[GetFit - 10 Film complet#F07 — Alimentație]]"
     },
     {
-      "id": "812ea8228d964d9c",
+      "id": "afb366fb11da4f1a",
       "type": "text",
       "x": 1530,
       "y": 510,
       "width": 460,
       "height": 450,
-      "text": "## 03:34–03:54\n**Cum funcționează GetFit**\n\nTrei cartonașe tehnice: Profil → trei variante; Jurnal → recomandare → acceptare; Date locale → profiluri separate și PIN.\n\n> Cum funcționează GetFit.\n\nJoc: —\n\n[[GetFit - 10 Film complet#F09 — Cum funcționează GetFit]]"
-    },
-    {
-      "id": "fcaacb60b1b944e2",
-      "type": "text",
-      "x": 2040,
-      "y": 510,
-      "width": 460,
-      "height": 450,
-      "text": "## 03:54–04:00\n**Încheiere**\n\nScurtă revenire la casa lui Jason, apoi identitatea GetFit.\n\n> GetFit. În ritmul tău.\n\nJoc: 215430\n\n[[GetFit - 10 Film complet#F10 — Încheiere]]"
+      "text": "## 01:56–02:00 · 4 s\n**Încheiere**\n\nScurtă revenire la Jason sau casă, apoi identitatea GetFit.\n\n> GetFit. În ritmul tău.\n\nJoc: 215430\n\n[[GetFit - 10 Film complet#F08 — Încheiere]]"
     }
   ],
   "edges": [
     {
-      "id": "c472e6119c884bb7",
-      "fromNode": "374aee5fb0c84e5e",
+      "id": "ace6939628b04243",
+      "fromNode": "0a650ad51e1c474b",
       "fromSide": "right",
-      "toNode": "9d87441f5d4246d0",
+      "toNode": "a09e8001c8284aa8",
       "toSide": "left"
     },
     {
-      "id": "90ccbcffbb354339",
-      "fromNode": "9d87441f5d4246d0",
+      "id": "b5894046c45b41f1",
+      "fromNode": "a09e8001c8284aa8",
       "fromSide": "right",
-      "toNode": "13cabb95f2f94e85",
+      "toNode": "8a385c85e86e4648",
       "toSide": "left"
     },
     {
-      "id": "51e0ea940c3f4557",
-      "fromNode": "13cabb95f2f94e85",
+      "id": "700e623e704b43e6",
+      "fromNode": "8a385c85e86e4648",
       "fromSide": "right",
-      "toNode": "6a3a90d902c449ea",
+      "toNode": "dd9891baff1c4d9f",
       "toSide": "left"
     },
     {
-      "id": "316d8b2f25f541e3",
-      "fromNode": "6a3a90d902c449ea",
-      "fromSide": "right",
-      "toNode": "ea764760fc6c4bab",
-      "toSide": "left"
-    },
-    {
-      "id": "d2b4eabc9f454592",
-      "fromNode": "ea764760fc6c4bab",
+      "id": "2bd07759da2e46cf",
+      "fromNode": "dd9891baff1c4d9f",
       "fromSide": "bottom",
-      "toNode": "4e96f1b2edeb4e37",
+      "toNode": "176df1df41e54a8c",
       "toSide": "top"
     },
     {
-      "id": "d6ca56c607a245d7",
-      "fromNode": "4e96f1b2edeb4e37",
+      "id": "2e41cf0e5c2e4063",
+      "fromNode": "176df1df41e54a8c",
       "fromSide": "right",
-      "toNode": "2e99ec8aef72469b",
+      "toNode": "e6a409a444174062",
       "toSide": "left"
     },
     {
-      "id": "5562254ce9434484",
-      "fromNode": "2e99ec8aef72469b",
+      "id": "4b165fb0ec9345a9",
+      "fromNode": "e6a409a444174062",
       "fromSide": "right",
-      "toNode": "bfcfb0036aef4d9d",
+      "toNode": "a9b7fa703fdc44e1",
       "toSide": "left"
     },
     {
-      "id": "b6ef0c15b8ba4fc7",
-      "fromNode": "bfcfb0036aef4d9d",
+      "id": "00eb0d7d461a4dff",
+      "fromNode": "a9b7fa703fdc44e1",
       "fromSide": "right",
-      "toNode": "812ea8228d964d9c",
-      "toSide": "left"
-    },
-    {
-      "id": "6938931a11fd44b4",
-      "fromNode": "812ea8228d964d9c",
-      "fromSide": "right",
-      "toNode": "fcaacb60b1b944e2",
+      "toNode": "afb366fb11da4f1a",
       "toSide": "left"
     }
   ]

@@ -11,6 +11,10 @@ tags:
 
 # Scenariu — versiune de lucru
 
+> [!note] Arhivă de lucru
+> Scenariul curent de două minute este [[GetFit - 10 Film complet]]. Timpii din această notă sunt păstrați ca istoric și nu se folosesc la exportul curent.
+
+
 Durată propusă: **03:45**. Povestea urmărește o zi a lui Jason: acasă, antrenament, jurnal și adaptare, mese și alimentație, apoi progres. Coloana sonoră este muzicală, fără discurs. Fiecare secvență are un mesaj principal și cadre suficient de lungi pentru a putea citi interfața.
 
 [[GetFit - Montaj.canvas]] · [[GetFit - 02 Texte pe ecran]]

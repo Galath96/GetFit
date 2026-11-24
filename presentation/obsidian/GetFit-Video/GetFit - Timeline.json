@@ -1,154 +1,134 @@
 {
-  "status": "draft",
-  "duration_seconds": 225,
-  "fps": 30,
+  "status": "revised_per_user_constraints",
+  "duration_seconds": 120,
+  "fps": 60,
   "resolution": [
     1920,
     1080
   ],
   "voiceover": false,
+  "language": "ro",
+  "transition_approval": {
+    "status": "approved",
+    "asset": "Media/GetFit - tranzitie continua 60fps.mp4",
+    "approved_scope": "visual transition and startup inside phone; full scenario remains a proposal"
+  },
+  "technical_block": {
+    "status": "removed_by_user",
+    "duration": 0
+  },
+  "music": {
+    "preferred": "Lady Gaga - Poker Face",
+    "status": "awaiting user audio file"
+  },
   "scenes": [
     {
-      "id": "S01",
-      "title": "Acasă la Jason",
+      "id": "F01",
       "start": 0,
       "end": 12,
       "duration": 12,
-      "shot": "Pornim din scena de acasă a lui Jason. Gestul de a scoate telefonul introduce pictograma GF și tranziția în GetFit.",
+      "title": "Jason și primul telefon",
+      "shot": "Casa, personajul și tranziția continuă aprobată. Animația pornește în telefon, apoi camera intră în GetFit.",
       "caption": "În ritmul tău.",
-      "asset": "GTA_HOME_PHONE",
-      "notes": "Casa din 215430 și telefonul din 215711 sunt verificate; proba de telefon este realizată."
+      "game_sources": [
+        "215430",
+        "215711"
+      ],
+      "notes": "Aproximativ 2 s casa + 2 s gestul + 7,5 s tranziția. Păstrăm efectul aprobat și destinația potrivită parcursului de creare a profilului."
     },
     {
-      "id": "S02",
-      "title": "Identitatea GetFit",
+      "id": "F02",
       "start": 12,
-      "end": 14,
-      "duration": 2,
-      "shot": "Intro-ul real din aplicație: GF se formează, apare GetFit, apoi se deschide aplicația.",
-      "caption": "GetFit",
-      "asset": "Media/GetFit - pornire.mp4",
-      "notes": "Material disponibil; se extrag cele aproximativ 2 secunde ale intro-ului."
+      "end": 27,
+      "duration": 15,
+      "title": "Profil și preferințe",
+      "shot": "Creăm profilul Jason cu PIN. Alegem obiectivul, sala, zilele și minutele disponibile; completările se arată în tăieturi scurte.",
+      "caption": "Obiectivul tău. Timpul tău.",
+      "game_sources": [],
+      "notes": "Doar câmpurile esențiale, fără a citi tot formularul. Date fictive de prezentare."
     },
     {
-      "id": "S03",
-      "title": "Ideea produsului",
-      "start": 14,
-      "end": 22,
-      "duration": 8,
-      "shot": "Acasă: panou fotografic, obiectiv, ritm săptămânal și programul în curs.",
-      "caption": "Un program de antrenament adaptat ție.",
-      "asset": "Media/GetFit - acasa.png",
-      "notes": "Captura existentă este reper vizual; în montajul final folosim înregistrare de ecran."
-    },
-    {
-      "id": "S04",
-      "title": "Profiluri de prezentare",
-      "start": 22,
-      "end": 36,
-      "duration": 14,
-      "shot": "Alegem profilul Jason și îl deblocăm prin PIN. Lucia poate apărea ca al doilea profil, pentru separarea datelor.",
-      "caption": "Profiluri separate. Date pe dispozitiv.",
-      "asset": "Media/GetFit - profiluri.png",
-      "notes": "Profiluri fictive de prezentare; se păstrează inițialele folosite în interfața actuală."
-    },
-    {
-      "id": "S05",
-      "title": "Preferințele utilizatorului",
-      "start": 36,
-      "end": 58,
-      "duration": 22,
-      "shot": "Alegem obiectivul, experiența, zilele, timpul disponibil și echipamentul. Prim-planuri pe câte un câmp.",
-      "caption": "Obiectivul tău. Timpul tău. Echipamentul tău.",
-      "asset": "Media/GetFit - preferinte.png",
-      "notes": "Exemplu propus: Jason, condiție fizică, 3 zile/săptămână, 45 minute. Parametrii pot fi schimbați înaintea capturii."
-    },
-    {
-      "id": "S06",
-      "title": "Trei variante reale",
-      "start": 58,
-      "end": 84,
-      "duration": 26,
-      "shot": "Generăm trei programe cu același profil și orar. Deschidem o zi din două variante, apoi alegem una.",
-      "caption": "Trei variante. Același obiectiv. Tu alegi.",
-      "asset": "Media/GetFit - variante.png",
-      "notes": "Nu afișăm compararea algoritmilor sau scoruri de performanță ca parte a fluxului utilizatorului."
-    },
-    {
-      "id": "S07",
-      "title": "Din program în antrenament",
-      "start": 84,
-      "end": 102,
+      "id": "F03",
+      "start": 27,
+      "end": 45,
       "duration": 18,
-      "shot": "Vedem programul săptămânal, apoi 1–2 fragmente scurte cu exercițiile înregistrate în joc. Tăiem către instrucțiunile și jurnalul GetFit.",
-      "caption": "O rutină clară, pentru 8 săptămâni.",
-      "asset": "Media/GetFit - program.png",
-      "notes": "Cadrele din joc sunt montaj narativ separat; nu le prezentăm ca videoclipuri deja integrate în catalogul GetFit."
+      "title": "Trei variante, un program",
+      "shot": "Generăm trei variante, comparăm vizual câteva exerciții, alegem una și arătăm programul de opt săptămâni.",
+      "caption": "3 variante. Tu alegi.",
+      "game_sources": [],
+      "notes": "Același profil și orar. Diferențele sunt exercițiile și combinațiile; fără prezentarea algoritmilor sau scorurilor."
     },
     {
-      "id": "S08",
-      "title": "Jurnalul antrenamentului",
-      "start": 102,
-      "end": 130,
-      "duration": 28,
-      "shot": "Înregistrăm serii, repetări sau secunde, greutate de lucru și dificultate. Salvăm un antrenament.",
-      "caption": "Notezi ce ai făcut. Nu doar ce ai planificat.",
-      "asset": "APP_LOG",
-      "notes": "Greutatea corpului este opțională. Valorile folosite în demonstrație sunt fictive."
+      "id": "F04",
+      "start": 45,
+      "end": 57,
+      "duration": 12,
+      "title": "Antrenamentul",
+      "shot": "Deschidem o zi și instrucțiunile unui exercițiu. Trei inserții din joc leagă programul de mișcare.",
+      "caption": "Un plan clar. Trecem la mișcare.",
+      "game_sources": [
+        "215540",
+        "215617",
+        "215711"
+      ],
+      "notes": "Circa 6 s joc, câte 2 s din trei exerciții. Sacul 215502 rămâne rezervă; nu este obligatoriu să folosim toate sursele."
     },
     {
-      "id": "S09",
-      "title": "Adaptarea, cu acordul tău",
-      "start": 130,
-      "end": 168,
-      "duration": 38,
-      "shot": "Pe un istoric demonstrativ cu minimum 3 antrenamente, cerem recomandările. Arătăm modificarea și motivul, apoi acceptăm și vedem o săptămână viitoare.",
-      "caption": "Programul poate evolua odată cu înregistrările tale.",
-      "asset": "APP_ADAPTATION",
-      "notes": "Recomandările folosesc dovezi repetate pentru exercițiu; se aplică numai după acceptare. Nu simulăm o modificare înainte de colectarea datelor necesare."
+      "id": "F05",
+      "start": 57,
+      "end": 72,
+      "duration": 15,
+      "title": "Înregistrarea antrenamentului",
+      "shot": "Notăm seriile, repetările, greutatea de lucru și dificultatea. Salvăm antrenamentul.",
+      "caption": "Notezi cum a fost.",
+      "game_sources": [],
+      "notes": "Prim-planuri scurte pe câmpuri și salvare. Nu deschidem secțiunea Progres sau un capitol separat de istoric."
     },
     {
-      "id": "S10",
-      "title": "Mese și alimentație în telefon",
-      "start": 168,
-      "end": 190,
+      "id": "F06",
+      "start": 72,
+      "end": 94,
       "duration": 22,
-      "shot": "Intercalăm cele 2–3 mese înregistrate în joc cu intrările în telefon: preferințe alimentare, meniu și deschiderea rețetei în GetFit.",
-      "caption": "Meniuri în acord cu rutina și preferințele tale.",
-      "asset": "Media/GetFit - alimentatie.png",
-      "notes": "Alegem maximum 2–3 secunde din fiecare masă și păstrăm suficient timp pentru citirea aplicației. Nu estimăm automat caloriile mesei din imagine."
+      "title": "Recomandarea și alegerea",
+      "shot": "După câteva antrenamente demonstrative, arătăm recomandarea, motivul, confirmarea utilizatorului și programul viitor actualizat.",
+      "caption": "Planul evoluează. Tu decizi.",
+      "game_sources": [],
+      "notes": "Moment central: motorul real, minimum 3 înregistrări și dovezi repetate pentru exercițiu. Marcaj discret „Exemplu de utilizare”. Arătăm rezultatul în plan, nu un capitol tehnic."
     },
     {
-      "id": "S11",
-      "title": "Progres și continuitate",
-      "start": 190,
-      "end": 208,
-      "duration": 18,
-      "shot": "Istoricul antrenamentelor; greutatea opțională dacă există date. Scurt cadru cu exportul copiei de siguranță.",
-      "caption": "Îți vezi istoricul. Îți păstrezi datele.",
-      "asset": "Media/GetFit - progres.png",
-      "notes": "Graficul arată date introduse în profilul de prezentare, nu rezultate clinice sau de slăbire."
+      "id": "F07",
+      "start": 94,
+      "end": 116,
+      "duration": 22,
+      "title": "Alimentație",
+      "shot": "Masă sau băutură, al doilea telefon și o tranziție scurtă către Alimentație. Alegem preferințe, un meniu și deschidem fotografia, ingredientele și prepararea rețetei.",
+      "caption": "Mișcare și alimentație, în același ritm.",
+      "game_sources": [
+        "215815",
+        "215902",
+        "220035"
+      ],
+      "notes": "Circa 4–5 s joc și telefon în acest bloc. Folosim selectiv 1–2 mese. Al doilea acces păstrează stilul aprobat, fără repetarea întregii porniri."
     },
     {
-      "id": "S12",
+      "id": "F08",
+      "start": 116,
+      "end": 120,
+      "duration": 4,
       "title": "Încheiere",
-      "start": 208,
-      "end": 225,
-      "duration": 17,
-      "shot": "Revenim scurt la Jason, dacă scena de acasă permite, apoi montaj Windows/Android, tema și logo 06 cu mesajul final.",
+      "shot": "Scurtă revenire la Jason sau casă, apoi identitatea GetFit.",
       "caption": "GetFit. În ritmul tău.",
-      "asset": "Media/GetFit - logo.png",
-      "notes": "Încheiere curată; funcțiile viitoare pot fi menționate separat doar ca planuri, dacă se dorește."
+      "game_sources": [
+        "215430"
+      ],
+      "notes": "Circa 1 s cadru de joc, apoi 3 s logo. Fără ecrane despre platforme, teme, backup sau tehnică."
     }
   ],
-  "revision": "v3 - surse primite; proba telefon",
-  "source_folder": "https://drive.google.com/drive/folders/1rhZF9VnZwl5hdhMM1KFDlxFMNIp-OFAe?usp=sharing",
-  "source_inspection_status": "8 clips downloaded directly and inspected",
-  "preview_duration_seconds": 16.8,
-  "preview_sequence": [
-    "zoom_phone",
-    "loading_center",
-    "slide_right_while_loading",
-    "mobile_home"
+  "removed_sections": [
+    "Progres și istoric ca secțiune separată",
+    "Copie de siguranță",
+    "Windows / Android",
+    "Teme",
+    "Bloc tehnic pentru profesor"
   ]
 }

@@ -11,6 +11,10 @@ tags:
 
 # Texte scurte pe ecran
 
+> [!note] Arhivă de lucru
+> Scenariul curent de două minute este [[GetFit - 10 Film complet]]. Timpii din această notă sunt păstrați ca istoric și nu se folosesc la exportul curent.
+
+
 Fără voice-over. Formulările sunt în română și pot fi modificate înainte de montaj. Nu sunt transcrierea unei voci.
 
 Fișier temporizat: `GetFit - Texte RO.srt`. Scena introducerii poate modifica primele două texte; după schimbarea duratei unei scene se ajustează și timpii din SRT.

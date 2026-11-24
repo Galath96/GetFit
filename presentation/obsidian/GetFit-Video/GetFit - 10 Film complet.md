@@ -1,158 +1,127 @@
 ---
-title: "GetFit — filmul complet, propunere de scenariu"
+title: "GetFit — scenariu de două minute"
 project: GetFit
 date: 2026-11-25
-status: in-discutie
+status: revizuit
 language: ro
-proposed_duration_seconds: 240
+proposed_duration_seconds: 120
 voiceover: false
 tags:
   - getfit
   - video
 ---
 
-# Propunere — o zi cu Jason
+# O zi cu Jason — 02:00
 
-Tranziția continuă este aprobată. Scenariul complet de mai jos este o propunere pentru discuție. Utilizatorul a cerut explicit un bloc tehnic de 15–20 s; propunerea rezervă 20 s. Durată totală propusă: **04:00**. Fără narator; texte scurte în română, muzică și efecte.
+Durata este limitată explicit de utilizator la **două minute**. Au fost eliminate capitolele despre Progres, istoric, copie de siguranță, platforme, teme și tehnica aplicației. Tranziția continuă aprobată se păstrează. Fără narator; texte scurte în română, muzică și efecte.
 
-Ideea principală: **GetFit construiește un program, îl urmărești în jurnal, apoi primești ajustări explicate și le accepți tu.**
+Accent: **alegi un program, te antrenezi, notezi cum a fost și accepți ajustări explicate. Alimentația completează rutina.**
 
 [[GetFit - 09 Tranzitie continua]] · [[GetFit - Film complet.canvas]]
 
-| Timp | Secvență | Cadre din joc |
-| --- | --- | --- |
-| 00:00–00:16 | Acasă la Jason | `215430`, `215711` |
-| 00:16–00:40 | Profil și preferințe | GetFit |
-| 00:40–01:10 | Trei programe și alegerea | GetFit |
-| 01:10–01:28 | Din plan în mișcare | `215502`, `215540`, `215617`, `215711` |
-| 01:28–01:56 | Jurnalul | GetFit |
-| 01:56–02:36 | Adaptarea cu acordul utilizatorului | GetFit |
-| 02:36–03:14 | Mese și Alimentație | `215815`, `215902`, `220035` |
-| 03:14–03:34 | Progres și continuitate | GetFit |
-| 03:34–03:54 | Cum funcționează GetFit | GetFit |
-| 03:54–04:00 | Încheiere | `215430` |
+| Timp | Durată | Secvență | Joc |
+| --- | --- | --- | --- |
+| 00:00–00:12 | 12 s | Jason și primul telefon | `215430`, `215711` |
+| 00:12–00:27 | 15 s | Profil și preferințe | GetFit |
+| 00:27–00:45 | 18 s | Trei variante, un program | GetFit |
+| 00:45–00:57 | 12 s | Antrenamentul | `215540`, `215617`, `215711` |
+| 00:57–01:12 | 15 s | Înregistrarea antrenamentului | GetFit |
+| 01:12–01:34 | 22 s | Recomandarea și alegerea | GetFit |
+| 01:34–01:56 | 22 s | Alimentație | `215815`, `215902`, `220035` |
+| 01:56–02:00 | 4 s | Încheiere | `215430` |
 
-## F01 — Acasă la Jason
+## F01 — Jason și primul telefon
 
-**Timp:** 00:00–00:16
+**Timp:** 00:00–00:12
 
-Casa, personajul și primul telefon. Păstrăm tranziția continuă aprobată. După pornire începem parcursul unui profil nou.
+Casa, personajul și tranziția continuă aprobată. Animația pornește în telefon, apoi camera intră în GetFit.
 
-**Text:** „O zi. Un ritm. GetFit.”
+**Text:** „În ritmul tău.”
 
-**Notă de montaj:** Aproximativ 8–11 s de joc și telefon, apoi GetFit. Destinația după splash poate fi selectorul de profiluri, păstrând mișcarea aprobată.
+**Notă de montaj:** Aproximativ 2 s casa + 2 s gestul + 7,5 s tranziția. Păstrăm efectul aprobat și destinația potrivită parcursului de creare a profilului.
 
 ## F02 — Profil și preferințe
 
-**Timp:** 00:16–00:40
+**Timp:** 00:12–00:27
 
-Creăm profilul fictiv Jason, setăm PIN-ul și alegem obiectivul, experiența, sala, echipamentul, zilele și minutele disponibile.
+Creăm profilul Jason cu PIN. Alegem obiectivul, sala, zilele și minutele disponibile; completările se arată în tăieturi scurte.
 
 **Text:** „Obiectivul tău. Timpul tău.”
 
-**Notă de montaj:** Exemplu propus: condiție fizică, 3 zile pe săptămână, 45 minute; sală. Greutatea corpului rămâne opțională.
+**Notă de montaj:** Doar câmpurile esențiale, fără a citi tot formularul. Date fictive de prezentare.
 
-## F03 — Trei programe și alegerea
+## F03 — Trei variante, un program
 
-**Timp:** 00:40–01:10
+**Timp:** 00:27–00:45
 
-Generăm trei variante, deschidem două zile pentru a vedea diferențele și păstrăm un program. Arătăm cele opt săptămâni.
+Generăm trei variante, comparăm vizual câteva exerciții, alegem una și arătăm programul de opt săptămâni.
 
 **Text:** „3 variante. Tu alegi.”
 
-**Notă de montaj:** Toate au același profil și orar; nu prezentăm scorurile algoritmilor în interfața utilizatorului.
+**Notă de montaj:** Același profil și orar. Diferențele sunt exercițiile și combinațiile; fără prezentarea algoritmilor sau scorurilor.
 
-## F04 — Din plan în mișcare
+## F04 — Antrenamentul
 
-**Timp:** 01:10–01:28
+**Timp:** 00:45–00:57
 
-O zi de antrenament, încălzire și instrucțiuni; intercalăm 2–3 s din câteva exerciții din joc.
+Deschidem o zi și instrucțiunile unui exercițiu. Trei inserții din joc leagă programul de mișcare.
 
-**Text:** „8 săptămâni. Un plan clar.”
+**Text:** „Un plan clar. Trecem la mișcare.”
 
-**Notă de montaj:** Montajul sportiv ocupă circa 6–8 s. Selectăm 3–4 fragmente potrivite; nu le prezentăm ca animații deja incluse în catalog.
+**Notă de montaj:** Circa 6 s joc, câte 2 s din trei exerciții. Sacul 215502 rămâne rezervă; nu este obligatoriu să folosim toate sursele.
 
-## F05 — Jurnalul
+## F05 — Înregistrarea antrenamentului
 
-**Timp:** 01:28–01:56
+**Timp:** 00:57–01:12
 
-Înregistrăm seriile, repetările, greutatea de lucru și dificultatea. Se vede salvarea antrenamentului.
+Notăm seriile, repetările, greutatea de lucru și dificultatea. Salvăm antrenamentul.
 
-**Text:** „Fiecare antrenament contează.”
+**Text:** „Notezi cum a fost.”
 
-**Notă de montaj:** Istoric fictiv de prezentare; fără promisiuni de rezultate fizice.
+**Notă de montaj:** Prim-planuri scurte pe câmpuri și salvare. Nu deschidem secțiunea Progres sau un capitol separat de istoric.
 
-## F06 — Adaptarea cu acordul utilizatorului
+## F06 — Recomandarea și alegerea
 
-**Timp:** 01:56–02:36
+**Timp:** 01:12–01:34
 
-Arătăm istoricul mai multor antrenamente, solicităm recomandarea, citim motivul și confirmăm schimbarea pentru săptămânile viitoare.
+După câteva antrenamente demonstrative, arătăm recomandarea, motivul, confirmarea utilizatorului și programul viitor actualizat.
 
 **Text:** „Planul evoluează. Tu decizi.”
 
-**Notă de montaj:** Momentul central. Minimum 3 înregistrări ale versiunii curente și observații repetate pentru exercițiu; folosim motorul real și date fictive, marcate discret „Exemplu de utilizare”.
+**Notă de montaj:** Moment central: motorul real, minimum 3 înregistrări și dovezi repetate pentru exercițiu. Marcaj discret „Exemplu de utilizare”. Arătăm rezultatul în plan, nu un capitol tehnic.
 
-## F07 — Mese și Alimentație
+## F07 — Alimentație
 
-**Timp:** 02:36–03:14
+**Timp:** 01:34–01:56
 
-Băutură sau masă, apoi al doilea telefon. O versiune scurtă a tranziției conduce la Alimentație: preferințe, trei meniuri, alegere și rețetă cu ingrediente și preparare.
+Masă sau băutură, al doilea telefon și o tranziție scurtă către Alimentație. Alegem preferințe, un meniu și deschidem fotografia, ingredientele și prepararea rețetei.
 
 **Text:** „Mișcare și alimentație, în același ritm.”
 
-**Notă de montaj:** Circa 6–9 s de joc în acest bloc. Primul splash complet apare numai la deschidere; al doilea acces arată navigarea spre Alimentație. Valorile rețetei nu sunt prezentate ca analiză a mesei filmate în joc.
+**Notă de montaj:** Circa 4–5 s joc și telefon în acest bloc. Folosim selectiv 1–2 mese. Al doilea acces păstrează stilul aprobat, fără repetarea întregii porniri.
 
-## F08 — Progres și continuitate
+## F08 — Încheiere
 
-**Timp:** 03:14–03:34
+**Timp:** 01:56–02:00
 
-Istoricul și progresul din date introduse, greutatea opțională, copia de siguranță; scurt Windows/Android și tema luminoasă/întunecată.
-
-**Text:** „Vezi ce ai făcut. Știi ce urmează.”
-
-**Notă de montaj:** Nu afirmăm rezultate după două luni dacă folosim istoric fictiv; arătăm funcțiile, nu o transformare fizică inventată.
-
-## F09 — Cum funcționează GetFit
-
-**Timp:** 03:34–03:54
-
-Trei cartonașe tehnice: Profil → trei variante; Jurnal → recomandare → acceptare; Date locale → profiluri separate și PIN.
-
-**Text:** „Cum funcționează GetFit.”
-
-**Notă de montaj:** Bloc tehnic de 20 s cerut explicit. SA/TS/ACO construiesc variantele; regulile jurnalului produc recomandările. Datele versiunii offline curente sunt criptate în IndexedDB. Nu confundăm adaptarea cu o reantrenare automată a algoritmilor.
-
-## F10 — Încheiere
-
-**Timp:** 03:54–04:00
-
-Scurtă revenire la casa lui Jason, apoi identitatea GetFit.
+Scurtă revenire la Jason sau casă, apoi identitatea GetFit.
 
 **Text:** „GetFit. În ritmul tău.”
 
-**Notă de montaj:** Circa 2 s de joc, apoi logo. Folosim cadrul existent; nu presupunem o scenă de noapte care nu a fost filmată.
+**Notă de montaj:** Circa 1 s cadru de joc, apoi 3 s logo. Fără ecrane despre platforme, teme, backup sau tehnică.
 
-## Unde și de ce apare jocul
+## Cadrele de joc
 
-- Deschiderea: stabilim personajul și facem primul acces la GetFit.
-- Antrenamentul: mișcarea personajului leagă planul de jurnal.
-- Alimentația: mesele și al doilea telefon introduc meniurile și rețetele.
-- Încheierea: revenim pentru un moment la personaj, apoi rămâne marca GetFit.
+Jocul apare la început, în montajul antrenamentului, în trecerea către Alimentație și foarte scurt la final. Țintă: aproximativ 18–22 s de joc și intrări în telefon, incluzând suprapunerile. Restul timpului prezintă aplicația.
 
-Țintă de montaj: circa 25–35 s de joc și intrări în telefon, în funcție de măsurarea exactă a suprapunerilor. Restul timpului se concentrează pe aplicație. Nu este nevoie să folosim integral toate înregistrările.
+Nu folosim obligatoriu toate sursele. Nu introducem alte capitole după alimentație; finalul începe la 01:56.
 
-## Ritm și continuitate
+## Limite de montaj
 
-Folosim o singură pornire completă cu logo, la primul acces în telefon. La Alimentație păstrăm stilul camerei, dar scurtăm tranziția și navigăm spre secțiune. Etapele adaptării rămân suficient timp pe ecran pentru a fi înțelese.
-
-Profilul Jason trebuie creat înaintea generării. Captura Acasă din proba aprobată era un reper pentru efect; în filmul complet, după acel efect, destinația se poate schimba în selectorul de profiluri pentru o ordine firească. Mișcarea și identitatea aprobate rămân reperul.
-
-## Tehnic, pe scurt
-
-- **SA / TS / ACO:** caută programe care respectă profilul și restricțiile; utilizatorul vede trei variante.
-- **Jurnal și reguli de adaptare:** recomandări după dovezi repetate; utilizatorul acceptă; se schimbă săptămânile viitoare.
-- **Stocare:** profiluri locale, PIN și date criptate pe dispozitiv; versiunea offline actuală folosește IndexedDB.
-
-Nu promitem modificări complet autonome, analiză calorică a cadrelor din joc sau sincronizare între dispozitive care nu există încă.
+- Pornirea în telefon și continuitatea aprobate rămân reperul.
+- Recomandarea rămâne suficient timp pentru citirea motivului și confirmarea utilizatorului.
+- Datele fictive sunt folosite doar pentru demonstrarea funcțiilor.
+- Nu introducem Progres, backup, platforme, teme sau explicații tehnice sub alt titlu.
+- Preferința muzicală rămâne Poker Face; fișierul audio nu a fost primit.
 
 [[GetFit - 00 Porneste de aici]] · [[GetFit - 06 Materiale GTA]]
