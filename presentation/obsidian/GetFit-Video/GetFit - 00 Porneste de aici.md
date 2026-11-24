@@ -53,4 +53,4 @@ Editarea directă prin CLI de pe calculator ar necesita Obsidian deschis și act
 
 ## Revizia v3
 
-Toate sursele au fost primite direct în chat. Proba de 15,8 secunde este disponibilă în [[GetFit - 07 Proba telefon]]. Montajul complet și demonstrația adaptării rămân de realizat.
+Toate sursele au fost primite direct în chat. Proba de 16,8 secunde este disponibilă în [[GetFit - 07 Proba telefon]]. Montajul complet și demonstrația adaptării rămân de realizat.

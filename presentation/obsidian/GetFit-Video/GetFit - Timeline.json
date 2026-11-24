@@ -144,5 +144,11 @@
   "revision": "v3 - surse primite; proba telefon",
   "source_folder": "https://drive.google.com/drive/folders/1rhZF9VnZwl5hdhMM1KFDlxFMNIp-OFAe?usp=sharing",
   "source_inspection_status": "8 clips downloaded directly and inspected",
-  "preview_duration_seconds": 15.8
+  "preview_duration_seconds": 16.8,
+  "preview_sequence": [
+    "zoom_phone",
+    "loading_center",
+    "slide_right_while_loading",
+    "mobile_home"
+  ]
 }

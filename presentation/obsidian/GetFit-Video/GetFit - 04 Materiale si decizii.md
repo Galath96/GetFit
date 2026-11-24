@@ -47,7 +47,7 @@ Toate cele opt înregistrări au fost descărcate și verificate în workspace. 
 - [x] Cele opt clipuri GTA originale.
 - [ ] Muzică finală aleasă sau pregătită.
 - [ ] Înregistrări noi, cu profilurile de prezentare și demonstrația recomandării.
-- [x] Urmărirea ecranului și proba introductivă de 15,8 secunde.
+- [x] Urmărirea ecranului și proba introductivă de 16,8 secunde.
 - [ ] Evaluarea probei de către utilizator.
 - [ ] Montaj complet, text, sunet și export final.
 

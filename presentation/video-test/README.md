@@ -1,6 +1,6 @@
 # GetFit — probă cu telefonul
 
-Proba are 15,8 secunde, 1920 × 1080, 30 fps, MP4 H.264/AAC. Arată casa lui Jason, telefonul din înregistrarea utilizatorului, înlocuirea pictogramei Fitness cu GF, selecția și apăsarea ei, animația GetFit, tranziția către aplicația reală și identitatea de final. Textele sunt în română. Versiunea curentă conține numai efectele de apăsare și tranziție. Muzica veche a fost eliminată. Piesa preferată este Lady Gaga — Poker Face; fișierul audio nu a fost încă furnizat.
+Proba curentă are 16,8 secunde, 1920 × 1080, 30 fps, MP4 H.264/AAC. Arată casa lui Jason, telefonul din înregistrarea utilizatorului, înlocuirea pictogramei Fitness cu GF, selecția și apăsarea ei, animația GetFit, tranziția către aplicația reală și identitatea de final. Textele sunt în română. Versiunea curentă conține numai efectele de apăsare și tranziție. Muzica veche a fost eliminată. Piesa preferată este Lady Gaga — Poker Face; fișierul audio nu a fost încă furnizat.
 
 Înregistrările originale sunt păstrate separat. Scriptul nu modifică aplicația sau datele utilizatorilor. Captura GetFit folosește un profil fictiv Jason într-un context temporar al browserului. Proba este un montaj, nu o integrare în joc.
 
@@ -20,12 +20,12 @@ Pe Linux, fontul implicit este DejaVu Sans. Pe Windows, schimbați cele două c�
 ## Puncte de editare
 
 - 00:00–00:02,80: casa, titlul.
-- 00:02,80–00:07,20: intrarea în telefon și navigarea în grila existentă.
-- 00:07,20–00:07,65: selecția GetFit și scurta apăsare.
-- 00:07,65–00:08,00: lansarea GetFit în telefon, accelerată pentru montaj.
-- 00:08,00–00:08,65: apropiere rapidă, blur de mișcare și stabilizarea ecranului mobil.
-- 00:08,65–00:13,80: captura mobilă, profilul fictiv Jason și meniul lateral.
-- 00:13,80–00:15,80: încheierea.
+- 00:02,80–00:07,65: telefonul, navigarea spre GF și apăsarea.
+- 00:07,65–00:08,20: zoom pe telefon; aplicația încă nu apare separat.
+- 00:08,20–00:08,85: pornirea aplicației în centrul cadrului, fără deplasare laterală.
+- 00:08,85–00:09,55: aplicația se deplasează din centru spre dreapta, continuând animația de pornire.
+- 00:09,55–00:14,80: interfața mobilă și meniul lateral.
+- 00:14,80–00:16,80: identitatea de final.
 
 Urmărirea în perspectivă folosește puncte optice pe ecran și o omografie verificată în ambele direcții. `phone-tracking.json` păstrează patrulaterele urmărite de la 15,30 s până la sfârșitul sursei, plus numărul punctelor valide. Poziția inițială a ecranului și timpii sunt editabili în script.
 
@@ -46,3 +46,7 @@ python render_phone_preview.py --sources sources.json --assets assets --out outp
 ```
 
 Parametrul `--music-start` indică secunda de început a fragmentului. Până la primirea audio-ului, exportul are doar sunetele originale ale tranziției; nu conține piesa solicitată și nu pretinde sincronizare cu ritmul ei.
+
+## Revizia v4 — zoom, centru, apoi dreapta
+
+Cele trei mișcări sunt secvențiale: zoom-ul se încheie înainte ca aplicația să apară separat; ecranul de pornire rămâne apoi în centru timp de 0,65 s; deplasarea spre dreapta durează alte 0,70 s și păstrează animația de pornire activă. Interfața mobilă se vede după această deplasare. Durata curentă este 16,8 s. Numele arhivei cu această revizie este `GetFit-proba-zoom-centru-dreapta-editabil.zip`.
