@@ -13,7 +13,8 @@ tags: [getfit, video]
 
 Filmul complet este exportat: **02:00, 1920 × 1080, 60 fps**, cu texte în română, fără narator. Tranziția continuă aprobată pornește în telefonul personajului. Parcursul arată profilul, trei programe, antrenamentul, jurnalul, ajustarea acceptată și alimentația.
 
-- [[GetFit - 11 Film exportat]] — livrabile și verificări.
+- [[GetFit - 12 Revizie fluida]] — revizia curentă, cu navigare video și viewport întreg.
+- [[GetFit - 11 Film exportat]] — primul export, păstrat ca versiune anterioară.
 - [[GetFit - 10 Film complet]] — scenariul de două minute.
 - [[GetFit - Film complet.canvas]] — planșa scenelor.
 - [[GetFit - 09 Tranzitie continua]] — tranziția aprobată.

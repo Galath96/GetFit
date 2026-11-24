@@ -3,7 +3,7 @@
   "approved_transition": "Media/GetFit - tranzitie continua 60fps.mp4",
   "approval": "Explicit user approval: ИДЕЛАЬНО; щас шикарно",
   "proposed_full_duration_seconds": 120,
-  "full_scenario_status": "production_authorized_and_exported",
+  "full_scenario_status": "fluid_revision_exported_and_verified",
   "music_file_status": "pending",
   "required_full_duration_seconds": 120,
   "technical_block_status": "removed_by_latest_user_request",
@@ -16,7 +16,24 @@
   ],
   "production_authorization": "Всё, делай видос",
   "exported_duration_seconds": 120,
-  "exported_video": "GetFit-prezentare-2-minute.mp4",
-  "editable_project": "GetFit-montaj-editabil.zip",
-  "audio_status": "sound_effects_only; requested song file pending"
+  "exported_video": "GetFit-prezentare-fluida.mp4",
+  "editable_project": "GetFit-montaj-fluid-editabil.zip",
+  "audio_status": "sound_effects_only; requested song file pending",
+  "video_revision_request": {
+    "date": "2026-11-25",
+    "reference_urls": [
+      "https://pin.it/6Dl3fLoJL",
+      "https://pin.it/79Z6BvrcI",
+      "https://pin.it/1bIrDcahW",
+      "https://pin.it/4TI9ViOhe"
+    ],
+    "reference_access": "all four short links returned proxy CONNECT 403; examples not viewed",
+    "requirements": [
+      "Elimină imaginile statice și cardurile UI decupate",
+      "Arată viewport-ul întreg al aplicației, cu derulare, apăsări și navigare reale",
+      "Tranziții line pe tot parcursul filmului",
+      "Păstrează limita de 120 s și tranziția aprobată din telefon"
+    ],
+    "status": "implemented_and_exported"
+  }
 }
