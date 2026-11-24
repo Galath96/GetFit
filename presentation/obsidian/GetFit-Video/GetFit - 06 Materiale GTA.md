@@ -25,7 +25,7 @@ Toate cele opt fișiere au fost primite direct în chat și descărcate. Metadat
 
 ## Proba realizată
 
-Sunt folosite casa din `215430` și telefonul din `215711`. Telefonul este urmărit în perspectivă; pictograma GF și animația GetFit sunt compuse pe suprafața ecranului. După apropiere apare o înregistrare reală GetFit, cu profilul fictiv Jason. Proba are 16,8 secunde, muzică instrumentală originală și texte în română.
+Sunt folosite casa din `215430` și telefonul din `215711`. Telefonul este urmărit în perspectivă; pictograma GF și animația GetFit sunt compuse pe suprafața ecranului. După apropiere apare o înregistrare reală GetFit, cu profilul fictiv Jason. Probele vechi sunt păstrate ca istoric. Tranziția continuă de 7,5 s la 60 fps din [[GetFit - 09 Tranzitie continua]] este aprobată; are doar efecte sonore.
 
 Fișierul `220035` oferă al doilea telefon vizibil, potrivit pentru tranziția către Alimentație. Acest montaj nu este încă realizat.
 

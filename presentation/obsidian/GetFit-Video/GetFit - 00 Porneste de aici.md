@@ -62,3 +62,7 @@ Toate sursele au fost primite direct în chat. Proba de 16,8 secunde este dispon
 ## Proba curentă după referința video
 
 [[GetFit - 09 Tranzitie continua]] este proba curentă: aceeași proiecție pentru telefon și aplicație, mișcare continuă la 60 fps. Se așteaptă evaluarea utilizatorului. Cele trei variante anterioare rămân disponibile în [[GetFit - 08 Variante tranzitie]].
+
+## Scenariul complet — în discuție
+
+Tranziția din [[GetFit - 09 Tranzitie continua]] este aprobată. [[GetFit - 10 Film complet]] și [[GetFit - Film complet.canvas]] propun un film de 4 minute, cu locurile exacte ale cadrelor de joc și blocul tehnic de 20 s solicitat de utilizator. Scenariul complet nu este încă aprobat.

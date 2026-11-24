@@ -1,0 +1,152 @@
+{
+  "status": "proposal_under_discussion",
+  "duration_seconds": 240,
+  "fps": 60,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "voiceover": false,
+  "language": "ro",
+  "transition_approval": {
+    "status": "approved",
+    "asset": "Media/GetFit - tranzitie continua 60fps.mp4",
+    "approved_scope": "visual transition and startup inside phone; full scenario remains a proposal"
+  },
+  "technical_block": {
+    "status": "requested_by_user",
+    "start": 214,
+    "end": 234,
+    "duration": 20
+  },
+  "music": {
+    "preferred": "Lady Gaga - Poker Face",
+    "status": "awaiting user audio file"
+  },
+  "scenes": [
+    {
+      "id": "F01",
+      "start": 0,
+      "end": 16,
+      "duration": 16,
+      "title": "Acasă la Jason",
+      "shot": "Casa, personajul și primul telefon. Păstrăm tranziția continuă aprobată. După pornire începem parcursul unui profil nou.",
+      "caption": "O zi. Un ritm. GetFit.",
+      "game_sources": [
+        "215430",
+        "215711"
+      ],
+      "notes": "Aproximativ 8–11 s de joc și telefon, apoi GetFit. Destinația după splash poate fi selectorul de profiluri, păstrând mișcarea aprobată."
+    },
+    {
+      "id": "F02",
+      "start": 16,
+      "end": 40,
+      "duration": 24,
+      "title": "Profil și preferințe",
+      "shot": "Creăm profilul fictiv Jason, setăm PIN-ul și alegem obiectivul, experiența, sala, echipamentul, zilele și minutele disponibile.",
+      "caption": "Obiectivul tău. Timpul tău.",
+      "game_sources": [],
+      "notes": "Exemplu propus: condiție fizică, 3 zile pe săptămână, 45 minute; sală. Greutatea corpului rămâne opțională."
+    },
+    {
+      "id": "F03",
+      "start": 40,
+      "end": 70,
+      "duration": 30,
+      "title": "Trei programe și alegerea",
+      "shot": "Generăm trei variante, deschidem două zile pentru a vedea diferențele și păstrăm un program. Arătăm cele opt săptămâni.",
+      "caption": "3 variante. Tu alegi.",
+      "game_sources": [],
+      "notes": "Toate au același profil și orar; nu prezentăm scorurile algoritmilor în interfața utilizatorului."
+    },
+    {
+      "id": "F04",
+      "start": 70,
+      "end": 88,
+      "duration": 18,
+      "title": "Din plan în mișcare",
+      "shot": "O zi de antrenament, încălzire și instrucțiuni; intercalăm 2–3 s din câteva exerciții din joc.",
+      "caption": "8 săptămâni. Un plan clar.",
+      "game_sources": [
+        "215502",
+        "215540",
+        "215617",
+        "215711"
+      ],
+      "notes": "Montajul sportiv ocupă circa 6–8 s. Selectăm 3–4 fragmente potrivite; nu le prezentăm ca animații deja incluse în catalog."
+    },
+    {
+      "id": "F05",
+      "start": 88,
+      "end": 116,
+      "duration": 28,
+      "title": "Jurnalul",
+      "shot": "Înregistrăm seriile, repetările, greutatea de lucru și dificultatea. Se vede salvarea antrenamentului.",
+      "caption": "Fiecare antrenament contează.",
+      "game_sources": [],
+      "notes": "Istoric fictiv de prezentare; fără promisiuni de rezultate fizice."
+    },
+    {
+      "id": "F06",
+      "start": 116,
+      "end": 156,
+      "duration": 40,
+      "title": "Adaptarea cu acordul utilizatorului",
+      "shot": "Arătăm istoricul mai multor antrenamente, solicităm recomandarea, citim motivul și confirmăm schimbarea pentru săptămânile viitoare.",
+      "caption": "Planul evoluează. Tu decizi.",
+      "game_sources": [],
+      "notes": "Momentul central. Minimum 3 înregistrări ale versiunii curente și observații repetate pentru exercițiu; folosim motorul real și date fictive, marcate discret „Exemplu de utilizare”."
+    },
+    {
+      "id": "F07",
+      "start": 156,
+      "end": 194,
+      "duration": 38,
+      "title": "Mese și Alimentație",
+      "shot": "Băutură sau masă, apoi al doilea telefon. O versiune scurtă a tranziției conduce la Alimentație: preferințe, trei meniuri, alegere și rețetă cu ingrediente și preparare.",
+      "caption": "Mișcare și alimentație, în același ritm.",
+      "game_sources": [
+        "215815",
+        "215902",
+        "220035"
+      ],
+      "notes": "Circa 6–9 s de joc în acest bloc. Primul splash complet apare numai la deschidere; al doilea acces arată navigarea spre Alimentație. Valorile rețetei nu sunt prezentate ca analiză a mesei filmate în joc."
+    },
+    {
+      "id": "F08",
+      "start": 194,
+      "end": 214,
+      "duration": 20,
+      "title": "Progres și continuitate",
+      "shot": "Istoricul și progresul din date introduse, greutatea opțională, copia de siguranță; scurt Windows/Android și tema luminoasă/întunecată.",
+      "caption": "Vezi ce ai făcut. Știi ce urmează.",
+      "game_sources": [],
+      "notes": "Nu afirmăm rezultate după două luni dacă folosim istoric fictiv; arătăm funcțiile, nu o transformare fizică inventată."
+    },
+    {
+      "id": "F09",
+      "start": 214,
+      "end": 234,
+      "duration": 20,
+      "title": "Cum funcționează GetFit",
+      "shot": "Trei cartonașe tehnice: Profil → trei variante; Jurnal → recomandare → acceptare; Date locale → profiluri separate și PIN.",
+      "caption": "Cum funcționează GetFit.",
+      "game_sources": [],
+      "notes": "Bloc tehnic de 20 s cerut explicit. SA/TS/ACO construiesc variantele; regulile jurnalului produc recomandările. Datele versiunii offline curente sunt criptate în IndexedDB. Nu confundăm adaptarea cu o reantrenare automată a algoritmilor."
+    },
+    {
+      "id": "F10",
+      "start": 234,
+      "end": 240,
+      "duration": 6,
+      "title": "Încheiere",
+      "shot": "Scurtă revenire la casa lui Jason, apoi identitatea GetFit.",
+      "caption": "GetFit. În ritmul tău.",
+      "game_sources": [
+        "215430"
+      ],
+      "notes": "Circa 2 s de joc, apoi logo. Folosim cadrul existent; nu presupunem o scenă de noapte care nu a fost filmată."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 title: "GetFit — tranziție continuă după referință"
 project: GetFit
 date: 2026-11-25
-status: asteapta-feedback
+status: aprobat
 language: ro
 tags:
   - getfit
@@ -29,6 +29,6 @@ Utilizatorul a furnizat un exemplu video și a cerut să fie urmărite în speci
 
 Zecile de cadre ale animației au fost capturate din SVG-ul și CSS-ul reale ale aplicației, la 780 × 1688, pentru a păstra claritatea la zoom. Ecranul de după pornire este captura reală a paginii mobile, fără interacțiuni noi în această probă. Apropierea camerei folosește cinci eșantioane temporale pentru un blur discret; deplasarea laterală păstrează textul clar. Sunetul conține numai efecte discrete; fișierul Poker Face rămâne în așteptare.
 
-Proba este pregătită pentru evaluare. Nu este marcată ca tranziție finală aprobată. [[GetFit - 08 Variante tranzitie]] păstrează cele trei variante anterioare.
+Utilizatorul a aprobat explicit această probă: „ИДЕЛАЬНО … щас шикарно”. Mișcarea, continuitatea și stilul devin reperul montajului. Scenariul filmului complet rămâne în discuție. [[GetFit - 08 Variante tranzitie]] păstrează cele trei variante anterioare.
 
 [[GetFit - 00 Porneste de aici]] · [[GetFit - 06 Materiale GTA]]
