@@ -54,3 +54,7 @@ Editarea directă prin CLI de pe calculator ar necesita Obsidian deschis și act
 ## Revizia v3
 
 Toate sursele au fost primite direct în chat. Proba de 16,8 secunde este disponibilă în [[GetFit - 07 Proba telefon]]. Montajul complet și demonstrația adaptării rămân de realizat.
+
+## Variante curente ale tranziției
+
+[[GetFit - 08 Variante tranzitie]] prezintă trei probe: animația pornește întâi în telefon, apoi urmează zoom-ul. Se așteaptă alegerea variantei. Proba din [[GetFit - 07 Proba telefon]] rămâne ca revizie anterioară.

@@ -50,3 +50,13 @@ Parametrul `--music-start` indică secunda de început a fragmentului. Până la
 ## Revizia v4 — zoom, centru, apoi dreapta
 
 Cele trei mișcări sunt secvențiale: zoom-ul se încheie înainte ca aplicația să apară separat; ecranul de pornire rămâne apoi în centru timp de 0,65 s; deplasarea spre dreapta durează alte 0,70 s și păstrează animația de pornire activă. Interfața mobilă se vede după această deplasare. Durata curentă este 16,8 s. Numele arhivei cu această revizie este `GetFit-proba-zoom-centru-dreapta-editabil.zip`.
+
+## Variantele curente — pornire în telefon înaintea zoom-ului
+
+`render_transition_options.py` creează trei probe de câte 7 secunde, plus comparația de aproximativ 21 s. Toate păstrează perspectiva camerei și pornesc animația în telefon înaintea apropierii. Diferă doar tranziția: apropiere continuă, zoom cu impuls cyan sau zoom cu tăietură. Aceasta este direcția curentă; ordinea din proba v4 este păstrată ca istoric.
+
+```sh
+python render_transition_options.py --sources sources.json --tracking output/phone-tracking.json --startup GetFit-pornire-telefon-1.1.1.mp4 --mobile sources/getfit-home-jason-mobil.mp4 --assets assets --out variante
+```
+
+Opțional, `--style 1`, `--style 2` sau `--style 3` exportă doar varianta indicată. Piesa muzicală rămâne în așteptarea fișierului utilizatorului; probele conțin doar efecte.
