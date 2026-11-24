@@ -59,12 +59,18 @@ def sfx(path):
     with wave.open(str(path),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(sr);f.writeframes(np.int16(np.stack([a,a],1)*32767).tobytes())
 
 def main():
+    global DURATION,CLICK,ZOOM,PEAK,CENTER,SLIDE,HOME
     parser=argparse.ArgumentParser()
     for name in ['sources','tracking','startup-dir','home','assets','out']:parser.add_argument('--'+name,required=True,type=Path)
+    parser.add_argument('--source-name',default='215711')
+    parser.add_argument('--source-start',type=float,default=18.8)
+    parser.add_argument('--source-duration',type=float,default=64/60)
+    parser.add_argument('--resume',action='store_true')
     args=parser.parse_args();out=args.out;out.mkdir(exist_ok=True,parents=True)
-    source=Path(next(x['path'] for x in json.loads(args.sources.read_text()) if x['name']=='215711'))
+    if args.resume:DURATION,CLICK,ZOOM,PEAK,CENTER,SLIDE,HOME=4.2,.35,1.05,1.55,2.0,2.15,2.8
+    source=Path(next(x['path'] for x in json.loads(args.sources.read_text()) if x['name']==args.source_name))
     if not source.is_absolute():source=args.sources.parent/source
-    phone=read_video(source,18.8,64/FPS)
+    phone=read_video(source,args.source_start,args.source_duration)
     track=json.loads(args.tracking.read_text());qs=np.array(track['quads'],np.float32)
     def physical_quad(source_time):
         u=np.clip((source_time-track['source_start'])*track['fps'],0,len(qs)-1);i=int(u);return qs[i]*(1-(u-i))+qs[min(i+1,len(qs)-1)]*(u-i)
@@ -86,7 +92,7 @@ def main():
         fade=ease((t-2.6)/.65)
         if fade:world=cv2.addWeighted(world,1-fade,background,fade,0)
         if t>=CLICK:
-            age=t-CLICK;screen=startup[min(round(age*FPS),len(startup)-1)]
+            age=t-CLICK;screen=home if args.resume else startup[min(round(age*FPS),len(startup)-1)]
             if t>=HOME:
                 f=ease((t-HOME)/.24);screen=cv2.addWeighted(screen,1-f,home,f,0)
             grow=ease(age/.18)
@@ -103,7 +109,7 @@ def main():
     shots={96:'01-pornire-in-telefon',128:'02-inceput-zoom',167:'03-camera-apropiata',210:'04-centru',246:'05-spre-dreapta',330:'06-mobil'}
     trajectory=[]
     for i in range(round(DURATION*FPS)):
-        t=i/FPS;idx=min(i,len(phone)-1);source_time=18.8+idx/FPS;q=physical_quad(source_time);base=phone[idx]
+        t=i/FPS;idx=min(i,len(phone)-1);source_time=args.source_start+idx/FPS;q=physical_quad(source_time);base=phone[idx]
         if t<CLICK+.18:
             state=2 if CLICK-.1<=t<CLICK else 1 if source_time>=19.3 else 0
             base=over(base,warp_layer(layers[state],q))
@@ -119,7 +125,7 @@ def main():
     encoder.stdin.close();assert encoder.wait()==0
     sound=out/'sfx.wav';sfx(sound)
     subprocess.run(['ffmpeg','-v','error','-i',str(out/'picture.mp4'),'-i',str(sound),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart','-y',str(out/'GetFit-tranzitie-continua-60fps.mp4')],check=True)
-    (out/'camera-path.json').write_text(json.dumps({'fps':FPS,'duration':DURATION,'motion_blur_samples':5,'motion_blur_phase':'camera movement only; sharp lateral UI motion','source_start':18.8,'phases':{'launch_in_phone':CLICK,'camera_start':ZOOM,'closest':PEAK,'centered':CENTER,'slide_right':SLIDE,'mobile_home':HOME},'samples':trajectory},indent=2))
+    (out/'camera-path.json').write_text(json.dumps({'fps':FPS,'duration':DURATION,'motion_blur_samples':5,'motion_blur_phase':'camera movement only; sharp lateral UI motion','source_start':args.source_start,'phases':{'launch_in_phone':CLICK,'camera_start':ZOOM,'closest':PEAK,'centered':CENTER,'slide_right':SLIDE,'mobile_home':HOME},'samples':trajectory},indent=2))
     print('Export continuu gata',flush=True)
 
 if __name__=='__main__':main()

@@ -3,7 +3,7 @@
   "approved_transition": "Media/GetFit - tranzitie continua 60fps.mp4",
   "approval": "Explicit user approval: ИДЕЛАЬНО; щас шикарно",
   "proposed_full_duration_seconds": 120,
-  "full_scenario_status": "timing revised to user constraints",
+  "full_scenario_status": "production_authorized_and_exported",
   "music_file_status": "pending",
   "required_full_duration_seconds": 120,
   "technical_block_status": "removed_by_latest_user_request",
@@ -13,5 +13,10 @@
     "Windows / Android",
     "Teme",
     "Bloc tehnic pentru profesor"
-  ]
+  ],
+  "production_authorization": "Всё, делай видос",
+  "exported_duration_seconds": 120,
+  "exported_video": "GetFit-prezentare-2-minute.mp4",
+  "editable_project": "GetFit-montaj-editabil.zip",
+  "audio_status": "sound_effects_only; requested song file pending"
 }

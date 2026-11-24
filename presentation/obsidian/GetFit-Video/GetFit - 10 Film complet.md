@@ -2,7 +2,7 @@
 title: "GetFit — scenariu de două minute"
 project: GetFit
 date: 2026-11-25
-status: revizuit
+status: exportat
 language: ro
 proposed_duration_seconds: 120
 voiceover: false
@@ -12,6 +12,8 @@ tags:
 ---
 
 # O zi cu Jason — 02:00
+
+> Montaj exportat la 1920 × 1080, 60 fps, exact 120 s. Vezi [[GetFit - 11 Film exportat]]. Coloana sonoră actuală conține efecte; fișierul melodiei solicitate nu a fost primit.
 
 Durata este limitată explicit de utilizator la **două minute**. Au fost eliminate capitolele despre Progres, istoric, copie de siguranță, platforme, teme și tehnica aplicației. Tranziția continuă aprobată se păstrează. Fără narator; texte scurte în română, muzică și efecte.
 
