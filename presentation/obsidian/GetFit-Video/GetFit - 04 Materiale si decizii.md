@@ -26,6 +26,14 @@ tags:
 - Muzică instrumentală electronică discretă, aproximativ 105–115 BPM, fără voce; intensitatea crește la generarea programului și scade pe explicația adaptării.
 - Efecte sonore scurte pentru telefon și tranziții, fără a acoperi muzica.
 
+## Surse filmate, confirmate de utilizator
+
+- Scena de acasă la Jason.
+- Câteva exerciții.
+- 2–3 mese, cu intrări în telefon.
+
+Confirmarea privește existența înregistrărilor; nu sunt încă descărcate și verificate în workspace. Vezi [[GetFit - 06 Materiale GTA]].
+
 ## Disponibil
 
 - [x] Aplicația funcțională 1.1.1 și fișierele locale necesare înregistrării.

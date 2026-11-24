@@ -14,6 +14,10 @@ tags:
 > [!todo] Sursa necesară
 > Înregistrarea utilizatorului, în care personajul scoate telefonul și ecranul se vede clar. Înainte de montaj se verifică perspectiva, mișcarea și eventualele degete care acoperă ecranul.
 
+## Intrarea acasă la Jason
+
+Folosim scena de acasă înregistrată de utilizator, nu o introducere generică. După alegerea programului, exercițiile din joc leagă planul de jurnal. Mai târziu, intrările în telefon din timpul meselor duc către secțiunea Alimentație.
+
 ## Secvența propusă
 
 1. **00:00–00:04:** stabilirea personajului și gestul de a scoate telefonul.
@@ -21,7 +25,7 @@ tags:
 3. **00:08–00:12:** apropiere de telefon și trecere în aplicație. Tăietura este sincronizată cu muzica sau cu un sunet scurt de interacțiune.
 4. **00:12–00:14:** intro-ul real GetFit de aproximativ 2 secunde.
 
-Numele propuse pentru profilurile de prezentare sunt **Lucia** și **Jason**. Interfața actuală folosește inițiale pentru avatar; nu pretindem că are deja o funcție de încărcare a portretelor.
+Profilul principal propus este **Jason**; **Lucia** poate apărea ca profil secundar. Interfața actuală folosește inițiale pentru avatar; nu pretindem că are deja o funcție de încărcare a portretelor.
 
 ## Ce trebuie primit
 
@@ -36,3 +40,6 @@ Un fișier MP4 sau MOV original, de aproximativ 10–20 secunde, preferabil 1080
 Aceasta este o introducere creativă prin montaj. GetFit rulează separat; nu prezentăm un mod sau o integrare tehnică deja realizată în joc.
 
 [[GetFit - 01 Scenariu#S01 — Intrarea din joc]] · [[GetFit - 04 Materiale si decizii]]
+
+
+Lista surselor și starea descărcării: [[GetFit - 06 Materiale GTA]].

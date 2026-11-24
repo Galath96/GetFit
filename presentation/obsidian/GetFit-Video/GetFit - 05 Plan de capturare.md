@@ -15,7 +15,7 @@ tags:
 
 ## Povestea profilului
 
-Lucia alege condiție fizică, trei zile de antrenament și 45 de minute. Se generează trei variante reale cu același orar și aceleași restricții. După alegere, se văd cele opt săptămâni și o zi de antrenament. Jason poate apărea ca al doilea profil, pentru a arăta separarea datelor.
+Jason alege condiție fizică, trei zile de antrenament și 45 de minute. Se generează trei variante reale cu același orar și aceleași restricții. După alegere, se văd cele opt săptămâni și o zi de antrenament. Lucia poate apărea ca al doilea profil, pentru a arăta separarea datelor.
 
 ## Dovada centrală a adaptării
 

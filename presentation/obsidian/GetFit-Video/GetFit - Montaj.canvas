@@ -38,7 +38,7 @@
       "width": 490,
       "height": 340,
       "color": "2",
-      "text": "## S01 · 00:00–00:12\n\n**Intrarea din joc**\n\nPersonajul scoate telefonul. Urmărim ecranul, introducem pictograma GF și apropiem camera până la tranziția în GetFit.\n\n> În ritmul tău.\n\n[[GetFit - 01 Scenariu#S01 — Intrarea din joc]]"
+      "text": "## S01 · 00:00–00:12\n\n**Acasă la Jason**\n\nPornim din scena de acasă a lui Jason. Gestul de a scoate telefonul introduce pictograma GF și tranziția în GetFit.\n\n> În ritmul tău.\n\n[[GetFit - 01 Scenariu#S01 — Acasă la Jason]]"
     },
     {
       "id": "3863f7c176618e36",
@@ -68,7 +68,7 @@
       "width": 490,
       "height": 340,
       "color": "#A8DCE7",
-      "text": "## S04 · 00:22–00:36\n\n**Profiluri de prezentare**\n\nAlegem profilul Lucia; Jason poate apărea ca al doilea profil. Deblocăm prin PIN.\n\n> Profiluri separate. Date pe dispozitiv.\n\n[[GetFit - 01 Scenariu#S04 — Profiluri de prezentare]]"
+      "text": "## S04 · 00:22–00:36\n\n**Profiluri de prezentare**\n\nAlegem profilul Jason și îl deblocăm prin PIN. Lucia poate apărea ca al doilea profil, pentru separarea datelor.\n\n> Profiluri separate. Date pe dispozitiv.\n\n[[GetFit - 01 Scenariu#S04 — Profiluri de prezentare]]"
     },
     {
       "id": "b116eb04121a416a",
@@ -98,7 +98,7 @@
       "width": 490,
       "height": 340,
       "color": "#A8DCE7",
-      "text": "## S07 · 01:24–01:42\n\n**Programul săptămânal**\n\nPlanul de 8 săptămâni, alegerea săptămânii, o zi de antrenament, încălzire și instrucțiunea unui exercițiu.\n\n> O rutină clară, pentru 8 săptămâni.\n\n[[GetFit - 01 Scenariu#S07 — Programul săptămânal]]"
+      "text": "## S07 · 01:24–01:42\n\n**Din program în antrenament**\n\nVedem programul săptămânal, apoi 1–2 fragmente scurte cu exercițiile înregistrate în joc. Tăiem către instrucțiunile și jurnalul GetFit.\n\n> O rutină clară, pentru 8 săptămâni.\n\n[[GetFit - 01 Scenariu#S07 — Din program în antrenament]]"
     },
     {
       "id": "d5df95fbdbbe3260",
@@ -128,7 +128,7 @@
       "width": 490,
       "height": 340,
       "color": "#A8DCE7",
-      "text": "## S10 · 02:48–03:10\n\n**Alimentație**\n\nPreferințe alimentare, meniu săptămânal și o rețetă cu fotografie, ingrediente și preparare.\n\n> Meniuri în acord cu rutina și preferințele tale.\n\n[[GetFit - 01 Scenariu#S10 — Alimentație]]"
+      "text": "## S10 · 02:48–03:10\n\n**Mese și alimentație în telefon**\n\nIntercalăm cele 2–3 mese înregistrate în joc cu intrările în telefon: preferințe alimentare, meniu și deschiderea rețetei în GetFit.\n\n> Meniuri în acord cu rutina și preferințele tale.\n\n[[GetFit - 01 Scenariu#S10 — Mese și alimentație în telefon]]"
     },
     {
       "id": "ae50175bc71bdb57",
@@ -148,7 +148,7 @@
       "width": 490,
       "height": 340,
       "color": "#A8DCE7",
-      "text": "## S12 · 03:28–03:45\n\n**Încheiere**\n\nMontaj scurt cu Windows și Android, schimbarea temei, logo 06 și mesajul final.\n\n> GetFit. În ritmul tău.\n\n[[GetFit - 01 Scenariu#S12 — Încheiere]]"
+      "text": "## S12 · 03:28–03:45\n\n**Încheiere**\n\nRevenim scurt la Jason, dacă scena de acasă permite, apoi montaj Windows/Android, tema și logo 06 cu mesajul final.\n\n> GetFit. În ritmul tău.\n\n[[GetFit - 01 Scenariu#S12 — Încheiere]]"
     },
     {
       "id": "82c94258946777ef",

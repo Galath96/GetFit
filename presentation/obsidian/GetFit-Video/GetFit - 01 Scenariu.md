@@ -11,34 +11,34 @@ tags:
 
 # Scenariu — versiune de lucru
 
-Durată propusă: **03:45**. Coloana sonoră este muzicală, fără discurs. Fiecare secvență are un mesaj principal și cadre suficient de lungi pentru a putea citi interfața.
+Durată propusă: **03:45**. Povestea urmărește o zi a lui Jason: acasă, antrenament, jurnal și adaptare, mese și alimentație, apoi progres. Coloana sonoră este muzicală, fără discurs. Fiecare secvență are un mesaj principal și cadre suficient de lungi pentru a putea citi interfața.
 
 [[GetFit - Montaj.canvas]] · [[GetFit - 02 Texte pe ecran]]
 
 | Scena | Timp | Durată | Ideea principală |
 | --- | --- | --- | --- |
-| S01 | 00:00–00:12 | 12 s | Intrarea din joc |
+| S01 | 00:00–00:12 | 12 s | Acasă la Jason |
 | S02 | 00:12–00:14 | 2 s | Identitatea GetFit |
 | S03 | 00:14–00:22 | 8 s | Ideea produsului |
 | S04 | 00:22–00:36 | 14 s | Profiluri de prezentare |
 | S05 | 00:36–00:58 | 22 s | Preferințele utilizatorului |
 | S06 | 00:58–01:24 | 26 s | Trei variante reale |
-| S07 | 01:24–01:42 | 18 s | Programul săptămânal |
+| S07 | 01:24–01:42 | 18 s | Din program în antrenament |
 | S08 | 01:42–02:10 | 28 s | Jurnalul antrenamentului |
 | S09 | 02:10–02:48 | 38 s | Adaptarea, cu acordul tău |
-| S10 | 02:48–03:10 | 22 s | Alimentație |
+| S10 | 02:48–03:10 | 22 s | Mese și alimentație în telefon |
 | S11 | 03:10–03:28 | 18 s | Progres și continuitate |
 | S12 | 03:28–03:45 | 17 s | Încheiere |
 
-## S01 — Intrarea din joc
+## S01 — Acasă la Jason
 
 **Timp:** 00:00–00:12
 
-**Imagine / acțiune:** Personajul scoate telefonul. Urmărim ecranul, introducem pictograma GF și apropiem camera până la tranziția în GetFit.
+**Imagine / acțiune:** Pornim din scena de acasă a lui Jason. Gestul de a scoate telefonul introduce pictograma GF și tranziția în GetFit.
 
 **Text principal:** „În ritmul tău.”
 
-**Notă de producție:** Așteaptă înregistrarea utilizatorului; nu folosim un cadru inventat ca înlocuitor al sursei.
+**Notă de producție:** Scena există conform utilizatorului; fișierul și timpii exacți nu au fost încă verificați.
 
 ## S02 — Identitatea GetFit
 
@@ -68,11 +68,11 @@ Reper vizual: ![[GetFit - acasa.png|520]]
 
 **Timp:** 00:22–00:36
 
-**Imagine / acțiune:** Alegem profilul Lucia; Jason poate apărea ca al doilea profil. Deblocăm prin PIN.
+**Imagine / acțiune:** Alegem profilul Jason și îl deblocăm prin PIN. Lucia poate apărea ca al doilea profil, pentru separarea datelor.
 
 **Text principal:** „Profiluri separate. Date pe dispozitiv.”
 
-**Notă de producție:** Numele Lucia și Jason sunt propuneri; folosim date demonstrative și inițialele din interfața existentă.
+**Notă de producție:** Profiluri fictive de prezentare; se păstrează inițialele folosite în interfața actuală.
 
 Reper vizual: ![[GetFit - profiluri.png|520]]
 
@@ -84,7 +84,7 @@ Reper vizual: ![[GetFit - profiluri.png|520]]
 
 **Text principal:** „Obiectivul tău. Timpul tău. Echipamentul tău.”
 
-**Notă de producție:** Exemplu propus: Lucia, condiție fizică, 3 zile/săptămână, 45 minute. Nu promitem rezultate fizice.
+**Notă de producție:** Exemplu propus: Jason, condiție fizică, 3 zile/săptămână, 45 minute. Parametrii pot fi schimbați înaintea capturii.
 
 Reper vizual: ![[GetFit - preferinte.png|520]]
 
@@ -100,15 +100,15 @@ Reper vizual: ![[GetFit - preferinte.png|520]]
 
 Reper vizual: ![[GetFit - variante.png|520]]
 
-## S07 — Programul săptămânal
+## S07 — Din program în antrenament
 
 **Timp:** 01:24–01:42
 
-**Imagine / acțiune:** Planul de 8 săptămâni, alegerea săptămânii, o zi de antrenament, încălzire și instrucțiunea unui exercițiu.
+**Imagine / acțiune:** Vedem programul săptămânal, apoi 1–2 fragmente scurte cu exercițiile înregistrate în joc. Tăiem către instrucțiunile și jurnalul GetFit.
 
 **Text principal:** „O rutină clară, pentru 8 săptămâni.”
 
-**Notă de producție:** Modelul 3D este o dezvoltare viitoare; nu îl prezentăm ca funcție deja integrată.
+**Notă de producție:** Cadrele din joc sunt montaj narativ separat; nu le prezentăm ca videoclipuri deja integrate în catalogul GetFit.
 
 Reper vizual: ![[GetFit - program.png|520]]
 
@@ -132,15 +132,15 @@ Reper vizual: ![[GetFit - program.png|520]]
 
 **Notă de producție:** Recomandările folosesc dovezi repetate pentru exercițiu; se aplică numai după acceptare. Nu simulăm o modificare înainte de colectarea datelor necesare.
 
-## S10 — Alimentație
+## S10 — Mese și alimentație în telefon
 
 **Timp:** 02:48–03:10
 
-**Imagine / acțiune:** Preferințe alimentare, meniu săptămânal și o rețetă cu fotografie, ingrediente și preparare.
+**Imagine / acțiune:** Intercalăm cele 2–3 mese înregistrate în joc cu intrările în telefon: preferințe alimentare, meniu și deschiderea rețetei în GetFit.
 
 **Text principal:** „Meniuri în acord cu rutina și preferințele tale.”
 
-**Notă de producție:** Aplicația nu calculează automat necesarul caloric personal din planul de exerciții.
+**Notă de producție:** Alegem maximum 2–3 secunde din fiecare masă și păstrăm suficient timp pentru citirea aplicației. Nu estimăm automat caloriile mesei din imagine.
 
 Reper vizual: ![[GetFit - alimentatie.png|520]]
 
@@ -160,7 +160,7 @@ Reper vizual: ![[GetFit - progres.png|520]]
 
 **Timp:** 03:28–03:45
 
-**Imagine / acțiune:** Montaj scurt cu Windows și Android, schimbarea temei, logo 06 și mesajul final.
+**Imagine / acțiune:** Revenim scurt la Jason, dacă scena de acasă permite, apoi montaj Windows/Android, tema și logo 06 cu mesajul final.
 
 **Text principal:** „GetFit. În ritmul tău.”
 

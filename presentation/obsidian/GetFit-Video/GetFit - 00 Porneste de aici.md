@@ -33,6 +33,7 @@ Acest pachet a fost creat în workspace. Nu reprezintă o scriere directă în v
 - [[GetFit - 03 Intro GTA]] — telefonul, pictograma și trecerea în aplicație.
 - [[GetFit - 04 Materiale si decizii]] — ce este disponibil și ce mai lipsește.
 - [[GetFit - 05 Plan de capturare]] — înregistrările reale ale GetFit și datele de prezentare.
+- [[GetFit - 06 Materiale GTA]] — scena de acasă, exercițiile și mesele înregistrate în joc.
 
 ## Starea proiectului
 
@@ -48,3 +49,7 @@ Acest pachet a fost creat în workspace. Nu reprezintă o scriere directă în v
 Termen comunicat: prezentare joi. Nu este fixată o dată calendaristică în acest pachet.
 
 Editarea directă prin CLI de pe calculator ar necesita Obsidian deschis și activarea CLI în setările aplicației, conform [documentației oficiale](https://help.obsidian.md/cli). Pachetul de față se poate deschide fără această configurare.
+
+## Revizia v2
+
+Utilizatorul a confirmat că a înregistrat o scenă acasă la Jason, câteva exerciții și 2–3 mese cu intrări în telefon. Povestea urmărește acest fir narativ. Fișierele nu sunt încă inspectate: conexiunea din workspace către Google Drive a primit 403 înainte de listarea folderului.

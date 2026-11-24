@@ -10,14 +10,14 @@
   "scenes": [
     {
       "id": "S01",
-      "title": "Intrarea din joc",
+      "title": "Acasă la Jason",
       "start": 0,
       "end": 12,
       "duration": 12,
-      "shot": "Personajul scoate telefonul. Urmărim ecranul, introducem pictograma GF și apropiem camera până la tranziția în GetFit.",
+      "shot": "Pornim din scena de acasă a lui Jason. Gestul de a scoate telefonul introduce pictograma GF și tranziția în GetFit.",
       "caption": "În ritmul tău.",
-      "asset": "GTA",
-      "notes": "Așteaptă înregistrarea utilizatorului; nu folosim un cadru inventat ca înlocuitor al sursei."
+      "asset": "GTA_HOME_PHONE",
+      "notes": "Scena există conform utilizatorului; fișierul și timpii exacți nu au fost încă verificați."
     },
     {
       "id": "S02",
@@ -47,10 +47,10 @@
       "start": 22,
       "end": 36,
       "duration": 14,
-      "shot": "Alegem profilul Lucia; Jason poate apărea ca al doilea profil. Deblocăm prin PIN.",
+      "shot": "Alegem profilul Jason și îl deblocăm prin PIN. Lucia poate apărea ca al doilea profil, pentru separarea datelor.",
       "caption": "Profiluri separate. Date pe dispozitiv.",
       "asset": "Media/GetFit - profiluri.png",
-      "notes": "Numele Lucia și Jason sunt propuneri; folosim date demonstrative și inițialele din interfața existentă."
+      "notes": "Profiluri fictive de prezentare; se păstrează inițialele folosite în interfața actuală."
     },
     {
       "id": "S05",
@@ -61,7 +61,7 @@
       "shot": "Alegem obiectivul, experiența, zilele, timpul disponibil și echipamentul. Prim-planuri pe câte un câmp.",
       "caption": "Obiectivul tău. Timpul tău. Echipamentul tău.",
       "asset": "Media/GetFit - preferinte.png",
-      "notes": "Exemplu propus: Lucia, condiție fizică, 3 zile/săptămână, 45 minute. Nu promitem rezultate fizice."
+      "notes": "Exemplu propus: Jason, condiție fizică, 3 zile/săptămână, 45 minute. Parametrii pot fi schimbați înaintea capturii."
     },
     {
       "id": "S06",
@@ -76,14 +76,14 @@
     },
     {
       "id": "S07",
-      "title": "Programul săptămânal",
+      "title": "Din program în antrenament",
       "start": 84,
       "end": 102,
       "duration": 18,
-      "shot": "Planul de 8 săptămâni, alegerea săptămânii, o zi de antrenament, încălzire și instrucțiunea unui exercițiu.",
+      "shot": "Vedem programul săptămânal, apoi 1–2 fragmente scurte cu exercițiile înregistrate în joc. Tăiem către instrucțiunile și jurnalul GetFit.",
       "caption": "O rutină clară, pentru 8 săptămâni.",
       "asset": "Media/GetFit - program.png",
-      "notes": "Modelul 3D este o dezvoltare viitoare; nu îl prezentăm ca funcție deja integrată."
+      "notes": "Cadrele din joc sunt montaj narativ separat; nu le prezentăm ca videoclipuri deja integrate în catalogul GetFit."
     },
     {
       "id": "S08",
@@ -109,14 +109,14 @@
     },
     {
       "id": "S10",
-      "title": "Alimentație",
+      "title": "Mese și alimentație în telefon",
       "start": 168,
       "end": 190,
       "duration": 22,
-      "shot": "Preferințe alimentare, meniu săptămânal și o rețetă cu fotografie, ingrediente și preparare.",
+      "shot": "Intercalăm cele 2–3 mese înregistrate în joc cu intrările în telefon: preferințe alimentare, meniu și deschiderea rețetei în GetFit.",
       "caption": "Meniuri în acord cu rutina și preferințele tale.",
       "asset": "Media/GetFit - alimentatie.png",
-      "notes": "Aplicația nu calculează automat necesarul caloric personal din planul de exerciții."
+      "notes": "Alegem maximum 2–3 secunde din fiecare masă și păstrăm suficient timp pentru citirea aplicației. Nu estimăm automat caloriile mesei din imagine."
     },
     {
       "id": "S11",
@@ -135,10 +135,13 @@
       "start": 208,
       "end": 225,
       "duration": 17,
-      "shot": "Montaj scurt cu Windows și Android, schimbarea temei, logo 06 și mesajul final.",
+      "shot": "Revenim scurt la Jason, dacă scena de acasă permite, apoi montaj Windows/Android, tema și logo 06 cu mesajul final.",
       "caption": "GetFit. În ritmul tău.",
       "asset": "Media/GetFit - logo.png",
       "notes": "Încheiere curată; funcțiile viitoare pot fi menționate separat doar ca planuri, dacă se dorește."
     }
-  ]
+  ],
+  "revision": "v2 - o zi cu Jason",
+  "source_folder": "https://drive.google.com/drive/folders/1rhZF9VnZwl5hdhMM1KFDlxFMNIp-OFAe?usp=sharing",
+  "source_inspection_status": "pending; HTTP tunnel 403 before folder listing"
 }
