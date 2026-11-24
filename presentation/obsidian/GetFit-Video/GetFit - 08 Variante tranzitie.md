@@ -2,7 +2,7 @@
 title: "GetFit — variante de tranziție"
 project: GetFit
 date: 2026-11-24
-status: asteapta-selectie
+status: arhiva
 language: ro
 tags:
   - getfit
@@ -10,6 +10,9 @@ tags:
 ---
 
 # Variante de tranziție — pornire în telefon
+
+> [!note] Istoric
+> Proba curentă după referința utilizatorului este [[GetFit - 09 Tranzitie continua]].
 
 Direcția curentă: utilizatorul selectează GF; animația pornește **în telefonul personajului, cu același unghi al camerei**. Abia după aceea urmează apropierea puternică, încadrarea în centru și deplasarea spre dreapta. Proba anterioară, în care zoom-ul preceda pornirea aplicației, este păstrată doar ca istoric în [[GetFit - 07 Proba telefon]].
 

@@ -60,3 +60,15 @@ python render_transition_options.py --sources sources.json --tracking output/pho
 ```
 
 Opțional, `--style 1`, `--style 2` sau `--style 3` exportă doar varianta indicată. Piesa muzicală rămâne în așteptarea fișierului utilizatorului; probele conțin doar efecte.
+
+## Proba curentă după referință — 60 fps
+
+`render_seamless_transition.py` folosește aceeași omografie pentru imaginea aplicației și pentru cadrul filmat. Traseul are accelerație și decelerație continue, eșantionare temporală pentru blur și păstrează pornirea în telefon înaintea zoom-ului. Exportul are 7,5 s la 1920 × 1080, 60 fps. După încărcare se folosește o captură reală a paginii mobile; această probă nu simulează interacțiuni noi.
+
+În arhiva `GetFit-tranzitie-continua-editabil.zip`:
+
+```sh
+python render_seamless_transition.py --sources sources.json --tracking output/phone-tracking.json --startup-dir startup --home home-jason.png --assets assets --out proba-continua
+```
+
+Cadrele animației reale sunt incluse în `startup`. Pentru recapturare după schimbarea identității aplicației, `capture_startup_frames.py --web CALE_CATRE_DEVICE_WEB --out startup` necesită Playwright și Chromium. `camera-path.json` salvează coordonatele traseului pentru editare. Muzica preferată rămâne în așteptarea fișierului audio.
