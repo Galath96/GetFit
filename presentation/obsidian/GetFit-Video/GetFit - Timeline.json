@@ -1,0 +1,144 @@
+{
+  "status": "draft",
+  "duration_seconds": 225,
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "voiceover": false,
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "Intrarea din joc",
+      "start": 0,
+      "end": 12,
+      "duration": 12,
+      "shot": "Personajul scoate telefonul. Urmărim ecranul, introducem pictograma GF și apropiem camera până la tranziția în GetFit.",
+      "caption": "În ritmul tău.",
+      "asset": "GTA",
+      "notes": "Așteaptă înregistrarea utilizatorului; nu folosim un cadru inventat ca înlocuitor al sursei."
+    },
+    {
+      "id": "S02",
+      "title": "Identitatea GetFit",
+      "start": 12,
+      "end": 14,
+      "duration": 2,
+      "shot": "Intro-ul real din aplicație: GF se formează, apare GetFit, apoi se deschide aplicația.",
+      "caption": "GetFit",
+      "asset": "Media/GetFit - pornire.mp4",
+      "notes": "Material disponibil; se extrag cele aproximativ 2 secunde ale intro-ului."
+    },
+    {
+      "id": "S03",
+      "title": "Ideea produsului",
+      "start": 14,
+      "end": 22,
+      "duration": 8,
+      "shot": "Acasă: panou fotografic, obiectiv, ritm săptămânal și programul în curs.",
+      "caption": "Un program de antrenament adaptat ție.",
+      "asset": "Media/GetFit - acasa.png",
+      "notes": "Captura existentă este reper vizual; în montajul final folosim înregistrare de ecran."
+    },
+    {
+      "id": "S04",
+      "title": "Profiluri de prezentare",
+      "start": 22,
+      "end": 36,
+      "duration": 14,
+      "shot": "Alegem profilul Lucia; Jason poate apărea ca al doilea profil. Deblocăm prin PIN.",
+      "caption": "Profiluri separate. Date pe dispozitiv.",
+      "asset": "Media/GetFit - profiluri.png",
+      "notes": "Numele Lucia și Jason sunt propuneri; folosim date demonstrative și inițialele din interfața existentă."
+    },
+    {
+      "id": "S05",
+      "title": "Preferințele utilizatorului",
+      "start": 36,
+      "end": 58,
+      "duration": 22,
+      "shot": "Alegem obiectivul, experiența, zilele, timpul disponibil și echipamentul. Prim-planuri pe câte un câmp.",
+      "caption": "Obiectivul tău. Timpul tău. Echipamentul tău.",
+      "asset": "Media/GetFit - preferinte.png",
+      "notes": "Exemplu propus: Lucia, condiție fizică, 3 zile/săptămână, 45 minute. Nu promitem rezultate fizice."
+    },
+    {
+      "id": "S06",
+      "title": "Trei variante reale",
+      "start": 58,
+      "end": 84,
+      "duration": 26,
+      "shot": "Generăm trei programe cu același profil și orar. Deschidem o zi din două variante, apoi alegem una.",
+      "caption": "Trei variante. Același obiectiv. Tu alegi.",
+      "asset": "Media/GetFit - variante.png",
+      "notes": "Nu afișăm compararea algoritmilor sau scoruri de performanță ca parte a fluxului utilizatorului."
+    },
+    {
+      "id": "S07",
+      "title": "Programul săptămânal",
+      "start": 84,
+      "end": 102,
+      "duration": 18,
+      "shot": "Planul de 8 săptămâni, alegerea săptămânii, o zi de antrenament, încălzire și instrucțiunea unui exercițiu.",
+      "caption": "O rutină clară, pentru 8 săptămâni.",
+      "asset": "Media/GetFit - program.png",
+      "notes": "Modelul 3D este o dezvoltare viitoare; nu îl prezentăm ca funcție deja integrată."
+    },
+    {
+      "id": "S08",
+      "title": "Jurnalul antrenamentului",
+      "start": 102,
+      "end": 130,
+      "duration": 28,
+      "shot": "Înregistrăm serii, repetări sau secunde, greutate de lucru și dificultate. Salvăm un antrenament.",
+      "caption": "Notezi ce ai făcut. Nu doar ce ai planificat.",
+      "asset": "APP_LOG",
+      "notes": "Greutatea corpului este opțională. Valorile folosite în demonstrație sunt fictive."
+    },
+    {
+      "id": "S09",
+      "title": "Adaptarea, cu acordul tău",
+      "start": 130,
+      "end": 168,
+      "duration": 38,
+      "shot": "Pe un istoric demonstrativ cu minimum 3 antrenamente, cerem recomandările. Arătăm modificarea și motivul, apoi acceptăm și vedem o săptămână viitoare.",
+      "caption": "Programul poate evolua odată cu înregistrările tale.",
+      "asset": "APP_ADAPTATION",
+      "notes": "Recomandările folosesc dovezi repetate pentru exercițiu; se aplică numai după acceptare. Nu simulăm o modificare înainte de colectarea datelor necesare."
+    },
+    {
+      "id": "S10",
+      "title": "Alimentație",
+      "start": 168,
+      "end": 190,
+      "duration": 22,
+      "shot": "Preferințe alimentare, meniu săptămânal și o rețetă cu fotografie, ingrediente și preparare.",
+      "caption": "Meniuri în acord cu rutina și preferințele tale.",
+      "asset": "Media/GetFit - alimentatie.png",
+      "notes": "Aplicația nu calculează automat necesarul caloric personal din planul de exerciții."
+    },
+    {
+      "id": "S11",
+      "title": "Progres și continuitate",
+      "start": 190,
+      "end": 208,
+      "duration": 18,
+      "shot": "Istoricul antrenamentelor; greutatea opțională dacă există date. Scurt cadru cu exportul copiei de siguranță.",
+      "caption": "Îți vezi istoricul. Îți păstrezi datele.",
+      "asset": "Media/GetFit - progres.png",
+      "notes": "Graficul arată date introduse în profilul de prezentare, nu rezultate clinice sau de slăbire."
+    },
+    {
+      "id": "S12",
+      "title": "Încheiere",
+      "start": 208,
+      "end": 225,
+      "duration": 17,
+      "shot": "Montaj scurt cu Windows și Android, schimbarea temei, logo 06 și mesajul final.",
+      "caption": "GetFit. În ritmul tău.",
+      "asset": "Media/GetFit - logo.png",
+      "notes": "Încheiere curată; funcțiile viitoare pot fi menționate separat doar ca planuri, dacă se dorește."
+    }
+  ]
+}

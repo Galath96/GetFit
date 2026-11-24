@@ -1,0 +1,111 @@
+1
+00:00:02,000 --> 00:00:07,000
+Orice rutină începe cu un pas.
+
+2
+00:00:07,000 --> 00:00:11,000
+În ritmul tău.
+
+3
+00:00:14,000 --> 00:00:21,000
+GetFit — antrenamente adaptate ție.
+
+4
+00:00:23,000 --> 00:00:28,000
+Profiluri separate.
+
+5
+00:00:29,000 --> 00:00:35,000
+Până la 4 profiluri, protejate prin PIN.
+
+6
+00:00:37,000 --> 00:00:43,000
+Alegi obiectivul și experiența.
+
+7
+00:00:44,000 --> 00:00:51,000
+Stabilești timpul și zilele disponibile.
+
+8
+00:00:52,000 --> 00:00:57,000
+Programul respectă echipamentul și preferințele.
+
+9
+00:01:00,000 --> 00:01:06,000
+Trei variante pentru același profil.
+
+10
+00:01:08,000 --> 00:01:16,000
+Același obiectiv. Același orar.
+
+11
+00:01:18,000 --> 00:01:23,000
+Tu alegi combinația potrivită.
+
+12
+00:01:26,000 --> 00:01:32,000
+O rutină clară pentru 8 săptămâni.
+
+13
+00:01:34,000 --> 00:01:42,000
+Încălzire și instrucțiuni pentru fiecare zi.
+
+14
+00:01:44,000 --> 00:01:51,000
+Înregistrezi seriile și repetările.
+
+15
+00:01:52,000 --> 00:01:59,000
+Notezi greutatea de lucru și dificultatea.
+
+16
+00:02:01,000 --> 00:02:09,000
+Istoricul pornește de la ceea ce ai făcut.
+
+17
+00:02:11,000 --> 00:02:18,000
+Exemplu cu istoric demonstrativ.
+
+18
+00:02:19,000 --> 00:02:26,000
+După cel puțin 3 antrenamente, verifici recomandările.
+
+19
+00:02:28,000 --> 00:02:34,000
+Vezi ce se propune și de ce.
+
+20
+00:02:35,000 --> 00:02:41,000
+Tu alegi dacă aplici modificările.
+
+21
+00:02:42,000 --> 00:02:47,000
+Ajustările se aplică în săptămânile viitoare.
+
+22
+00:02:50,000 --> 00:02:56,000
+Alimentație în acord cu preferințele tale.
+
+23
+00:02:57,000 --> 00:03:03,000
+Meniuri săptămânale și rețete complete.
+
+24
+00:03:04,000 --> 00:03:09,000
+Ingrediente și preparare, pas cu pas.
+
+25
+00:03:11,000 --> 00:03:18,000
+Istoricul tău, din datele înregistrate.
+
+26
+00:03:19,000 --> 00:03:27,000
+Îți păstrezi datele și copia de siguranță.
+
+27
+00:03:30,000 --> 00:03:37,000
+Aceeași experiență. Windows și Android.
+
+28
+00:03:38,000 --> 00:03:45,000
+GetFit. În ritmul tău.

@@ -1,0 +1,327 @@
+{
+  "nodes": [
+    {
+      "id": "293f8e51e827078e",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 2160,
+      "height": 440,
+      "label": "Intrare și personalizare",
+      "color": "#272B3B"
+    },
+    {
+      "id": "262ea9257d9feb3b",
+      "type": "group",
+      "x": 0,
+      "y": 500,
+      "width": 2160,
+      "height": 440,
+      "label": "Program și jurnal",
+      "color": "#272B3B"
+    },
+    {
+      "id": "e0c4c4a48826d7d4",
+      "type": "group",
+      "x": 0,
+      "y": 1000,
+      "width": 2160,
+      "height": 440,
+      "label": "Adaptare și continuitate",
+      "color": "#272B3B"
+    },
+    {
+      "id": "056023f3b13fad88",
+      "type": "text",
+      "x": 40,
+      "y": 60,
+      "width": 490,
+      "height": 340,
+      "color": "2",
+      "text": "## S01 · 00:00–00:12\n\n**Intrarea din joc**\n\nPersonajul scoate telefonul. Urmărim ecranul, introducem pictograma GF și apropiem camera până la tranziția în GetFit.\n\n> În ritmul tău.\n\n[[GetFit - 01 Scenariu#S01 — Intrarea din joc]]"
+    },
+    {
+      "id": "3863f7c176618e36",
+      "type": "text",
+      "x": 570,
+      "y": 60,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S02 · 00:12–00:14\n\n**Identitatea GetFit**\n\nIntro-ul real din aplicație: GF se formează, apare GetFit, apoi se deschide aplicația.\n\n> GetFit\n\n[[GetFit - 01 Scenariu#S02 — Identitatea GetFit]]"
+    },
+    {
+      "id": "f946f419adad8308",
+      "type": "text",
+      "x": 1100,
+      "y": 60,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S03 · 00:14–00:22\n\n**Ideea produsului**\n\nAcasă: panou fotografic, obiectiv, ritm săptămânal și programul în curs.\n\n> Un program de antrenament adaptat ție.\n\n[[GetFit - 01 Scenariu#S03 — Ideea produsului]]"
+    },
+    {
+      "id": "0e6f7ba58a03582c",
+      "type": "text",
+      "x": 1630,
+      "y": 60,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S04 · 00:22–00:36\n\n**Profiluri de prezentare**\n\nAlegem profilul Lucia; Jason poate apărea ca al doilea profil. Deblocăm prin PIN.\n\n> Profiluri separate. Date pe dispozitiv.\n\n[[GetFit - 01 Scenariu#S04 — Profiluri de prezentare]]"
+    },
+    {
+      "id": "b116eb04121a416a",
+      "type": "text",
+      "x": 40,
+      "y": 560,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S05 · 00:36–00:58\n\n**Preferințele utilizatorului**\n\nAlegem obiectivul, experiența, zilele, timpul disponibil și echipamentul. Prim-planuri pe câte un câmp.\n\n> Obiectivul tău. Timpul tău. Echipamentul tău.\n\n[[GetFit - 01 Scenariu#S05 — Preferințele utilizatorului]]"
+    },
+    {
+      "id": "1b52304f63a5af24",
+      "type": "text",
+      "x": 570,
+      "y": 560,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S06 · 00:58–01:24\n\n**Trei variante reale**\n\nGenerăm trei programe cu același profil și orar. Deschidem o zi din două variante, apoi alegem una.\n\n> Trei variante. Același obiectiv. Tu alegi.\n\n[[GetFit - 01 Scenariu#S06 — Trei variante reale]]"
+    },
+    {
+      "id": "bb1c59a3f54ec358",
+      "type": "text",
+      "x": 1100,
+      "y": 560,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S07 · 01:24–01:42\n\n**Programul săptămânal**\n\nPlanul de 8 săptămâni, alegerea săptămânii, o zi de antrenament, încălzire și instrucțiunea unui exercițiu.\n\n> O rutină clară, pentru 8 săptămâni.\n\n[[GetFit - 01 Scenariu#S07 — Programul săptămânal]]"
+    },
+    {
+      "id": "d5df95fbdbbe3260",
+      "type": "text",
+      "x": 1630,
+      "y": 560,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S08 · 01:42–02:10\n\n**Jurnalul antrenamentului**\n\nÎnregistrăm serii, repetări sau secunde, greutate de lucru și dificultate. Salvăm un antrenament.\n\n> Notezi ce ai făcut. Nu doar ce ai planificat.\n\n[[GetFit - 01 Scenariu#S08 — Jurnalul antrenamentului]]"
+    },
+    {
+      "id": "edf46e0492011993",
+      "type": "text",
+      "x": 40,
+      "y": 1060,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S09 · 02:10–02:48\n\n**Adaptarea, cu acordul tău**\n\nPe un istoric demonstrativ cu minimum 3 antrenamente, cerem recomandările. Arătăm modificarea și motivul, apoi acceptăm și vedem o săptămână viitoare.\n\n> Programul poate evolua odată cu înregistrările tale.\n\n[[GetFit - 01 Scenariu#S09 — Adaptarea, cu acordul tău]]"
+    },
+    {
+      "id": "30b07fa42a6441bb",
+      "type": "text",
+      "x": 570,
+      "y": 1060,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S10 · 02:48–03:10\n\n**Alimentație**\n\nPreferințe alimentare, meniu săptămânal și o rețetă cu fotografie, ingrediente și preparare.\n\n> Meniuri în acord cu rutina și preferințele tale.\n\n[[GetFit - 01 Scenariu#S10 — Alimentație]]"
+    },
+    {
+      "id": "ae50175bc71bdb57",
+      "type": "text",
+      "x": 1100,
+      "y": 1060,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S11 · 03:10–03:28\n\n**Progres și continuitate**\n\nIstoricul antrenamentelor; greutatea opțională dacă există date. Scurt cadru cu exportul copiei de siguranță.\n\n> Îți vezi istoricul. Îți păstrezi datele.\n\n[[GetFit - 01 Scenariu#S11 — Progres și continuitate]]"
+    },
+    {
+      "id": "72747c99a99d5265",
+      "type": "text",
+      "x": 1630,
+      "y": 1060,
+      "width": 490,
+      "height": 340,
+      "color": "#A8DCE7",
+      "text": "## S12 · 03:28–03:45\n\n**Încheiere**\n\nMontaj scurt cu Windows și Android, schimbarea temei, logo 06 și mesajul final.\n\n> GetFit. În ritmul tău.\n\n[[GetFit - 01 Scenariu#S12 — Încheiere]]"
+    },
+    {
+      "id": "82c94258946777ef",
+      "type": "file",
+      "file": "GetFit - 00 Porneste de aici.md",
+      "x": 40,
+      "y": 1560,
+      "width": 490,
+      "height": 300
+    },
+    {
+      "id": "4072de47521e47ef",
+      "type": "file",
+      "file": "GetFit - 02 Texte pe ecran.md",
+      "x": 570,
+      "y": 1560,
+      "width": 490,
+      "height": 300
+    },
+    {
+      "id": "ba658a51c936cb73",
+      "type": "file",
+      "file": "GetFit - 03 Intro GTA.md",
+      "x": 1100,
+      "y": 1560,
+      "width": 490,
+      "height": 300
+    },
+    {
+      "id": "78620b5bd1a84646",
+      "type": "file",
+      "file": "GetFit - 04 Materiale si decizii.md",
+      "x": 1630,
+      "y": 1560,
+      "width": 490,
+      "height": 300
+    },
+    {
+      "id": "68f272d3826bbc94",
+      "type": "file",
+      "file": "Media/GetFit - acasa.png",
+      "x": 40,
+      "y": 1940,
+      "width": 490,
+      "height": 330
+    },
+    {
+      "id": "9f26830362216690",
+      "type": "file",
+      "file": "Media/GetFit - preferinte.png",
+      "x": 570,
+      "y": 1940,
+      "width": 490,
+      "height": 330
+    },
+    {
+      "id": "5bb4f345fc30e7b1",
+      "type": "file",
+      "file": "Media/GetFit - program.png",
+      "x": 1100,
+      "y": 1940,
+      "width": 490,
+      "height": 330
+    },
+    {
+      "id": "67f4d466dece5278",
+      "type": "file",
+      "file": "Media/GetFit - alimentatie.png",
+      "x": 1630,
+      "y": 1940,
+      "width": 490,
+      "height": 330
+    }
+  ],
+  "edges": [
+    {
+      "id": "c4c4975ee2d2c944",
+      "fromNode": "056023f3b13fad88",
+      "fromSide": "right",
+      "toNode": "3863f7c176618e36",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "00:12"
+    },
+    {
+      "id": "e5a98e8fbaa0fd3b",
+      "fromNode": "3863f7c176618e36",
+      "fromSide": "right",
+      "toNode": "f946f419adad8308",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "00:14"
+    },
+    {
+      "id": "37d58237ce022671",
+      "fromNode": "f946f419adad8308",
+      "fromSide": "right",
+      "toNode": "0e6f7ba58a03582c",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "00:22"
+    },
+    {
+      "id": "eac91108a30eaf11",
+      "fromNode": "0e6f7ba58a03582c",
+      "fromSide": "bottom",
+      "toNode": "b116eb04121a416a",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "00:36"
+    },
+    {
+      "id": "3dacc28da7c4c7fd",
+      "fromNode": "b116eb04121a416a",
+      "fromSide": "right",
+      "toNode": "1b52304f63a5af24",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "00:58"
+    },
+    {
+      "id": "a5c18f2d18709527",
+      "fromNode": "1b52304f63a5af24",
+      "fromSide": "right",
+      "toNode": "bb1c59a3f54ec358",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "01:24"
+    },
+    {
+      "id": "2283d622af4624a8",
+      "fromNode": "bb1c59a3f54ec358",
+      "fromSide": "right",
+      "toNode": "d5df95fbdbbe3260",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "01:42"
+    },
+    {
+      "id": "881a803d65f77420",
+      "fromNode": "d5df95fbdbbe3260",
+      "fromSide": "bottom",
+      "toNode": "edf46e0492011993",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "02:10"
+    },
+    {
+      "id": "f1f45660026168e7",
+      "fromNode": "edf46e0492011993",
+      "fromSide": "right",
+      "toNode": "30b07fa42a6441bb",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "02:48"
+    },
+    {
+      "id": "5e684e3eb486389b",
+      "fromNode": "30b07fa42a6441bb",
+      "fromSide": "right",
+      "toNode": "ae50175bc71bdb57",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "03:10"
+    },
+    {
+      "id": "e8c388c5130d8f5a",
+      "fromNode": "ae50175bc71bdb57",
+      "fromSide": "right",
+      "toNode": "72747c99a99d5265",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "03:28"
+    }
+  ]
+}
