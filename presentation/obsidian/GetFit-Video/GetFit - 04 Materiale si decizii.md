@@ -23,7 +23,7 @@ tags:
 
 - 03:45, format 16:9, Full HD, export MP4 H.264.
 - Profiluri fictive Lucia și Jason.
-- Muzică instrumentală electronică discretă, aproximativ 105–115 BPM, fără voce; intensitatea crește la generarea programului și scade pe explicația adaptării.
+- Piesă preferată de utilizator: Lady Gaga — Poker Face. Fișierul audio trebuie primit înaintea montajului muzical; proba curentă are doar efecte sonore.
 - Efecte sonore scurte pentru telefon și tranziții, fără a acoperi muzica.
 
 ## Surse filmate, confirmate de utilizator

@@ -13,9 +13,13 @@ from PIL import Image,ImageDraw,ImageFont
 W,H,FPS=1920,1080,30
 DURATION=15.8
 BG=(34,20,16)  # BGR: #101422
+MOBILE_QUAD=np.float32([[1150,20],[1630,20],[1630,1060],[1150,1060]])
 
 def smooth(x):
     x=np.clip(x,0,1);return x*x*(3-2*x)
+
+def snap_ease(x):
+    x=float(np.clip(x,0,1));return 1+2.70158*(x-1)**3+1.70158*(x-1)**2
 
 def frames(path,start,duration,width=W,height=H):
     proc=subprocess.Popen(['ffmpeg','-v','error','-ss',str(start),'-i',str(path),'-t',str(duration),'-vf',f'fps={FPS},scale={width}:{height}','-f','rawvideo','-pix_fmt','bgr24','pipe:1'],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -104,36 +108,23 @@ def fitness_layers(source,quad,icon):
 def make_audio(out):
     sr=48000;t=np.arange(int(DURATION*sr))/sr;rng=np.random.default_rng(606)
     left=np.zeros_like(t);right=np.zeros_like(t)
-    # Muzică instrumentală originală pentru proba de montaj: 108 BPM, Re minor.
-    beat=60/108
-    for n,root in enumerate([50,46,53,48,50,46,53,48]):
-        start=n*4*beat;dur=4*beat+.7;ix=(t>=start)&(t<start+dur);tt=t[ix]-start
-        for semi in [0,3 if n%4 in [0] else 4,7,12]:
-            f=440*2**((root+semi-69)/12);env=np.minimum(tt/.55,1)*np.minimum((dur-tt)/.75,1)
-            left[ix]+=.016*np.sin(2*np.pi*f*tt)*env
-            right[ix]+=.016*np.sin(2*np.pi*(f*1.001)*tt+.2)*env
-    for n,start in enumerate(np.arange(0,DURATION,beat)):
-        ix=(t>=start)&(t<start+.24);tt=t[ix]-start
-        kick=.07*np.sin(2*np.pi*(48*tt+6*(1-np.exp(-tt*22))))*np.exp(-tt*24)
-        left[ix]+=kick;right[ix]+=kick
-        for off in [0,beat/2]:
-            ix=(t>=start+off)&(t<start+off+.045);tt=t[ix]-start-off
-            noise=rng.normal(0,.008,len(tt))*np.exp(-tt*100);left[ix]+=noise;right[ix]+=noise
-        note=[74,77,81,77,72,77,79,77][n%8];f=440*2**((note-69)/12)
-        ix=(t>=start+.01)&(t<start+.4);tt=t[ix]-start-.01;pluck=.025*(np.sin(2*np.pi*f*tt)+.25*np.sin(2*np.pi*2*f*tt))*np.exp(-tt*11)
-        left[ix]+=pluck;right[ix]+=pluck*.85
-    # Accent discret la deschidere și o tranziție aerată la apropiere.
+    # Numai efecte. Piesa aleasă de utilizator va fi adăugată din fișierul furnizat.
     for start in [7.65]:
         ix=(t>=start)&(t<start+.18);tt=t[ix]-start;s=.035*np.sin(2*np.pi*(880*tt-1000*tt*tt))*np.exp(-tt*30);left[ix]+=s;right[ix]+=s
-    ix=(t>=8.45)&(t<9.5);tt=(t[ix]-8.45)/1.05
-    swoosh=rng.normal(0,.009,len(tt))*np.sin(np.pi*tt)**2;left[ix]+=swoosh;right[ix]+=swoosh
+    ix=(t>=7.95)&(t<8.65);tt=(t[ix]-7.95)/.7
+    noise=rng.normal(0,.03,len(tt));noise=np.convolve(noise,np.ones(6)/6,mode='same')
+    swoosh=noise*np.sin(np.pi*tt)**2;left[ix]+=swoosh;right[ix]+=swoosh
+    ix=(t>=8.5)&(t<8.85);tt=t[ix]-8.5
+    impact=.045*np.sin(2*np.pi*(58*tt+2*(1-np.exp(-tt*20))))*np.exp(-tt*18)
+    left[ix]+=impact;right[ix]+=impact
     fade=smooth(t/.8)*smooth((DURATION-t)/1.1)
     audio=np.stack([left*fade,right*fade],axis=1)*3
-    with wave.open(str(out/'muzica-originala.wav'),'wb') as w:
+    with wave.open(str(out/'sunete-tranzitie.wav'),'wb') as w:
         w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes(np.int16(np.clip(audio,-.9,.9)*32767).tobytes())
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--sources',required=True,type=Path);p.add_argument('--assets',required=True,type=Path);p.add_argument('--out',required=True,type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--sources',required=True,type=Path);p.add_argument('--assets',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
+    p.add_argument('--music',type=Path);p.add_argument('--music-start',type=float,default=0);args=p.parse_args()
     out=args.out;out.mkdir(exist_ok=True,parents=True)
     sources=json.loads(args.sources.read_text())
     by={x['name']:str(Path(x['path']) if Path(x['path']).is_absolute() else args.sources.parent/x['path']) for x in sources}
@@ -149,24 +140,36 @@ def main():
     for im,x,y,ww,hh in [(icon,880,335,160,160),(word,690,550,540,136)]:
         im=cv2.resize(im,(ww,hh),interpolation=cv2.INTER_AREA);canvas=np.zeros((H,W,4),np.uint8);canvas[y:y+hh,x:x+ww]=im;brand=over(brand,canvas)
     endcopy=text_layer([('ÎN RITMUL TĂU',812,745,29,(168,220,231,255))])
+    mobile_copy=text_layer([('Rutina ta.',250,500,65,(255,255,255,255)),('Oriunde.',250,585,65,(168,220,231,255))])
+    word_layer=np.zeros((H,W,4),np.uint8);word_layer[330:438,250:680]=cv2.resize(word,(430,108),interpolation=cv2.INTER_AREA)
+    mobile_copy=cv2.add(mobile_copy,word_layer)
+    stage_background=None
+    def mobile_stage(screen,background,copy_opacity=1):
+        image=background.copy()
+        border=np.zeros((H,W,4),np.uint8)
+        cv2.rectangle(border,(1146,16),(1634,1064),(231,220,168,85),2,cv2.LINE_AA)
+        image=over(image,border)
+        image=over(image,warp_layer(cv2.cvtColor(screen,cv2.COLOR_BGR2BGRA),MOBILE_QUAD))
+        return over(image,mobile_copy,copy_opacity)
     introcopy=text_layer([('O ZI. UN RITM. UN PLAN.',130,790,25,(168,220,231,255)),('Fiecare zi începe cu tine.',126,840,62,(255,255,255,255))])
     titlegradient=np.zeros((H,W,4),np.uint8);titlegradient[:,:,:3]=BG;titlegradient[:,:,3]=(np.clip((np.arange(H)[:,None]-480)/600,0,.75)*255).astype(np.uint8)
     appmeta=json.loads((out/'capture.json').read_text())
     appmeta['path']=str(Path(appmeta['path']) if Path(appmeta['path']).is_absolute() else out/appmeta['path'])
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-of','json',appmeta['path']]))
-    apptotal=float(probe['format']['duration']);appframes=frames(appmeta['path'],max(0,apptotal-4.5),4.4)
+    apptotal=float(probe['format']['duration'])
+    appframes=frames(appmeta['path'],max(0,apptotal-5.3),5.2,780,1688)
     house=frames(by['215430'],.45,2.8)
     phone_a=frames(by['215711'],12.8,3.2)
     phone_b=frames(by['215711'],18.1,53/FPS)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','pipe:0','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart','-y',str(out/'picture.mp4')],stdin=subprocess.PIPE)
-    previews={60:'01-acasa',170:'02-pictograma',218:'02b-selectie',229:'02c-apasare',245:'03-getfit-in-telefon',273:'04-tranzitie',340:'05-aplicatie',445:'06-final'}
+    previews={60:'01-acasa',170:'02-pictograma',218:'02b-selectie',229:'02c-apasare',240:'03-getfit-in-telefon',248:'04-tranzitie',273:'04b-mobil',315:'05-aplicatie',365:'05b-meniu',445:'06-final'}
     lastapp=None
     lastphone=None
     for i in range(round(DURATION*FPS)):
         t=i/FPS
         if t<2.8:
             frame=next(house);frame=over(frame,titlegradient);frame=over(frame,introcopy,smooth((t-.25)/.55)*smooth((2.8-t)/.35));frame=(frame*smooth(t/.35)).astype(np.uint8)
-        elif t<9.5:
+        elif t<8.65:
             if t<6:
                 frame=next(phone_a);source_t=12.8+t-2.8
             elif t<6+53/FPS:
@@ -181,32 +184,53 @@ def main():
                 frame=over(frame,warp_layer(icon_layers[state],q))
                 if t>=7.65:
                     age=t-7.65
-                    screen=cv2.cvtColor(native[min(int(max(.12,age)*FPS),len(native)-1)],cv2.COLOR_BGR2BGRA)
-                    # Deschiderea pornește din pictogramă și umple ecranul în 0,28 s.
-                    f=smooth(age/.28);rect=np.float32([[120,329],[184,329],[184,393],[120,393]])
+                    screen=cv2.cvtColor(native[min(int(max(.12,age*1.65)*FPS),len(native)-1)],cv2.COLOR_BGR2BGRA)
+                    # Lansare mai scurtă, urmată imediat de apropierea camerei.
+                    f=smooth(age/.18);rect=np.float32([[120,329],[184,329],[184,393],[120,393]])
                     full=np.float32([[0,0],[389,0],[389,759],[0,759]])
                     screen_quad=q.mean(axis=0)+(q-q.mean(axis=0))*1.009
                     m=cv2.getPerspectiveTransform(full,screen_quad.astype(np.float32));launch=cv2.perspectiveTransform((rect*(1-f)+full*f).reshape(1,4,2),m)[0]
                     frame=over(frame,warp_layer(screen,launch),smooth(age/.08))
-                if t>8.6:
-                    z=smooth((t-8.6)/.9);scale=1+1.35*z
+                if t>=8:
+                    pz=float(np.clip((t-8)/.65,0,1));z=smooth(pz);scale=1+2.8*z
+                    if stage_background is None:
+                        small=cv2.resize(frame,(192,108));blur=cv2.GaussianBlur(small,(0,0),7)
+                        gray=cv2.cvtColor(blur,cv2.COLOR_BGR2GRAY);back=cv2.cvtColor(gray,cv2.COLOR_GRAY2BGR)
+                        stage_background=cv2.addWeighted(cv2.resize(back,(W,H)),.16,np.full((H,W,3),BG,np.uint8),.84,0)
                     center=q.mean(axis=0);target=(1-z)*center+z*np.array([W/2,H/2])
                     mat=np.float32([[scale,0,target[0]-scale*center[0]],[0,scale,target[1]-scale*center[1]]])
-                    frame=cv2.warpAffine(frame,mat,(W,H),borderMode=cv2.BORDER_REFLECT101)
-                    cross=smooth((t-9.05)/.45);frame=cv2.addWeighted(frame,1-cross,brand,cross,0)
+                    # Ecranul se desprinde vizual; în fundal nu rămâne o a doua siglă.
+                    blank=np.full((760,390,4),(*BG,255),np.uint8)
+                    frame=over(frame,warp_layer(blank,q.mean(axis=0)+(q-q.mean(axis=0))*1.009))
+                    rush=cv2.warpAffine(frame,mat,(W,H),borderMode=cv2.BORDER_REFLECT101)
+                    if pz>0:
+                        blurred=cv2.resize(cv2.GaussianBlur(cv2.resize(rush,(480,270)),(0,0),1+7*z),(W,H))
+                        rush=cv2.addWeighted(rush,1-z,blurred,z,0)
+                    settle=smooth(pz/.7)
+                    frame=cv2.addWeighted(rush,1-settle,stage_background,settle,0)
+                    floating=q+(MOBILE_QUAD-q)*snap_ease(pz)
+                    frame=over(frame,warp_layer(screen,floating))
+                    frame=over(frame,mobile_copy,smooth((pz-.4)/.6))
         elif t<13.8:
             try:lastapp=next(appframes)
             except StopIteration:pass
-            frame=lastapp.copy();fade=smooth((t-9.5)/.55);frame=cv2.addWeighted(brand,1-fade,frame,fade,0)
+            fade=smooth((t-8.65)/.16)
+            launch_stage=mobile_stage(native[-1],stage_background)
+            frame=cv2.addWeighted(launch_stage,1-fade,mobile_stage(lastapp,stage_background),fade,0)
         else:
-            fade=smooth((t-13.8)/.5);frame=cv2.addWeighted(lastapp,1-fade,brand,fade,0);frame=over(frame,endcopy,smooth((t-14.1)/.5));frame=(frame*(.25+.75*smooth((DURATION-t)/.45))).astype(np.uint8)
+            fade=smooth((t-13.8)/.3);frame=cv2.addWeighted(mobile_stage(lastapp,stage_background),1-fade,brand,fade,0);frame=over(frame,endcopy,smooth((t-14.1)/.5));frame=(frame*(.25+.75*smooth((DURATION-t)/.45))).astype(np.uint8)
         if i in previews:cv2.imwrite(str(out/f'{previews[i]}.jpg'),frame)
         encoder.stdin.write(frame.tobytes())
         if i%90==0:print(f'Render {t:.1f}/{DURATION}s',flush=True)
     encoder.stdin.close();assert encoder.wait()==0
     house.close();phone_a.close();phone_b.close();appframes.close()
     make_audio(out)
-    subprocess.run(['ffmpeg','-v','error','-i',str(out/'picture.mp4'),'-i',str(out/'muzica-originala.wav'),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest','-y',str(out/'GetFit-proba-telefon.mp4')],check=True)
+    cmd=['ffmpeg','-v','error','-i',str(out/'picture.mp4'),'-i',str(out/'sunete-tranzitie.wav')]
+    if args.music:
+        cmd+=['-ss',str(args.music_start),'-i',str(args.music),'-filter_complex','[2:a]atrim=duration=15.8,asetpts=PTS-STARTPTS,volume=0.65,afade=t=in:d=0.15,afade=t=out:st=15.3:d=0.5[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]','-map','0:v:0','-map','[a]']
+    else:cmd+=['-map','0:v:0','-map','1:a:0']
+    cmd+=['-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest','-y',str(out/'GetFit-proba-telefon.mp4')]
+    subprocess.run(cmd,check=True)
     print(out/'GetFit-proba-telefon.mp4')
 
 if __name__=='__main__':main()
