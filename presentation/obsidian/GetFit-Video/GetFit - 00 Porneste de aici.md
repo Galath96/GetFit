@@ -21,7 +21,7 @@ Filmul complet este exportat: **02:00, 1920 × 1080, 60 fps**, cu texte în rom�
 
 ## Sunet
 
-Versiunea actuală are efecte sonore. Utilizatorul a ales **Lady Gaga — Poker Face**, dar fișierul audio nu a fost primit. Utilitarul `add_music.py` din proiectul editabil permite adăugarea piesei fără reexportarea imaginii.
+Muzica furnizată de utilizator este **Rui Da Silva — Touch Me (KREAM Extended Remix)**. Filmul final cu muzică este `GetFit-prezentare-cu-muzica.mp4`, iar montajul complet se află în `GetFit-montaj-cu-muzica-editabil.zip`. Fragmentul începe la 30,952381 s din piesă, cu atenuare în cele două tranziții prin telefon și stingere în ultimele două secunde. Efectele sonore se păstrează.
 
 ## Deschidere în Obsidian
 

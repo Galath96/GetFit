@@ -4,7 +4,7 @@
   "approval": "Explicit user approval: ИДЕЛАЬНО; щас шикарно",
   "proposed_full_duration_seconds": 120,
   "full_scenario_status": "fluid_revision_exported_and_verified",
-  "music_file_status": "pending",
+  "music_file_status": "provided_and_mixed",
   "required_full_duration_seconds": 120,
   "technical_block_status": "removed_by_latest_user_request",
   "removed_video_sections": [
@@ -16,9 +16,9 @@
   ],
   "production_authorization": "Всё, делай видос",
   "exported_duration_seconds": 120,
-  "exported_video": "GetFit-prezentare-fluida.mp4",
-  "editable_project": "GetFit-montaj-fluid-editabil.zip",
-  "audio_status": "sound_effects_only; requested song file pending",
+  "exported_video": "GetFit-prezentare-cu-muzica.mp4",
+  "editable_project": "GetFit-montaj-cu-muzica-editabil.zip",
+  "audio_status": "user-provided Touch Me (KREAM Extended Remix) mixed with sound effects",
   "video_revision_request": {
     "date": "2026-11-25",
     "reference_urls": [
@@ -35,5 +35,6 @@
       "Păstrează limita de 120 s și tranziția aprobată din telefon"
     ],
     "status": "implemented_and_exported"
-  }
+  },
+  "music_start_seconds": 30.952381
 }

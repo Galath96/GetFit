@@ -4,7 +4,7 @@ Nu folosește capturi PNG sau elemente decupate din interfața aplicației.
 """
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import argparse, json, math, subprocess, wave
+import argparse, json, math, subprocess, wave, sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -244,6 +244,14 @@ def main():
     subprocess.run(['ffmpeg','-v','error','-i',str(project/'GetFit-fluid-picture.mp4'),'-i',str(sound),
        '-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-t','120',
        '-movflags','+faststart','-y',str(project/'GetFit-prezentare-fluida.mp4')],check=True)
+    music=data.get('music',{})
+    if music.get('asset'):
+        track=Path(music['asset'])
+        if not track.is_absolute():track=project/track
+        subprocess.run([sys.executable,str(Path(__file__).with_name('add_music.py')),
+           '--video',str(project/'GetFit-prezentare-fluida.mp4'),
+           '--music',str(track),'--start',str(music.get('start_seconds',0)),
+           '--out',str(project/'GetFit-prezentare-cu-muzica.mp4')],check=True)
     print('Film fluid: 7200 cadre, 120 secunde.',flush=True)
 
 

@@ -10,6 +10,13 @@ DEST.mkdir(exist_ok=True)
 for name in ['assets','interface','intro','food','game','date-demonstrative']:
     (DEST/name).mkdir(exist_ok=True)
 data=json.loads((PROJECT/'edit-fluid.json').read_text())
+music=data.get('music',{})
+if music.get('asset'):
+    source=Path(music['asset'])
+    if not source.is_absolute():source=PROJECT/source
+    relative=Path('assets/TouchMe-KREAM.mp3')
+    shutil.copy2(source,DEST/relative)
+    music['asset']=str(relative)
 for index,s in enumerate(data['shots']):
     if not s.get('asset'):
         continue
@@ -81,7 +88,16 @@ Imaginea nu este reencodată la adăugarea muzicii.
 
 Capitolele despre Progres, istoric, backup, platforme, teme și tehnică rămân eliminate din prezentare.
 ''')
-archive=ART/'GetFit-montaj-fluid-editabil.zip'
+if music.get('asset'):
+    readme=DEST/'README.md'
+    text=readme.read_text().replace(
+       'Sunt incluse efectele sonore; fișierul Poker Face nu a fost primit și piesa nu este inclusă.',
+       'Sunt incluse efectele sonore și melodia furnizată de utilizator: **Rui Da Silva — Touch Me (KREAM Extended Remix)**. Fragmentul începe la 30,952381 s din piesă; intensificarea muzicii coincide cu secvența de exerciții. Muzica este atenuată în tranzițiile cu telefonul și se stinge în ultimele două secunde.')
+    text=text.replace('Copiază filmul descărcat în acest folder sau randează-l cu comanda de mai sus. După ce adaugi melodia:',
+       'Reexportarea produce automat și `GetFit-prezentare-cu-muzica.mp4`. Pentru a schimba numai sunetul, folosește filmul cu efecte din folder sau versiunea fără muzică descărcată anterior:')
+    text=text.replace('--music "Poker Face.mp3" --start 0','--music "assets/TouchMe-KREAM.mp3" --start 30.952381')
+    readme.write_text(text)
+archive=ART/('GetFit-montaj-cu-muzica-editabil.zip' if music.get('asset') else 'GetFit-montaj-fluid-editabil.zip')
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for p in sorted(DEST.rglob('*')):
         relative=p.relative_to(DEST)
