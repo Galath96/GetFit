@@ -1,0 +1,46 @@
+{
+  "pages": 46,
+  "citation_fields": 18,
+  "embedded_sources": 14,
+  "native_math_objects": 41,
+  "toc_entries_verified": 33,
+  "table_figure_pairs": [
+    {
+      "table": "4.3",
+      "figure": "4.1",
+      "page": 26
+    },
+    {
+      "table": "4.4",
+      "figure": "4.2",
+      "page": 27
+    },
+    {
+      "table": "4.5",
+      "figure": "4.3",
+      "page": 28
+    },
+    {
+      "table": "4.6",
+      "figure": "4.4",
+      "page": 29
+    },
+    {
+      "table": "4.7",
+      "figure": "4.5",
+      "page": 30
+    },
+    {
+      "table": "4.8",
+      "figure": "4.6",
+      "page": 31
+    }
+  ],
+  "benchmark_runs": 120,
+  "python_tests_passed": 112,
+  "node_tests_passed": 7,
+  "word_zotero_plugin_executed_here": false,
+  "pdf_renderer": "LibreOffice; DOCX păstrat fără conversie inversă",
+  "pdf_fonts": "Liberation Serif/Mono ca substituții; DOCX cere Times New Roman/Courier New",
+  "status": "passed"
+}

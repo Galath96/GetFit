@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "created_at": "20261125T181253542545Z",
+  "status": "completed",
+  "profile": {
+    "age": 25,
+    "sex": "unspecified",
+    "weight_kg": null,
+    "height_cm": 175.0,
+    "goal": "hypertrophy",
+    "level": 2,
+    "frequency": 4,
+    "availability": [
+      {
+        "weekday": 0,
+        "minutes": 60
+      },
+      {
+        "weekday": 1,
+        "minutes": 60
+      },
+      {
+        "weekday": 2,
+        "minutes": 60
+      },
+      {
+        "weekday": 3,
+        "minutes": 60
+      },
+      {
+        "weekday": 4,
+        "minutes": 60
+      },
+      {
+        "weekday": 5,
+        "minutes": 60
+      }
+    ],
+    "environment": "gym",
+    "equipment": [
+      "dumbbells",
+      "rack",
+      "cable",
+      "bench",
+      "barbell",
+      "band",
+      "machine",
+      "pullup"
+    ],
+    "priorities": [],
+    "preferred": [],
+    "excluded": [],
+    "limitations": [],
+    "risk_flag": false,
+    "limitation_notes": ""
+  },
+  "configuration": {
+    "evaluation_budget": 100,
+    "initial_temperature": 20,
+    "min_temperature": 1e-06,
+    "cooling_rate": 0.995,
+    "max_iterations": 10000,
+    "tabu_tenure": 15,
+    "neighborhood_size": 20,
+    "max_stagnant_iterations": 10000,
+    "ants": 10,
+    "alpha": 1,
+    "beta": 2,
+    "evaporation_rate": 0.2,
+    "deposit_q": 1
+  },
+  "seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007,
+    7008,
+    7009
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "code_head": "f293b5a391f585050dc0792493c40b5b05accb96",
+  "dirty_checkout": true,
+  "measurement": "perf_counter + tracemalloc; RSS initial/final snapshots, fără peak RSS",
+  "dependencies": {
+    "pydantic": "2.14.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "completed_runs": 30,
+  "failures": [],
+  "problem_fingerprint": "ab216a08d44f8abbf1dc2f1d6159e04ecf709391fb5af2b71fd4718c84ce3a6e",
+  "files": {
+    "plots/convergence.png": "3a9a1904bec66044a4c6513bf4fee6ff2fe95c99b6dd2fa9768a8794fcc71776",
+    "plots/memory.png": "15e30f6b9ff410e625ff0d482b6b7c213812c24a7b4aecd7f58b8cfa82df0fb6",
+    "plots/scores.png": "691c4e0e76d949e700890227d8db46929cbb2f0c9efe7c80aa5af082051af32e",
+    "plots/time.png": "dfa8e877613027f9b4adc408a647400808d5c3a75ed1b28fab7e447083ccd1c6",
+    "runs.jsonl": "ce95941c20bef4f748b3a51555e65df1a42e6c558a07a543d11c19e0f7240c92",
+    "summary.csv": "1eb257c518fc4bcb2f0a200aab3bffc61ebacb0c6908c2d984fa52be3e9a51fd"
+  }
+}

@@ -1,0 +1,15 @@
+✔ all supported diets/goals yield seven days and three compatible meals (25.726977ms)
+✔ ingredient exclusions, compatible replacements and short pools are explicit (2.416577ms)
+✔ program version and actual training dates are reflected without editing prior menu (2.822738ms)
+✔ a secondary instance quits before boot or session initialization (1.794811ms)
+✔ primary startup disables both disk caches before boot and preserves existing profiles (1.790345ms)
+✔ the real main entrypoint does not register Chromium startup for a secondary instance (2.254583ms)
+✔ the real main entrypoint applies cache switches before protocol and app readiness (5.835763ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.488627

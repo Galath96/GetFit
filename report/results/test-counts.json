@@ -1,0 +1,15 @@
+{
+  "tests.test_benchmark": 7,
+  "tests.test_browser": 2,
+  "tests.test_core": 34,
+  "tests.test_device": 7,
+  "tests.test_device_appearance": 2,
+  "tests.test_device_browser": 1,
+  "tests.test_device_icons": 3,
+  "tests.test_device_startup": 5,
+  "tests.test_device_transfer": 2,
+  "tests.test_optimizers": 19,
+  "tests.test_programs": 15,
+  "tests.test_web": 11,
+  "tests.test_windows_repair": 4
+}

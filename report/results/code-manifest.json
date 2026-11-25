@@ -1,0 +1,20 @@
+{
+  "git_head": "f293b5a391f585050dc0792493c40b5b05accb96",
+  "files": {
+    "getfit/optimization/__init__.py": "2ecc02b998eaee0f13850d269526623478e26b59b106cd5b92925b3bfa8946a7",
+    "getfit/optimization/ant_colony.py": "1e16584768abfb0e5bfef5c536341af12b9f2b4ddaec64d1cb1791e6c2f4cdd8",
+    "getfit/optimization/base.py": "9dec2b0363b7f1801c884f2185a674cb1c31befbba7bd2151fbeb94b510f9333",
+    "getfit/optimization/constraints.py": "34704e92eab32d2b078762c89cd317dc0df6dcd805185d9df424b87c09ab14e9",
+    "getfit/optimization/construction.py": "96a95ff97cf2d12848d3f8836fdab4dc4b21e4e16e60cee9f670d981a31ac20f",
+    "getfit/optimization/objective.py": "5a7b6b393aa0e83b17a50c168d37c88237709943bb5067dff9d00901bcddca02",
+    "getfit/optimization/problem.py": "986c0b99adcb7868a2cf8a44f9b01bc9b0f8e8febfe6551a7689035fd866d1b0",
+    "getfit/optimization/simulated_annealing.py": "2641a171b4a3db4f6e1cf0c8f11febb526925f2a50e6bc761a11b23691942518",
+    "getfit/optimization/tabu_search.py": "125b605906c23b07046538b193b2d5a29cf2cd597182e169c3bcda8d697cf4a8",
+    "getfit/domain.py": "b42420dc03261954a091aa069a73ccdb0c4490c96fbf6eab1dd755daa9e53f10",
+    "getfit/catalog.py": "62f698b4979fe9ffc4713be6a72625db768f2155b5ae8e28de037a1c322be564",
+    "getfit/consumer.py": "6772c7eae2c9e6d17d21d50d2b68ea1ff6c28cd59a0668f6b265451d530c6eef",
+    "device/engine/engine.py": "f6a12e479b372008c7fade6e86b5ed95a01c906ab8899775c08594f89944ee00",
+    "device/web/storage.mjs": "8263b487f608136c9ef68d7c4c14c51ceea1b28b82b59771d9bcaf9d5fa989c2",
+    "device/web/nutrition.mjs": "e03b1a85a59beea1730478035ed61918526de067c47f570449748b98ba0033d1"
+  }
+}
