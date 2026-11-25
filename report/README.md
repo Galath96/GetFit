@@ -48,3 +48,19 @@ PyMuPDF, Pillow, numpy și matplotlib, Pandoc, LibreOffice și citeproc-js.
 DOCX rămâne fișierul editabil principal. PDF este verificarea vizuală a
 versiunii livrate; pentru el s-au folosit fonturi substitutive cu metrici
 apropiate, în timp ce DOCX cere explicit fonturile din cerințe.
+
+## Revizia pe fișierul corectat de autor
+
+După livrarea inițială, autorul a actualizat documentul în Word cu Zotero
+10.0.5 și a corectat formatarea. `revise_report.py` pornește din acel DOCX,
+păstrând identic instrucțiunile tuturor câmpurilor Zotero, preferințele,
+textul bibliografiei, datele tabelelor și formulele native. Nu reconstituie
+bibliografia folosind metadatele vechi ale primei versiuni.
+
+`chapter-introductions.json` conține cele patru preambuluri de câte o
+pagină, iar `revision-additions.json` conține explicațiile suplimentare.
+Au fost ajustate grupările tabelelor și continuarea catalogului pentru a
+elimina paginile goale și zonele mari neocupate. Coperta autorului este
+păstrată. `verify_revision.py` verifică suplimentar conservarea editărilor,
+paginile preambulurilor și ocuparea zonei imprimabile. Rezultatul revizuit
+are 49 de pagini; `results/revision-verification.json` documentează auditul.

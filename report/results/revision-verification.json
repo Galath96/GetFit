@@ -1,0 +1,311 @@
+{
+  "status": "passed",
+  "pages": 49,
+  "chapter_introductions": {
+    "1": {
+      "introduction": 5,
+      "first_subchapter": 6
+    },
+    "2": {
+      "introduction": 11,
+      "first_subchapter": 12
+    },
+    "3": {
+      "introduction": 19,
+      "first_subchapter": 20
+    },
+    "4": {
+      "introduction": 27,
+      "first_subchapter": 28
+    }
+  },
+  "citation_fields_preserved": 18,
+  "sources": 14,
+  "bibliography_field_preserved": true,
+  "zotero_preferences_preserved": true,
+  "zotero_version_in_user_file": "10.0.5",
+  "user_prose_and_table_data_preserved": true,
+  "native_math_preserved": 41,
+  "toc_entries_verified": 33,
+  "balanced_fields": 53,
+  "table_figure_pairs": [
+    {
+      "table": "4.3",
+      "figure": "4.1",
+      "page": 29
+    },
+    {
+      "table": "4.4",
+      "figure": "4.2",
+      "page": 30
+    },
+    {
+      "table": "4.5",
+      "figure": "4.3",
+      "page": 31
+    },
+    {
+      "table": "4.6",
+      "figure": "4.4",
+      "page": 32
+    },
+    {
+      "table": "4.7",
+      "figure": "4.5",
+      "page": 33
+    },
+    {
+      "table": "4.8",
+      "figure": "4.6",
+      "page": 34
+    }
+  ],
+  "lowest_occupied_height_after_cover": 0.941,
+  "layout": [
+    {
+      "page": 1,
+      "body_bottom_pt": 679.31,
+      "occupied_height_ratio": 0.855
+    },
+    {
+      "page": 2,
+      "body_bottom_pt": 768.29,
+      "occupied_height_ratio": 0.977
+    },
+    {
+      "page": 3,
+      "body_bottom_pt": 767.29,
+      "occupied_height_ratio": 0.975
+    },
+    {
+      "page": 4,
+      "body_bottom_pt": 767.29,
+      "occupied_height_ratio": 0.975
+    },
+    {
+      "page": 5,
+      "body_bottom_pt": 775.99,
+      "occupied_height_ratio": 0.987
+    },
+    {
+      "page": 6,
+      "body_bottom_pt": 774.29,
+      "occupied_height_ratio": 0.985
+    },
+    {
+      "page": 7,
+      "body_bottom_pt": 771.89,
+      "occupied_height_ratio": 0.982
+    },
+    {
+      "page": 8,
+      "body_bottom_pt": 757.14,
+      "occupied_height_ratio": 0.961
+    },
+    {
+      "page": 9,
+      "body_bottom_pt": 777.29,
+      "occupied_height_ratio": 0.989
+    },
+    {
+      "page": 10,
+      "body_bottom_pt": 762.34,
+      "occupied_height_ratio": 0.969
+    },
+    {
+      "page": 11,
+      "body_bottom_pt": 775.99,
+      "occupied_height_ratio": 0.987
+    },
+    {
+      "page": 12,
+      "body_bottom_pt": 762.69,
+      "occupied_height_ratio": 0.969
+    },
+    {
+      "page": 13,
+      "body_bottom_pt": 747.84,
+      "occupied_height_ratio": 0.949
+    },
+    {
+      "page": 14,
+      "body_bottom_pt": 770.74,
+      "occupied_height_ratio": 0.98
+    },
+    {
+      "page": 15,
+      "body_bottom_pt": 758.49,
+      "occupied_height_ratio": 0.963
+    },
+    {
+      "page": 16,
+      "body_bottom_pt": 767.29,
+      "occupied_height_ratio": 0.975
+    },
+    {
+      "page": 17,
+      "body_bottom_pt": 774.09,
+      "occupied_height_ratio": 0.985
+    },
+    {
+      "page": 18,
+      "body_bottom_pt": 753.59,
+      "occupied_height_ratio": 0.957
+    },
+    {
+      "page": 19,
+      "body_bottom_pt": 775.99,
+      "occupied_height_ratio": 0.987
+    },
+    {
+      "page": 20,
+      "body_bottom_pt": 759.19,
+      "occupied_height_ratio": 0.964
+    },
+    {
+      "page": 21,
+      "body_bottom_pt": 746.44,
+      "occupied_height_ratio": 0.947
+    },
+    {
+      "page": 22,
+      "body_bottom_pt": 765.59,
+      "occupied_height_ratio": 0.973
+    },
+    {
+      "page": 23,
+      "body_bottom_pt": 777.89,
+      "occupied_height_ratio": 0.99
+    },
+    {
+      "page": 24,
+      "body_bottom_pt": 784.74,
+      "occupied_height_ratio": 0.999
+    },
+    {
+      "page": 25,
+      "body_bottom_pt": 765.59,
+      "occupied_height_ratio": 0.973
+    },
+    {
+      "page": 26,
+      "body_bottom_pt": 752.19,
+      "occupied_height_ratio": 0.955
+    },
+    {
+      "page": 27,
+      "body_bottom_pt": 775.99,
+      "occupied_height_ratio": 0.987
+    },
+    {
+      "page": 28,
+      "body_bottom_pt": 777.09,
+      "occupied_height_ratio": 0.989
+    },
+    {
+      "page": 29,
+      "body_bottom_pt": 754.54,
+      "occupied_height_ratio": 0.958
+    },
+    {
+      "page": 30,
+      "body_bottom_pt": 763.24,
+      "occupied_height_ratio": 0.97
+    },
+    {
+      "page": 31,
+      "body_bottom_pt": 742.54,
+      "occupied_height_ratio": 0.941
+    },
+    {
+      "page": 32,
+      "body_bottom_pt": 754.14,
+      "occupied_height_ratio": 0.957
+    },
+    {
+      "page": 33,
+      "body_bottom_pt": 768.64,
+      "occupied_height_ratio": 0.977
+    },
+    {
+      "page": 34,
+      "body_bottom_pt": 763.24,
+      "occupied_height_ratio": 0.97
+    },
+    {
+      "page": 35,
+      "body_bottom_pt": 784.89,
+      "occupied_height_ratio": 1.0
+    },
+    {
+      "page": 36,
+      "body_bottom_pt": 757.89,
+      "occupied_height_ratio": 0.963
+    },
+    {
+      "page": 37,
+      "body_bottom_pt": 767.29,
+      "occupied_height_ratio": 0.975
+    },
+    {
+      "page": 38,
+      "body_bottom_pt": 746.59,
+      "occupied_height_ratio": 0.947
+    },
+    {
+      "page": 39,
+      "body_bottom_pt": 779.45,
+      "occupied_height_ratio": 0.992
+    },
+    {
+      "page": 40,
+      "body_bottom_pt": 783.1,
+      "occupied_height_ratio": 0.997
+    },
+    {
+      "page": 41,
+      "body_bottom_pt": 774.2,
+      "occupied_height_ratio": 0.985
+    },
+    {
+      "page": 42,
+      "body_bottom_pt": 774.2,
+      "occupied_height_ratio": 0.985
+    },
+    {
+      "page": 43,
+      "body_bottom_pt": 781.54,
+      "occupied_height_ratio": 0.995
+    },
+    {
+      "page": 44,
+      "body_bottom_pt": 750.99,
+      "occupied_height_ratio": 0.953
+    },
+    {
+      "page": 45,
+      "body_bottom_pt": 772.28,
+      "occupied_height_ratio": 0.982
+    },
+    {
+      "page": 46,
+      "body_bottom_pt": 760.59,
+      "occupied_height_ratio": 0.966
+    },
+    {
+      "page": 47,
+      "body_bottom_pt": 764.44,
+      "occupied_height_ratio": 0.972
+    },
+    {
+      "page": 48,
+      "body_bottom_pt": 757.64,
+      "occupied_height_ratio": 0.962
+    },
+    {
+      "page": 49,
+      "body_bottom_pt": 778.34,
+      "occupied_height_ratio": 0.991
+    }
+  ]
+}

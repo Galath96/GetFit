@@ -1,0 +1,118 @@
+{
+  "glossary": [
+    [
+      "CSL",
+      "Citation Style Language; reguli pentru formatarea citărilor"
+    ],
+    [
+      "IEEE",
+      "Institute of Electrical and Electronics Engineers; stilul bibliografic folosit"
+    ],
+    [
+      "IV",
+      "Initialization Vector; valoare nouă la fiecare criptare a profilului"
+    ]
+  ],
+  "before": [
+    {
+      "anchor": "1 ANALIZA DOMENIULUI",
+      "paragraphs": [
+        "Contribuția urmărită este integrarea unei căutări explicabile cu un flux de utilizare local. Cerințele și rezultatele sunt raportate la aceeași versiune a codului. Această legătură permite verificarea separată a regulilor programului, a deciziei utilizatorului și a măsurătorilor folosite în comparația metodelor, fără a confunda cele trei niveluri de analiză."
+      ]
+    },
+    {
+      "anchor": "Figura 1.1 sintetizează",
+      "paragraphs": [
+        "De exemplu, schimbarea locului de antrenament din sală în locuință nu cere numai redenumirea programului. Exercițiile care solicită aparate trebuie eliminate din mulțimea eligibilă, iar variantele rămase trebuie reorganizate în timpul disponibil. În schimb, schimbarea unei preferințe poate păstra aceleași exerciții admisibile, modificând doar atractivitatea combinațiilor. Exemplul arată de ce aplicația are nevoie atât de filtrare, cât și de evaluarea programului complet."
+      ]
+    },
+    {
+      "anchor": "2 ALGORITMI ȘI MODELUL",
+      "paragraphs": [
+        "Un rezultat al acestei analize este trasabilitatea cerințelor. Excluderea unui exercițiu se regăsește în filtrarea catalogului; limita de timp se regăsește în durata estimată; alegerea unei variante produce un program persistent. Regulile pot fi urmărite astfel de la formular până la validator și la jurnal. O modificare ulterioară a interfeței nu ar trebui să schimbe implicit semnificația acestor reguli.",
+        "Modelul rămâne intenționat discret: sunt alese exerciții și prescripții din opțiuni finite. Greutatea externă introdusă în jurnal are alt rol decât numărul seriilor din soluția optimizată. Precizarea previne atribuirea unei funcții inexistente algoritmilor: ei nu estimează automat încărcarea maximă a persoanei. Adaptarea încărcării este analizată separat, pe baza observațiilor și a confirmării utilizatorului. În consecință, cerințele fixează și limitele afirmațiilor permise despre rezultat. Evaluarea privește compatibilitatea și organizarea calculată, iar experiența reală de utilizare poate motiva revizuiri ulterioare, documentate separat."
+      ]
+    },
+    {
+      "anchor": "3 PROIECTAREA ȘI IMPLEMENTAREA",
+      "paragraphs": [
+        "Un exemplu aritmetic permite verificarea modului de agregare. Se consideră, numai pentru calcul, valorile 0,90; 0,80; 0,75; 0,60; 0,90; 1,00; 1,00 și 0,80, în ordinea componentelor din tabelul 2.1. Cu ponderile implicite, contribuțiile sunt 0,1800; 0,1200; 0,1125; 0,0600; 0,0900; 0,1500; 0,1000 și 0,0400. Suma este 0,8525, corespunzătoare unui scor de 85,25 dacă nu există încălcări.",
+        "Exemplul nu descrie o rulare și nu dovedește existența unui program cu exact această combinație de componente. El verifică numai conversia de la valori normalizate la scor. Dacă varietatea ar crește de la 0,60 la 0,80, iar celelalte valori ar rămâne identice, contribuția sa ar crește cu 0,02, deci scorul cu două puncte. Ponderea determină astfel influența marginală a criteriului.",
+        "Această interpretare explică și de ce media unor scoruri nu poate fi desprinsă de configurație. Schimbarea ponderilor ar putea inversa ordinea acelorași candidați, fără schimbarea programelor. De aceea, rezultatele capitolului experimental sunt însoțite de ponderi, profil și amprenta problemei. Diferențele dintre metode sunt analizate numai în interiorul aceleiași instanțe și al aceluiași regim de evaluare. Un program cu scor mai mare este preferat în sensul acestui model și al acestor ponderi. Afirmația nu descrie toate preferințele posibile ale unei persoane. De aceea, etapa de alegere dintre variante și confirmarea recomandărilor păstrează un rol distinct, chiar dacă evaluarea numerică este complet determinată. Valoarea agregată sprijină comparația, iar alegerea finală ține cont și de preferințele exprimate prin interfață."
+      ]
+    },
+    {
+      "anchor": "4 VERIFICAREA ȘI ANALIZA",
+      "paragraphs": [
+        "La nivel de integrare, operația este considerată încheiată după verificarea rezultatului și salvarea stării corespunzătoare. Afișarea unei recomandări nu echivalează cu acceptarea sa, iar generarea unor variante nu înlocuiește alegerea programului. Aceste deosebiri sunt vizibile în organizarea acțiunilor și în datele păstrate. Ele limitează ambiguitatea dintre o propunere temporară și o modificare efectivă a profilului.",
+        "Protecția datelor depinde și de folosirea mecanismelor disponibile. O copie exportată permite transferul stării păstrate la acel moment, în timp ce schimbările ulterioare rămân pe dispozitivul unde au fost efectuate. Fără sincronizare, două copii pot evolua diferit. Documentarea acestui comportament este necesară pentru interpretarea versiunilor și pentru folosirea corectă a importului, fără a presupune existența unui serviciu online. Organizarea locală trebuie evaluată împreună cu aceste reguli de păstrare și transfer, deoarece ele definesc continuitatea jurnalului."
+      ]
+    },
+    {
+      "anchor": "CONCLUZII",
+      "paragraphs": [
+        "Acceptarea unei dezvoltări viitoare trebuie legată de o comparație cu starea curentă. O reducere a timpului ACO ar necesita repetarea loturilor și examinarea validității, nu doar cronometrarea unui exemplu favorabil. O schimbare a catalogului alimentar ar necesita verificarea filtrării și a datelor afișate. În ambele cazuri, fișierele experimentale și testele existente constituie puncte de referință.",
+        "Prioritățile păstrează astfel relația dintre valoarea pentru utilizator și efortul verificării. O funcție nouă trebuie să poată fi explicată prin intrările folosite, rezultatul produs și situațiile în care este refuzată. Această disciplină permite extinderea aplicației fără ca interfața să promită proprietăți pe care modelul sau datele disponibile nu le pot susține. Criteriile propuse permit verificarea fiecărei extinderi și păstrarea comparabilității cu versiunea documentată."
+      ]
+    },
+    {
+      "anchor": "BIBLIOGRAFIE",
+      "paragraphs": [
+        "Codul, regulile și rezultatele păstrate permit verificarea concluziilor și continuarea proiectului pe aceeași bază documentată."
+      ]
+    },
+    {
+      "anchor": "ANEXA B",
+      "paragraphs": [
+        "Fragmentele redau strategia căutării și evaluarea comună. Construcția, validarea și modelele invocate sunt componente separate, descrise în capitolele 1–3; fișierele complete rămân în sursele proiectului."
+      ]
+    },
+    {
+      "anchor": "ANEXA C",
+      "paragraphs": [
+        "La reproducere se păstrează aceleași versiuni ale codului, catalogului și ponderilor. Scorurile și numărul evaluărilor se verifică în fișierul runs.jsonl, iar manifestul identifică intrările lotului. Timpii se compară numai după precizarea instrumentării și a mediului. Fișierul summary.csv este un rezumat al acelorași rulări, nu o sursă independentă de observații; el permite confruntarea directă cu tabelele din capitolul al patrulea."
+      ]
+    },
+    {
+      "anchor": "ANEXA D",
+      "paragraphs": [
+        "Grupa indicată este cea principală din catalog; contribuțiile secundare sunt păstrate separat în model. Echipamentul enumerat este obligatoriu pentru eligibilitate. Nivelul, mediul, excluderile și limitările profilului pot restrânge suplimentar lista disponibilă, chiar dacă obiectele necesare există pe dispozitiv în catalog."
+      ]
+    }
+  ],
+  "after": [
+    {
+      "anchor": "Figura D.1 – ",
+      "paragraphs": [
+        "În ecranul de alegere sunt păstrate aceleași zile, iar variantele se deosebesc prin exerciții și prescripții. După selectare, organizarea pe săptămâni permite accesul la zilele programului. Starea afișată lângă zi descrie înregistrarea sesiunii. Capturile exemplifică rezultatul fluxului din figura 3.3, fără a expune configurarea internă a algoritmilor în interfața destinată utilizatorului. Alegerea variantei reprezintă trecerea de la o propunere disponibilă pentru comparare la programul urmărit efectiv de profil."
+      ]
+    },
+    {
+      "anchor": "Figura D.2 – ",
+      "paragraphs": [
+        "Formularul distinge între prescripție și rezultatul fiecărei serii. Repetările și greutatea înregistrate nu rescriu retrospectiv programul care a fost urmat. Recomandarea din dreapta explică schimbarea propusă și oferă separat confirmarea sau păstrarea programului. Această separare face vizibil controlul utilizatorului asupra modificării.",
+        "Exemplul folosește dificultate ridicată și observații repetate. Reducerea de la 20 la 18 kg corespunde regulii de 10%, iar aplicarea este destinată săptămânilor viitoare. Valorile sunt demonstrative; captura ilustrează funcționarea regulii și nu stabilește o greutate potrivită pentru o persoană reală."
+      ]
+    },
+    {
+      "anchor": "Figura D.3 – ",
+      "paragraphs": [
+        "Meniul grupează mesele pe zile și permite consultarea rețetei alese. Pagina rețetei păstrează fotografia, cantitățile pentru porția descrisă și instrucțiunile de preparare. Caloriile și durata sunt cele aproximative importate din documentul alimentar; ele nu sunt rezultate ale optimizatoarelor de antrenament.",
+        "Legătura cu programul influențează selecția în zilele de antrenament, în condițiile descrise în subcapitolul 3.5. Nu sunt modificate automat gramajele pentru atingerea unui necesar personal. Astfel, ecranul documentează un instrument de organizare și alegere a meselor, cu date locale și preferințe explicite."
+      ]
+    },
+    {
+      "anchor": "Figura 3.3 urmărește",
+      "paragraphs": [
+        "Diferențierea este verificată asupra rezultatului complet. Prin urmare, păstrarea acelorași zile nu presupune păstrarea acelorași exerciții, iar o simplă reordonare nu este suficientă pentru declararea unei variante noi."
+      ]
+    },
+    {
+      "anchor": "Verificarea funcțională a fost executată separat",
+      "paragraphs": [
+        "Rezultatele celor două tipuri de verificare se completează: testele urmăresc respectarea regulilor, iar loturile experimentale descriu comportamentul căutării în configurațiile fixate."
+      ]
+    }
+  ],
+  "page_before": []
+}
