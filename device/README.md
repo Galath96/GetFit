@@ -77,6 +77,14 @@ Este suficient Python 3.12+ pentru instalator; nu instalează pachete pip. Prima
 
 Instalatorul creează un folder nou, nu înlocuiește versiunea Python/web și nu modifică `var/getfit.db`. Opțiuni: `--recipes "cale.docx"`, `--output "folder-nou"`, `--no-start`, `--prepare-only` (active și APK, fără runtime Windows).
 
+Pentru distribuția compactă 1.2.0 (aproximativ 8 MB), constructorul poate folosi videoclipurile originale:
+
+```bash
+python device/tools/build_installer.py --local-videos /cale/clipuri-originale --embed-photos
+```
+
+Acest mod include fotografiile rețetelor și posterele exercițiilor. La instalare, utilizatorul alege dosarul cu MP4-urile originale, extrase din arhivă; sunt căutate inclusiv subdosarele. Fișierele sunt identificate prin SHA-256, chiar dacă au fost redenumite. Instalatorul reconstruiește exact cele 47 de videoclipuri livrate din mostrele originale și antetele incluse, fără FFmpeg, pachete pip sau document Word pe calculatorul utilizatorului. Originalele sunt doar citite. Prima pregătire descarcă în continuare runtime-urile oficiale. Opțiunea `--videos "calea-dosarului"` permite indicarea directă a surselor, fără selector.
+
 ## Transfer din baza veche
 
 ```powershell

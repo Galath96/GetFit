@@ -1,17 +1,86 @@
 """Livrare prin text: reconstruiește exact APK-ul semnat, fără a include cheia privată."""
 
+import argparse
 import base64
 import hashlib
 import io
 import json
 import struct
+import subprocess
 import zipfile
 import zlib
+from pathlib import Path
 
 from prepare import CACHE, DEVICE, OUT, ROOT, VERSION
 
 
-def build():
+def video_packets(path):
+    return json.loads(
+        subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_packets",
+                "-show_entries",
+                "packet=pos,size",
+                "-of",
+                "json",
+                str(path),
+            ]
+        )
+    )["packets"]
+
+
+def local_video_recipes(folder):
+    """Referă mostrele video originale; include doar antetele MP4 mici."""
+    manifest = json.loads((DEVICE / "media/exercise-media.json").read_text())
+    sources = {}
+    for path in Path(folder).rglob("*"):
+        if path.is_file() and path.suffix.lower() == ".mp4":
+            sources.setdefault(path.name.casefold(), []).append(path)
+    recipes = []
+    for row in manifest["items"]:
+        candidates = sources.get(row["source_filename"].casefold(), [])
+        source = next(
+            (p for p in candidates if hashlib.sha256(p.read_bytes()).hexdigest() == row["source_sha256"]),
+            None,
+        )
+        if source is None:
+            raise ValueError("Lipsește fișierul original: " + row["source_filename"])
+        target = OUT / row["video"]
+        original, result = source.read_bytes(), target.read_bytes()
+        before, after = video_packets(source), video_packets(target)
+        if len(before) != len(after):
+            raise ValueError("Număr diferit de cadre pentru: " + row["id"])
+        chunks, cursor = [], 0
+        for a, b in zip(before, after):
+            pos, size, target_pos = int(a["pos"]), int(a["size"]), int(b["pos"])
+            if size != int(b["size"]) or original[pos : pos + size] != result[target_pos : target_pos + size]:
+                raise ValueError("Mostrele video nu sunt identice: " + row["id"])
+            if target_pos < cursor:
+                raise ValueError("Ordine MP4 nevalidă: " + row["id"])
+            if target_pos > cursor:
+                chunks.append(base64.b64encode(result[cursor:target_pos]).decode())
+            chunks.append([pos, size])
+            cursor = target_pos + size
+        if cursor < len(result):
+            chunks.append(base64.b64encode(result[cursor:]).decode())
+        recipes.append(
+            {
+                "source_name": row["source_filename"],
+                "source_sha256": row["source_sha256"],
+                "target": row["video"],
+                "sha256": row["sha256"],
+                "chunks": chunks,
+            }
+        )
+    return recipes
+
+
+def build(local_videos=None, embed_photos=False):
     apk = ROOT / "dist/device/GetFit-Android.apk"
     blob = bytearray(apk.read_bytes())
     segments = []
@@ -69,13 +138,16 @@ def build():
             "sha256": sha,
         },
     }
+    if local_videos:
+        config["local_videos"] = local_video_recipes(local_videos)
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for file in OUT.rglob("*"):
             if (
                 file.is_file()
                 and "runtime" not in file.relative_to(OUT).parts
-                and "food" not in file.relative_to(OUT).parts
+                and (embed_photos or "food" not in file.relative_to(OUT).parts)
+                and not (local_videos and file.suffix == ".mp4" and file.parent.name == "exercises")
             ):
                 z.write(file, "app/web/" + str(file.relative_to(OUT)))
         for name in ["main.cjs", "startup.cjs", "package.json"]:
@@ -102,4 +174,12 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--local-videos", type=Path, help="Dosar cu fișierele MP4 originale ale utilizatorului"
+    )
+    parser.add_argument(
+        "--embed-photos", action="store_true", help="Include fotografiile fără document Word extern"
+    )
+    args = parser.parse_args()
+    build(args.local_videos, args.embed_photos)

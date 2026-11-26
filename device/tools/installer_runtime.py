@@ -84,15 +84,105 @@ def reconstruct_apk(template, layout, web, output):
     output.write_bytes(blob)
 
 
-def install(payload_bytes, output, document, no_start=False, prepare_only=False):
+def resolve_video_sources(recipes, given=None):
+    if not given:
+        print("Alege dosarul cu videoclipurile MP4 originale trimise pentru exerciții.", flush=True)
+        print("Dacă sunt într-o arhivă RAR, extrage mai întâi arhiva.", flush=True)
+        if os.name == "nt":
+            try:
+                import tkinter
+                from tkinter import filedialog
+
+                root = tkinter.Tk()
+                root.withdraw()
+                root.attributes("-topmost", True)
+                try:
+                    given = filedialog.askdirectory(title="Alege dosarul cu videoclipurile MP4 GetFit")
+                finally:
+                    root.destroy()
+                if not given:
+                    raise ValueError("Selectarea dosarului a fost anulată.")
+            except ImportError:
+                given = input("Calea dosarului cu videoclipuri: ").strip().strip('"')
+        else:
+            given = input("Calea dosarului cu videoclipuri: ").strip().strip('"')
+    folder = Path(given).expanduser()
+    if not folder.is_dir():
+        raise ValueError("Dosarul cu videoclipuri nu există: " + str(folder))
+    candidates, files, checksums = {}, [], {}
+    for path in folder.rglob("*"):
+        if path.is_file() and path.suffix.lower() == ".mp4":
+            files.append(path)
+            candidates.setdefault(path.name.casefold(), []).append(path)
+
+    def checksum(path):
+        if path not in checksums:
+            checksums[path] = digest(path.read_bytes())
+        return checksums[path]
+
+    by_hash = None
+    sources, missing = {}, []
+    for recipe in recipes:
+        rows = candidates.get(recipe["source_name"].casefold(), [])
+        source = next((p for p in rows if checksum(p) == recipe["source_sha256"]), None)
+        if source is None:
+            if by_hash is None:
+                by_hash = {checksum(p): p for p in files}
+            source = by_hash.get(recipe["source_sha256"])
+        if source is None:
+            missing.append(recipe["source_name"])
+        else:
+            sources[recipe["source_name"]] = source
+    if missing:
+        raise ValueError(
+            "Lipsesc fișierele originale sau au fost modificate:\n"
+            + "\n".join(missing)
+            + "\nAlege dosarul care conține toate videoclipurile originale trimise în chat."
+        )
+    return sources
+
+
+def restore_video(recipe, source, web):
+    target = (web / recipe["target"]).resolve()
+    if not target.is_relative_to(web.resolve()):
+        raise ValueError("Cale video nepermisă.")
+    original = Path(source).read_bytes()
+    if digest(original) != recipe["source_sha256"]:
+        raise ValueError("Videoclipul original s-a schimbat: " + recipe["source_name"])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("wb") as output:
+        for chunk in recipe["chunks"]:
+            if isinstance(chunk, str):
+                output.write(base64.b64decode(chunk, validate=True))
+            elif isinstance(chunk, list) and len(chunk) == 2:
+                offset, length = chunk
+                if (
+                    not isinstance(offset, int)
+                    or not isinstance(length, int)
+                    or offset < 0
+                    or length < 0
+                    or offset + length > len(original)
+                ):
+                    raise ValueError("Segment video nevalid.")
+                output.write(original[offset : offset + length])
+            else:
+                raise ValueError("Instrucțiune video nevalidă.")
+    if digest(target.read_bytes()) != recipe["sha256"]:
+        target.unlink()
+        raise ValueError("Reconstrucția animației a eșuat: " + recipe["source_name"])
+
+
+def install(payload_bytes, output, document=None, no_start=False, prepare_only=False, videos=None):
     if output.exists():
         # Nu înlocuim un folder existent și nu atingem SQLite din versiunea veche.
         raise FileExistsError("Folderul există deja. Alege alt nume cu --output: " + str(output))
-    output.mkdir(parents=True)
-    cache = output / "download-cache"
-    cache.mkdir()
     with zipfile.ZipFile(io.BytesIO(payload_bytes)) as z:
         config = json.loads(z.read("distribution.json"))
+        recipes = config.get("local_videos", [])
+        sources = resolve_video_sources(recipes, videos) if recipes else {}
+        output.mkdir(parents=True)
+        cache = output / "download-cache"
+        cache.mkdir()
         app = output / "GetFit-Windows" / "resources" / "app"
         web = app / "web"
         web.mkdir(parents=True)
@@ -101,20 +191,24 @@ def install(payload_bytes, output, document, no_start=False, prepare_only=False)
                 target = app / item.filename.removeprefix("app/")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(z.read(item))
-        document = find_document(document)
-        print("Fotografii din:", document, flush=True)
-        with zipfile.ZipFile(document) as doc:
-            photos = {
-                digest(doc.read(name)): name
-                for name in doc.namelist()
-                if name.startswith("word/media/") and not name.endswith("/")
-            }
-            for path, sha in config["photos"].items():
-                if sha not in photos:
-                    raise ValueError("Documentul nu conține fotografia originală: " + path)
-                target = web / path
-                target.parent.mkdir(exist_ok=True)
-                target.write_bytes(doc.read(photos[sha]))
+        if not all((web / path).is_file() for path in config["photos"]):
+            document = find_document(document)
+            print("Fotografii din:", document, flush=True)
+            with zipfile.ZipFile(document) as doc:
+                photos = {
+                    digest(doc.read(name)): name
+                    for name in doc.namelist()
+                    if name.startswith("word/media/") and not name.endswith("/")
+                }
+                for path, sha in config["photos"].items():
+                    if sha not in photos:
+                        raise ValueError("Documentul nu conține fotografia originală: " + path)
+                    target = web / path
+                    target.parent.mkdir(exist_ok=True)
+                    target.write_bytes(doc.read(photos[sha]))
+        for index, recipe in enumerate(recipes, 1):
+            restore_video(recipe, sources[recipe["source_name"]], web)
+            print(f"Animații pregătite: {index}/{len(recipes)}", flush=True)
         runtime = web / "runtime"
         runtime.mkdir(exist_ok=True)
         archive = download(config["python"]["url"], config["python"]["sha512"], cache, "sha512")
@@ -169,6 +263,9 @@ def main():
         description="Instalare GetFit pentru Windows și pregătirea APK-ului Android."
     )
     parser.add_argument("--recipes")
+    parser.add_argument(
+        "--videos", type=Path, help="Dosarul cu videoclipurile MP4 originale ale exercițiilor"
+    )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--no-start", action="store_true")
     parser.add_argument("--prepare-only", action="store_true")
@@ -181,7 +278,7 @@ def main():
         from datetime import datetime
 
         target = target.with_name("GetFit-aplicatie-" + datetime.now().strftime("%Y%m%d-%H%M%S"))
-    install(raw, target.resolve(), args.recipes, args.no_start, args.prepare_only)
+    install(raw, target.resolve(), args.recipes, args.no_start, args.prepare_only, args.videos)
 
 
 if __name__ == "__main__":

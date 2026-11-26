@@ -71,3 +71,60 @@ def test_apk_template_reconstructs_every_signed_byte(tmp_path):
             z.read("android-template.bin"), config["android"], ROOT / "dist/device/web", target
         )
     assert target.read_bytes() == apk.read_bytes()
+
+
+def test_original_video_samples_restore_exact_delivery_bytes(tmp_path):
+    import base64
+
+    runtime = module("installer_runtime")
+    original = tmp_path / "original.mp4"
+    original.write_bytes(b"source-headerFRAME1audioFRAME2source-trailer")
+    expected = b"new-headerFRAME1FRAME2end"
+    recipe = {
+        "source_name": original.name,
+        "source_sha256": runtime.digest(original.read_bytes()),
+        "target": "exercises/example.mp4",
+        "sha256": runtime.digest(expected),
+        "chunks": [
+            base64.b64encode(b"new-header").decode(),
+            [13, 6],
+            [24, 6],
+            base64.b64encode(b"end").decode(),
+        ],
+    }
+    sources = runtime.resolve_video_sources([recipe], tmp_path)
+    runtime.restore_video(recipe, sources[original.name], tmp_path / "web")
+    assert (tmp_path / "web/exercises/example.mp4").read_bytes() == expected
+    assert original.read_bytes() == b"source-headerFRAME1audioFRAME2source-trailer"
+    renamed = original.rename(tmp_path / "renamed.MP4")
+    assert runtime.resolve_video_sources([recipe], tmp_path)["original.mp4"] == renamed
+
+
+def test_original_video_selection_rejects_modified_or_missing_files(tmp_path):
+    runtime = module("installer_runtime")
+    (tmp_path / "movement.mp4").write_bytes(b"modified")
+    recipe = {"source_name": "movement.mp4", "source_sha256": runtime.digest(b"expected")}
+    with pytest.raises(ValueError, match="movement.mp4"):
+        runtime.resolve_video_sources([recipe], tmp_path)
+    (tmp_path / "movement.mp4").unlink()
+    with pytest.raises(ValueError, match="movement.mp4"):
+        runtime.resolve_video_sources([recipe], tmp_path)
+
+
+def test_video_reconstruction_refuses_paths_outside_app_and_bad_checksums(tmp_path):
+    runtime = module("installer_runtime")
+    original = tmp_path / "movement.mp4"
+    original.write_bytes(b"samples")
+    recipe = {
+        "source_name": original.name,
+        "source_sha256": runtime.digest(b"samples"),
+        "target": "../escape.mp4",
+        "sha256": runtime.digest(b"wrong"),
+        "chunks": [[0, 7]],
+    }
+    with pytest.raises(ValueError, match="Cale"):
+        runtime.restore_video(recipe, original, tmp_path / "web")
+    recipe["target"] = "exercises/failed.mp4"
+    with pytest.raises(ValueError, match="Reconstrucția"):
+        runtime.restore_video(recipe, original, tmp_path / "web")
+    assert not (tmp_path / "web/exercises/failed.mp4").exists()
