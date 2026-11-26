@@ -2,7 +2,7 @@
 
 from html import escape
 
-from getfit.catalog import BY_ID
+from getfit.catalog import BY_ID, RETIRED
 from getfit.domain import COMPONENTS, DAYS, MUSCLES, OptimizationResult, WorkoutPlan
 from getfit.optimization.problem import session_seconds
 
@@ -24,6 +24,9 @@ def describe(plan: WorkoutPlan) -> list[dict]:
                     "muscle": MUSCLES[BY_ID[i.exercise_id].muscle],
                     "instructions": BY_ID[i.exercise_id].instructions,
                     "per_side": BY_ID[i.exercise_id].per_side,
+                    "video": BY_ID[i.exercise_id].video,
+                    "image": BY_ID[i.exercise_id].image,
+                    "retired": i.exercise_id in RETIRED,
                 }
                 for i in d.items
             ],

@@ -79,7 +79,7 @@ def choices_for_run(run):
                     "variant_id": str(index),
                     "source": raw.get("source", raw.get("algorithm_name")),
                     "plan": plan,
-                    "days": raw.get("days") or describe(WorkoutPlan.model_validate(plan)),
+                    "days": describe(WorkoutPlan.model_validate(plan)),
                 }
             )
     return rows

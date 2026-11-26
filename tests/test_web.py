@@ -13,7 +13,7 @@ def test_public_pages_and_health(client):
     for path in ("/", "/exercises", "/nutrition", "/login", "/register", "/health/live", "/health/ready"):
         assert client.get(path).status_code == 200
     ready = client.get("/health/ready").json()
-    assert ready["catalog_exercises"] == 74
+    assert ready["catalog_exercises"] == 47
     assert client.get("/dashboard", follow_redirects=False).status_code == 303
 
 

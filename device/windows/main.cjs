@@ -36,7 +36,7 @@ startPrimary(app, () => {
       const file = path.resolve(root, "." + name);
       if (url.hostname !== "app" || !file.startsWith(root + path.sep))
         return new Response("Acces refuzat", { status: 403 });
-      return net.fetch(pathToFileURL(file).toString());
+      return net.fetch(pathToFileURL(file).toString(), { headers: request.headers });
     });
     session.defaultSession.setPermissionRequestHandler(
       (_wc, _permission, callback) => callback(false),

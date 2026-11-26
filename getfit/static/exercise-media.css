@@ -1,0 +1,28 @@
+.exercise-media {
+  margin: 16px 0;
+  border: 1px solid var(--line, #a8dce7);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  color: #101422;
+}
+.exercise-media video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  min-height: 180px;
+  object-fit: contain;
+  background: #fff;
+}
+.exercise-media figcaption {
+  padding: 10px 14px;
+  font-size: .78rem;
+  line-height: 1.5;
+  background: #e9f5f8;
+  color: #272b3b;
+}
+.warmup-movement { margin-top: 12px; }
+.warmup-movement summary { line-height: 1.5; cursor: pointer; }
+@media (max-width: 600px) {
+  .exercise-media video { max-height: 300px; }
+}

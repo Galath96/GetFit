@@ -74,5 +74,5 @@ def test_real_run_graphs(tmp_path):
 def test_seed_idempotent(tmp_path, monkeypatch):
     monkeypatch.delenv("GETFIT_DATABASE_URL", raising=False)
     url = f"sqlite:///{tmp_path / 'init.db'}"
-    assert initialize(url) == 74
+    assert initialize(url) == 47
     assert initialize(url) == 0

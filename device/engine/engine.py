@@ -8,7 +8,7 @@ from statistics import mean
 from pydantic import ValidationError
 from replacements import replace_in_plan
 
-from getfit.catalog import BY_ID, CATALOG
+from getfit.catalog import BY_ID, CATALOG, RETIRED
 from getfit.consumer import ReviewInput, WorkoutInput, generate_choices
 from getfit.domain import (
     DAYS,
@@ -192,6 +192,7 @@ def dispatch(request):
     if action == "catalog":
         return {
             "exercises": [e.model_dump(mode="json") for e in CATALOG],
+            "archived_exercises": [e.model_dump(mode="json") for e in RETIRED.values()],
             "days": DAYS,
             "goals": GOALS,
             "equipment": EQUIPMENT,

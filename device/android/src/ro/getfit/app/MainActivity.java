@@ -22,6 +22,10 @@ import java.io.ByteArrayInputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.HashMap;
+import java.util.Map;
+import android.content.res.AssetFileDescriptor;
+import java.io.InputStream;
 
 /** Interfața și motorul Python sunt active locale. Aplicația nu cere INTERNET. */
 public final class MainActivity extends Activity {
@@ -45,7 +49,7 @@ public final class MainActivity extends Activity {
         settings.setAllowFileAccess(false);settings.setAllowContentAccess(true);
         settings.setAllowFileAccessFromFileURLs(false);settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setSupportMultipleWindows(false);
         if(android.os.Build.VERSION.SDK_INT>=26)settings.setSafeBrowsingEnabled(true);
         web.setWebViewClient(new WebViewClient(){
@@ -56,7 +60,10 @@ public final class MainActivity extends Activity {
                 String asset=uri.getPath();if(asset==null)return denied();
                 if(asset.equals("/"))asset="/index.html";
                 if(asset.contains("..")||asset.contains("\\")||asset.contains("\0"))return denied();
-                try{return new WebResourceResponse(mime(asset),"UTF-8",getAssets().open("web"+asset));}
+                try{
+                    if(asset.endsWith(".mp4"))return mediaResponse(asset,request);
+                    return new WebResourceResponse(mime(asset),"UTF-8",getAssets().open("web"+asset));
+                }
                 catch(Exception error){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",null,new ByteArrayInputStream("Fișier inexistent".getBytes(StandardCharsets.UTF_8)));}
             }
         });
@@ -71,6 +78,26 @@ public final class MainActivity extends Activity {
         web.loadUrl(ORIGIN+"/index.html");
     }
     private boolean isLocal(Uri uri){return "https".equals(uri.getScheme())&&"appassets.androidplatform.net".equals(uri.getHost());}
+    private WebResourceResponse mediaResponse(String asset,WebResourceRequest request) throws Exception {
+        AssetFileDescriptor descriptor=getAssets().openFd("web"+asset);
+        long size=descriptor.getLength();
+        String header=null;
+        for(Map.Entry<String,String> entry:request.getRequestHeaders().entrySet())
+            if("Range".equalsIgnoreCase(entry.getKey()))header=entry.getValue();
+        MediaRange range=MediaRange.parse(header,size);
+        Map<String,String> headers=new HashMap<>();
+        headers.put("Accept-Ranges","bytes");headers.put("Content-Length",Long.toString(range.length));
+        if(range.status==416) {
+            descriptor.close();headers.put("Content-Range","bytes */"+size);
+            return new WebResourceResponse("video/mp4",null,416,"Range Not Satisfiable",headers,new ByteArrayInputStream(new byte[0]));
+        }
+        if(range.status==206)headers.put("Content-Range","bytes "+range.start+"-"+range.end+"/"+size);
+        InputStream input;
+        try{input=range.stream(descriptor.createInputStream());}
+        catch(Exception error){descriptor.close();throw error;}
+        if("HEAD".equals(request.getMethod())){input.close();input=new ByteArrayInputStream(new byte[0]);}
+        return new WebResourceResponse("video/mp4",null,range.status,range.status==206?"Partial Content":"OK",headers,input);
+    }
     private static WebResourceResponse denied(){return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",null,new ByteArrayInputStream(new byte[0]));}
     private static String mime(String path){String p=path.toLowerCase(Locale.ROOT);if(p.endsWith(".html"))return "text/html";if(p.endsWith(".js")||p.endsWith(".mjs"))return "text/javascript";if(p.endsWith(".css"))return "text/css";if(p.endsWith(".json"))return "application/json";if(p.endsWith(".wasm"))return "application/wasm";if(p.endsWith(".jpg"))return "image/jpeg";if(p.endsWith(".svg"))return "image/svg+xml";if(p.endsWith(".png"))return "image/png";if(p.endsWith(".webp"))return "image/webp";return "application/octet-stream";}
     private void notice(String text){runOnUiThread(()->new AlertDialog.Builder(this).setMessage(text).setPositiveButton("Închide",null).show());}

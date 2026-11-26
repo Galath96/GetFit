@@ -6,6 +6,7 @@ Designul aprobat și regulile de păstrare sunt în [DESIGN.md](DESIGN.md). Ante
 
 ## Ce conține
 
+- Versiunea 1.2.0: 47 de exerciții cu animații locale repetate, fără sunet, în catalog, program și formularul de antrenament. Redarea respectă mișcarea redusă și se oprește la închiderea detaliilor sau ieșirea din ecran. Au fost retrase 27 de exerciții fără un clip corespunzător; programele și jurnalele vechi rămân lizibile. Asocierile, proveniența și motivele retragerii sunt în [media/README.md](media/README.md).
 - Maximum 4 profiluri locale, fiecare cu PIN de 6 cifre; schimbarea profilului blochează sesiunea precedentă. Datele sunt criptate AES-GCM, cheia fiind derivată din PIN cu PBKDF2-SHA256, 310.000 iterații. Numele profilului rămâne vizibil pe ecranul de alegere.
 - Trei programe diferite cu același obiectiv și orar. Algoritmii și validările din `getfit/` se execută în Python WebAssembly, într-un worker; nu sunt înlocuite cu rezultate predefinite. Măsurarea RSS/tracemalloc se omite în această versiune, fără a schimba căutarea.
 - Jurnal pe serii, repetări/secunde, greutate externă și dificultate; greutate corporală opțională. Feedback săptămânal. Ajustările au nevoie de dovezi repetate și se aplică numai după acceptare, în săptămâni viitoare. Se păstrează prescripțiile originale și versiunile anterioare.

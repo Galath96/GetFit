@@ -1,0 +1,28 @@
+id,exercițiu,motiv
+chest_press_iso,Presiune izometrică palmă în palmă,Nu a fost furnizată presiunea izometrică palmă în palmă.
+prone_w,Ridicări W din culcat ventral,Nu a fost furnizată ridicarea W corespunzătoare.
+reverse_snow,Îngeri inversați din culcat,"Clipul arată ridicări de tip Superman, nu traseul brațelor din îngeri inversați."
+lateral_iso,Abducție izometrică auto-rezistată,"Clipul arată o mișcare cu bandă, nu abducție izometrică auto-rezistată."
+pike_pushup,Flotări pike,"Clipul folosește suporturi ridicate, nu varianta la sol din catalog."
+reverse_lunge,Fandări înapoi,"Clipul folosește gantere, nu varianta fără echipament."
+bridge,Podul fesier,"Clipul arată hip thrust pe bancă, nu podul fesier la sol."
+good_morning,Aplecări din șold fără greutate,"Clipul folosește un suport pentru extensii, nu aplecare din șold fără echipament."
+single_bridge,Pod fesier pe un picior,"Clipul arată hip thrust unilateral cu bancă, nu pod unilateral la sol."
+self_curl,Flexii de biceps auto-rezistate,Clipul nu arată flexie de biceps auto-rezistată cu cealaltă mână.
+biceps_iso,Menținere izometrică de biceps,Nu este prezentată menținerea auto-rezistată cu cotul la aproximativ 90 de grade.
+close_wall,Flotări înguste la perete,"Clipul arată flotări pe genunchi la sol, nu flotări înguste la perete."
+triceps_self,Extensii de triceps auto-rezistate,"Clipul folosește o bandă din culcat, nu auto-rezistența celeilalte mâini."
+triceps_iso,Menținere izometrică de triceps,"Clipul arată flotări dinamice; asociat cu pushup, nu cu o menținere izometrică."
+bird_dog,Bird dog,"Clipul arată sprijin pe vârfuri, nu varianta pe genunchi din catalog."
+heel_taps,Atingeri alternative cu călcâiul,"Clipul arată atingerea laterală a călcâielor cu mâinile, nu coborârea alternativă a călcâielor."
+band_pullapart,Deschideri cu banda,"Clipul arată o variantă deasupra capului, nu deschiderea la nivelul pieptului."
+db_bridge,Pod fesier cu ganteră,"Clipul folosește halteră și bancă, nu ganteră la sol."
+band_goodmorning,Aplecări din șold cu bandă,"Clipul arată extensii pe suport, nu aplecări cu bandă sub tălpi."
+db_triceps,Extensii de triceps din culcat,"Clipul folosește halteră și bancă, nu gantere din culcat pe podea."
+db_suitcase,Menținere unilaterală cu ganteră,"Clipul arată o mișcare fără ganteră, nu menținerea unilaterală cu greutate."
+db_deadbug,Dead bug cu ganteră ușoară,"Clipul folosește un disc și mișcarea brațelor, nu gantera menținută stabil deasupra pieptului."
+cable_row,Ramat la cablu,"Clipul arată tragere spre față, nu ramat spre trunchi."
+cable_pullthrough,Extensii de șold la cablu,"Clipul arată extensia unilaterală a piciorului, nu pull-through bilateral."
+rope_triceps,Extensii cu frânghia la cablu,"Clipul arată extensie deasupra capului, nu varianta în jos din catalog."
+machine_triceps,Extensii de triceps la aparat,"Clipul arată flexie pentru biceps, nu extensie pentru triceps."
+cable_pallof,Presiune Pallof la cablu,"Clipul folosește bandă; asociat cu band_core, nu cu varianta la cablu."

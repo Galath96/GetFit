@@ -1,8 +1,9 @@
 """Catalog educativ local, fără surse sau materiale media inventate."""
 
 from getfit.domain import Environment, Exercise, UserProfile, WarmupBlock
+from getfit.exercise_media import MEDIA_IDS
 
-CATALOG_VERSION = "demo-1"
+CATALOG_VERSION = "media-1"
 
 
 def _exercise(
@@ -39,10 +40,12 @@ def _exercise(
         contraindications=frozenset(flags),
         compound=compound,
         per_side=per_side,
+        video=f"exercises/{id}.mp4" if id in MEDIA_IDS else None,
+        image=f"exercises/{id}.jpg" if id in MEDIA_IDS else None,
     )
 
 
-CATALOG: tuple[Exercise, ...] = (
+_ORIGINAL_CATALOG: tuple[Exercise, ...] = (
     # Fără obiecte externe. Variantele aceleiași mișcări împart familia.
     _exercise(
         "wall_pushup",
@@ -687,7 +690,11 @@ CATALOG: tuple[Exercise, ...] = (
         per_side=True,
     ),
 )
-BY_ID = {e.id: e for e in CATALOG}
+# Only media-backed exercises can be selected or generated. Read-only definitions
+# remain for old program snapshots and journals; they are never offered as choices.
+CATALOG = tuple(e for e in _ORIGINAL_CATALOG if e.id in MEDIA_IDS)
+RETIRED = {e.id: e for e in _ORIGINAL_CATALOG if e.id not in MEDIA_IDS}
+BY_ID = {e.id: e for e in _ORIGINAL_CATALOG}
 
 # Nume, instrucțiuni, grupă relevantă, incompatibilități. Toate fără echipament.
 WARMUPS = (
@@ -784,7 +791,8 @@ WARMUPS = (
 
 def eligible(exercise: Exercise, profile: UserProfile) -> bool:
     return (
-        exercise.id not in profile.excluded
+        exercise.id in MEDIA_IDS
+        and exercise.id not in profile.excluded
         and exercise.level <= profile.level
         and exercise.equipment <= profile.equipment
         and profile.environment in exercise.environments

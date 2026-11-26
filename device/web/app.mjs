@@ -1,6 +1,7 @@
 import { finishStartup } from "./startup.mjs";
 import { themeIcon, createMobileMenu } from "./appearance.mjs";
 import * as store from "./storage.mjs";
+import { exerciseMedia, mountExerciseMedia } from "./exercise-media.mjs";
 import {
   buildMenu,
   replacements,
@@ -65,6 +66,7 @@ function errorText(e) {
 }
 function loading(text = "Pregătim spațiul tău…") {
   main.innerHTML = `<div class="loading"><span class="spinner"></span>${escape(text)}</div>`;
+  mountExerciseMedia();
 }
 function page(html) {
   window.scrollTo(0, 0);
@@ -85,6 +87,7 @@ function page(html) {
       settings: "gym",
     }[currentPage] || "gym";
   main.innerHTML = `<div class="view-enter">${html}</div>`;
+  mountExerciseMedia(main);
 }
 function head(title, subtitle = "", action = "") {
   return `<div class="page-top photo-panel photo-heading"><div><div class="eyebrow">GETFIT · ÎN RITMUL TĂU</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
@@ -195,13 +198,14 @@ $("#profile-button").onclick = () => {
   render();
 };
 $("#dialog-close").onclick = () => dialog.close();
-dialog.addEventListener("close", () => $("#dialog-content").replaceChildren());
+dialog.addEventListener("close", () => { $("#dialog-content").replaceChildren(); mountExerciseMedia(); });
 dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
 });
 function modal(html) {
   $("#dialog-content").innerHTML = html;
   if (!dialog.open) dialog.showModal();
+  mountExerciseMedia(dialog);
 }
 function formError(form, error) {
   let el = form.querySelector(".error");
@@ -250,7 +254,11 @@ const formatDate = (s) =>
     month: "short",
   });
 function exerciseById(id) {
-  return catalog.exercises.find((e) => e.id === id);
+  return catalog.exercises.find((e) => e.id === id)
+    || catalog.archived_exercises?.find((e) => e.id === id);
+}
+function movementMedia(item) {
+  return exerciseMedia(exerciseById(item.exercise_id || item.id) || item);
 }
 function initialData() {
   return {
@@ -342,7 +350,7 @@ function prescription(i) {
 function dayCard(p, day, w) {
   const date = dateFor(p, w, day.weekday),
     log = p.logs.find((l) => l.week === w && l.weekday === day.weekday);
-  return `<article class="card"><div class="day-head"><div><h3>${day.name}</h3><small>${formatDate(date)} · aproximativ ${day.minutes} min</small></div><span class="pill ${log ? "" : "soft"}">${log ? "Finalizat" : date > today() ? "Planificat" : "De înregistrat"}</span></div><div class="warmup"><strong>Încălzire · 5 minute</strong><br>${day.warmup.map((b) => escape(b.name)).join(" · ")}</div>${day.items.map((i) => `<div class="exercise"><strong>${escape(i.name)}</strong><p>${prescription(i)}${i.per_side ? " · pe fiecare parte" : ""}${p.weeks[w - 1].loads[day.weekday + ":" + i.exercise_id] ? ` · ${p.weeks[w - 1].loads[day.weekday + ":" + i.exercise_id]} kg orientativ` : ""}</p><details><summary>Cum se execută</summary><p>${escape(i.instructions)}</p></details></div>`).join("")}<div class="actions">${log ? button("Vezi înregistrarea", "show-log", "ghost", `data-id="${log.id}"`) : date <= today() ? `<a class="button" href="#workout/${p.id}/${w}/${day.weekday}">Înregistrează antrenamentul →</a>` : "<small>Înregistrezi începând cu ziua programată.</small>"}</div></article>`;
+  return `<article class="card"><div class="day-head"><div><h3>${day.name}</h3><small>${formatDate(date)} · aproximativ ${day.minutes} min</small></div><span class="pill ${log ? "" : "soft"}">${log ? "Finalizat" : date > today() ? "Planificat" : "De înregistrat"}</span></div><div class="warmup"><strong>Încălzire · 5 minute</strong><br>${day.warmup.map((b) => escape(b.name)).join(" · ")}</div>${day.items.map((i) => `<div class="exercise"><strong>${escape(i.name)}</strong><p>${prescription(i)}${i.per_side ? " · pe fiecare parte" : ""}${p.weeks[w - 1].loads[day.weekday + ":" + i.exercise_id] ? ` · ${p.weeks[w - 1].loads[day.weekday + ":" + i.exercise_id]} kg orientativ` : ""}</p><details><summary>Cum se execută</summary>${movementMedia(i)}<p>${escape(i.instructions)}</p>${i.retired ? '<p class="fine-print">Mișcare dintr-un program anterior, retrasă din catalogul actual.</p>' : ""}</details></div>`).join("")}<div class="actions">${log ? button("Vezi înregistrarea", "show-log", "ghost", `data-id="${log.id}"`) : date <= today() ? `<a class="button" href="#workout/${p.id}/${w}/${day.weekday}">Înregistrează antrenamentul →</a>` : "<small>Înregistrezi începând cu ziua programată.</small>"}</div></article>`;
 }
 async function plans() {
   const p = active();
@@ -356,13 +364,16 @@ async function plans() {
     );
     return;
   }
+  const retiredIds = new Set((catalog.archived_exercises || []).map((e) => e.id));
+  const retiredInProgram = p.weeks.some((week) => week.plan.days.some((day) => day.items.some((i) => retiredIds.has(i.exercise_id))));
+  const catalogNotice = retiredInProgram ? '<section class="notice"><strong>Catalogul a fost actualizat.</strong><p>Programul anterior conține mișcări retrase din catalog. Jurnalul și prescripțiile originale se păstrează. Poți genera un program nou sau solicita o înlocuire pentru săptămânile viitoare.</p><a href="#generate" class="button ghost">Generează un program actualizat</a></section>' : "";
   const token = routeToken;
   const descriptions = await rpc("describe", { weeks: p.weeks });
   if (token !== routeToken) return;
   const w = (selectedWeek = Math.max(1, Math.min(8, selectedWeek))),
     prop = p.proposal;
   page(
-    `${head("Programul meu.", "8 săptămâni · " + catalog.goals[p.profile.goal] + " · început pe " + formatDate(p.starts_on), '<a href="#generate" class="ghost">Program nou</a>')}${prop ? `<section class="notice"><h3>O ajustare pentru următoarele antrenamente</h3><p>Se aplică din săptămâna ${prop.effective_week}. Antrenamentele înregistrate se păstrează.</p>${prop.changes.map((c) => `<p><strong>${escape(c.exercise)}</strong><br>${escape(c.before)} → ${escape(c.after)}<br>${escape(c.reason)}</p>`).join("")}<div class="actions">${button("Accept modificările", "accept")}${button("Păstrez programul actual", "reject", "ghost")}</div></section>` : ""}<div class="week-tabs" role="tablist" aria-label="Săptămânile programului">${Array.from({ length: 8 }, (_, i) => `<button role="tab" aria-selected="${i + 1 === w}" data-action="week" data-week="${i + 1}">Săpt. ${i + 1}</button>`).join("")}</div><div class="grid two view-enter">${descriptions[
+    `${head("Programul meu.", "8 săptămâni · " + catalog.goals[p.profile.goal] + " · început pe " + formatDate(p.starts_on), '<a href="#generate" class="ghost">Program nou</a>')}${catalogNotice}${prop ? `<section class="notice"><h3>O ajustare pentru următoarele antrenamente</h3><p>Se aplică din săptămâna ${prop.effective_week}. Antrenamentele înregistrate se păstrează.</p>${prop.changes.map((c) => `<p><strong>${escape(c.exercise)}</strong><br>${escape(c.before)} → ${escape(c.after)}<br>${escape(c.reason)}</p>`).join("")}<div class="actions">${button("Accept modificările", "accept")}${button("Păstrez programul actual", "reject", "ghost")}</div></section>` : ""}<div class="week-tabs" role="tablist" aria-label="Săptămânile programului">${Array.from({ length: 8 }, (_, i) => `<button role="tab" aria-selected="${i + 1 === w}" data-action="week" data-week="${i + 1}">Săpt. ${i + 1}</button>`).join("")}</div><div class="grid two view-enter">${descriptions[
       w - 1
     ]
       .sort((a, b) =>
@@ -398,10 +409,11 @@ function filterExercises() {
     rows
       .map(
         (e) =>
-          `<article class="card"><span class="pill">${catalog.muscles[e.muscle]}</span><h3 class="section-title">${escape(e.name)}</h3><p class="muted">${escape(e.instructions)}</p><small>${catalog.levels[e.level]} · ${e.equipment.length ? e.equipment.map((k) => catalog.equipment[k]).join(", ") : "Fără echipament"}${e.per_side ? " · pe fiecare parte" : ""}</small></article>`,
+          `<article class="card"><span class="pill">${catalog.muscles[e.muscle]}</span><h3 class="section-title">${escape(e.name)}</h3><p class="muted">${escape(e.instructions)}</p><small>${catalog.levels[e.level]} · ${e.equipment.length ? e.equipment.map((k) => catalog.equipment[k]).join(", ") : "Fără echipament"}${e.per_side ? " · pe fiecare parte" : ""}</small><details><summary>Vezi animația</summary>${movementMedia(e)}</details></article>`,
       )
       .join("") ||
     '<p class="muted">Nu am găsit exerciții pentru acest filtru.</p>';
+  mountExerciseMedia();
 }
 function prefsForm() {
   const prefs = data().nutrition;
@@ -519,7 +531,7 @@ async function workoutForm(pid, week, weekday) {
       .map((item, index) => {
         const ex = exerciseById(item.exercise_id),
           load = p.weeks[week - 1].loads[weekday + ":" + ex.id] ?? "";
-        return `<section class="card log-exercise" data-exercise="${ex.id}" data-index="${index}"><div class="day-head"><div><h3>${escape(ex.name)}</h3><p class="muted">${prescription(item)}</p></div></div><label class="inline-check"><input type="checkbox" name="skip_${index}">Am omis acest exercițiu</label><div class="set-row set-head"><span>Seria</span><span>${ex.timed ? "Secunde" : "Repetări"}</span><span>${ex.equipment.length ? "Greutate · kg" : "Fără greutate externă"}</span><span>✓</span></div><div data-sets="${index}">${Array.from({ length: item.sets }, (_, si) => setRow(index, si, ex, item, load)).join("")}</div>${button("＋ Serie", "add-set", "ghost", `data-index="${index}" data-id="${ex.id}"`)}<div class="divider"></div><div class="form-row">${field("Dificultate · 1 foarte ușor, 10 maxim", "difficulty_" + index, 6, "number", 'min="1" max="10"')}${field("Observații pentru exercițiu", "notes_" + index, "", "text", 'maxlength="500"')}</div></section>`;
+        return `<section class="card log-exercise" data-exercise="${ex.id}" data-index="${index}"><div class="day-head"><div><h3>${escape(ex.name)}</h3><p class="muted">${prescription(item)}</p></div></div><details><summary>Cum se execută</summary>${movementMedia(ex)}<p>${escape(ex.instructions)}</p></details><label class="inline-check"><input type="checkbox" name="skip_${index}">Am omis acest exercițiu</label><div class="set-row set-head"><span>Seria</span><span>${ex.timed ? "Secunde" : "Repetări"}</span><span>${ex.equipment.length ? "Greutate · kg" : "Fără greutate externă"}</span><span>✓</span></div><div data-sets="${index}">${Array.from({ length: item.sets }, (_, si) => setRow(index, si, ex, item, load)).join("")}</div>${button("＋ Serie", "add-set", "ghost", `data-index="${index}" data-id="${ex.id}"`)}<div class="divider"></div><div class="form-row">${field("Dificultate · 1 foarte ușor, 10 maxim", "difficulty_" + index, 6, "number", 'min="1" max="10"')}${field("Observații pentru exercițiu", "notes_" + index, "", "text", 'maxlength="500"')}</div></section>`;
       })
       .join(
         "",

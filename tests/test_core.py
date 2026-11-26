@@ -5,7 +5,7 @@ from random import Random
 import pytest
 from pydantic import ValidationError
 
-from getfit.catalog import BY_ID, CATALOG, WARMUPS, eligible
+from getfit.catalog import BY_ID, CATALOG, RETIRED, WARMUPS, eligible
 from getfit.domain import Availability, UserProfile, Weights, WorkoutItem, WorkoutPlan, canonical, fingerprint
 from getfit.optimization.constraints import validate
 from getfit.optimization.construction import OPERATORS, construct, neighbor, repair
@@ -14,11 +14,13 @@ from getfit.optimization.problem import OptimizationProblem, item_seconds, make_
 
 
 def test_catalog_integrity():
-    assert len(CATALOG) == len(BY_ID) == 74
+    assert len(CATALOG) == 47
+    assert len(BY_ID) == len(CATALOG) + len(RETIRED) == 74
     assert len(WARMUPS) == 16
     for exercise in CATALOG:
         assert exercise.instructions and exercise.source
-        assert exercise.image is None and exercise.video is None
+        assert exercise.image == f"exercises/{exercise.id}.jpg"
+        assert exercise.video == f"exercises/{exercise.id}.mp4"
         assert all(0 <= coefficient <= 0.5 for _, coefficient in exercise.secondary)
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from alembic import command
 from alembic.config import Config
 
-from getfit.catalog import CATALOG, CATALOG_VERSION
+from getfit.catalog import CATALOG, CATALOG_VERSION, RETIRED
 from getfit.db import ExerciseRecord, database
 from getfit.domain import canonical
 
@@ -30,9 +30,18 @@ def initialize(url: str | None = None) -> int:
                 if existing:
                     from getfit.domain import Exercise
 
-                    if existing.catalog_version != CATALOG_VERSION or canonical(
-                        Exercise.model_validate(existing.data)
-                    ) != canonical(exercise):
+                    old = Exercise.model_validate(existing.data)
+                    if (
+                        existing.catalog_version == "demo-1"
+                        and CATALOG_VERSION == "media-1"
+                        and canonical(
+                            old.model_copy(update={"video": exercise.video, "image": exercise.image})
+                        )
+                        == canonical(exercise)
+                    ):
+                        existing.catalog_version = CATALOG_VERSION
+                        existing.data = data
+                    elif existing.catalog_version != CATALOG_VERSION or canonical(old) != canonical(exercise):
                         raise RuntimeError(
                             f"Catalog modificat pentru {exercise.id}; este necesară o migrare explicită."
                         )
@@ -43,6 +52,16 @@ def initialize(url: str | None = None) -> int:
                         )
                     )
                     count += 1
+            # Explicit migration of the old catalog only. Program and log JSON snapshots
+            # remain intact and can still be read through the archived definitions.
+            for eid, exercise in RETIRED.items():
+                existing = session.get(ExerciseRecord, eid)
+                if existing and existing.catalog_version == "demo-1":
+                    from getfit.domain import Exercise
+
+                    if canonical(Exercise.model_validate(existing.data)) != canonical(exercise):
+                        raise RuntimeError(f"Exercițiul arhivat {eid} a fost modificat; verifică migrarea.")
+                    session.delete(existing)
     finally:
         engine.dispose()
     return count

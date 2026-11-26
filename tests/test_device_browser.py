@@ -66,6 +66,17 @@ def test_device_offline_full_flow_encryption_pin_and_backup(tmp_path):
         expect(page.locator("[data-action=choose]")).to_have_count(3)
         page.locator("[data-action=choose]").first.click()
         page.wait_for_selector(".week-tabs")
+        # Every new prescribed movement has a playable local animation.
+        animation = page.locator("video[data-exercise-src]").first
+        expect(animation).to_have_attribute("loop", "")
+        expect(animation).to_have_attribute("playsinline", "")
+        page.locator("details").filter(has=animation).first.locator("summary").click()
+        page.wait_for_function(
+            "() => document.querySelector('video[data-exercise-src]').currentTime > 0", timeout=15000
+        )
+        assert animation.evaluate("v => v.muted && !v.paused && v.videoWidth > 0")
+        page.locator("details").filter(has=animation).first.locator("summary").click()
+        expect(animation).to_have_js_property("paused", True)
         page.get_by_role("tab", name="Săpt. 2", exact=True).click()
         expect(page.get_by_role("tab", name="Săpt. 2", exact=True)).to_have_attribute("aria-selected", "true")
         page.get_by_role("tab", name="Săpt. 1", exact=True).click()
@@ -97,6 +108,21 @@ def test_device_offline_full_flow_encryption_pin_and_backup(tmp_path):
         expect(page.locator("html")).to_have_css("background-color", "rgb(255, 255, 255)")
         expect(page.locator(".calendar-art")).to_be_visible()
         expect(page.locator(".dark-card")).to_have_css("background-color", "rgb(39, 43, 59)")
+        page.get_by_role("link", name="Exerciții", exact=True).click()
+        expect(page.locator("#exercise-results video")).to_have_count(47)
+        expect(page.locator("#exercise-results")).not_to_contain_text("Presiune izometrică palmă în palmă")
+        awaitable = page.locator("#exercise-results details").first
+        awaitable.locator("summary").click()
+        clip = awaitable.locator("video")
+        page.wait_for_function(
+            "() => document.querySelector('#exercise-results video').currentTime > 0", timeout=15000
+        )
+        page.emulate_media(reduced_motion="reduce")
+        expect(clip).to_have_js_property("paused", True)
+        clip.evaluate("v => v.play()")
+        expect(clip).to_have_js_property("paused", False)
+        page.emulate_media(reduced_motion="no-preference")
+        page.get_by_role("link", name="Acasă", exact=True).click()
         assert page.locator("header nav").bounding_box()["y"] < page.locator("main").bounding_box()["y"]
         page.set_viewport_size({"width": 390, "height": 844})
         expect(page.locator("#navigation")).to_be_hidden()

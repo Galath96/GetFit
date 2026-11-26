@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 import struct
-import textwrap
 import zipfile
 import zlib
 
@@ -87,7 +86,10 @@ def build():
         z.writestr("distribution.json", json.dumps(config, ensure_ascii=False))
     data = payload.getvalue()
     template = (DEVICE / "tools/installer_runtime.py").read_text()
-    encoded = "\n".join(textwrap.wrap(base64.b64encode(zlib.compress(data, 9)).decode(), 100))
+    text = base64.b64encode(zlib.compress(data, 9)).decode()
+    # Linear-time chunking; textwrap repeatedly sliced the entire remaining
+    # string for large, whitespace-free media payloads.
+    encoded = "\n".join(text[i : i + 100] for i in range(0, len(text), 100))
     script = template.replace("PAYLOAD = None", 'PAYLOAD = """\n' + encoded + '\n"""').replace(
         "PAYLOAD_SHA256 = None", "PAYLOAD_SHA256 = " + repr(hashlib.sha256(data).hexdigest())
     )

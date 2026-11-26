@@ -93,7 +93,15 @@ def recipes(document):
 
 
 def bundle_engine():
-    files = ["__init__.py", "domain.py", "catalog.py", "services.py", "presentation.py", "consumer.py"]
+    files = [
+        "__init__.py",
+        "domain.py",
+        "catalog.py",
+        "exercise_media.py",
+        "services.py",
+        "presentation.py",
+        "consumer.py",
+    ]
     files += [str(p.relative_to(ROOT / "getfit")) for p in (ROOT / "getfit" / "optimization").glob("*.py")]
     bundle = {f"getfit/{name}": (ROOT / "getfit" / name).read_text() for name in files}
     base = bundle["getfit/optimization/base.py"]
@@ -124,6 +132,8 @@ def bundle_engine():
 def prepare():
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copytree(DEVICE / "web", OUT, dirs_exist_ok=True)
+    for name in ["exercise-media.mjs", "exercise-media.css"]:
+        shutil.copyfile(ROOT / "getfit" / "static" / name, OUT / name)
     bundle_engine()
     runtime = CACHE / "pyodide"
     runtime.mkdir(parents=True, exist_ok=True)

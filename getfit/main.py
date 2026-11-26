@@ -52,6 +52,11 @@ def create_app(database_url: str | None = None, use_processes: bool = True) -> F
     app.state.attempts = defaultdict(deque)
     app.state.active_users = set()
     app.mount("/static", StaticFiles(directory=str(ROOT / "static")), name="static")
+    app.mount(
+        "/exercises",
+        StaticFiles(directory=str(ROOT.parent / "device" / "web" / "exercises")),
+        name="exercise-media",
+    )
 
     @app.middleware("http")
     async def headers(request, call_next):

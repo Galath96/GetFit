@@ -32,7 +32,7 @@ TEMPLATES = Jinja2Templates(directory=str(ROOT / "templates"))
 
 def asset_url(name: str) -> str:
     """Content versions keep cached assets from an older installation separate."""
-    if name not in {"app.css", "app.js", "favicon.svg"}:
+    if name not in {"app.css", "app.js", "favicon.svg", "exercise-media.mjs", "exercise-media.css"}:
         raise ValueError("Resursă statică necunoscută.")
     version = hashlib.sha256((ROOT / "static" / name).read_bytes()).hexdigest()[:16]
     return f"/static/{name}?v={version}"

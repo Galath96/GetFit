@@ -1,0 +1,1 @@
+{% if item.video %}<figure class="exercise-media"><video data-exercise-src="/{{ item.video }}"{% if item.image %} poster="/{{ item.image }}"{% endif %} controls loop muted playsinline preload="none" aria-label="Demonstrație: {{ item.name }}"></video><figcaption>Animație fără sunet · poți opri și relua redarea.</figcaption></figure>{% endif %}
