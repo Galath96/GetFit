@@ -1,0 +1,38 @@
+name: Verificări GetFit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Dependențe Python
+        run: uv sync --frozen
+      - name: Activele aplicației locale
+        run: uv run python device/tools/prepare.py
+      - name: Verificări Python
+        run: uv run pytest -q
+      - name: Verificări JavaScript
+        run: node --test device/tests/*.test.*
+      - name: Stilul surselor aplicației
+        run: |
+          uv run ruff check getfit scripts migrations tests device
+          uv run ruff format --check getfit scripts migrations tests device

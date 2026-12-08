@@ -1,0 +1,39 @@
+name: Raportează o problemă
+description: Ajută-ne să reproducem comportamentul observat.
+title: "[Problemă] "
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platforma
+      options:
+        - Android
+        - Windows
+        - Versiunea pentru navigator
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versiunea GetFit și a sistemului
+      placeholder: "De exemplu: GetFit 1.2.0, Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pașii de reproducere
+      description: Descrie acțiunile care duc la problemă.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Rezultatul așteptat și cel observat
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Capturi sau detalii suplimentare
+      description: Ascunde datele personale; păstrează PIN-ul și copiile profilurilor în afara tichetului.

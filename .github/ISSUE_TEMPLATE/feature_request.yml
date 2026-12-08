@@ -1,0 +1,17 @@
+name: Propune o îmbunătățire
+description: Explică problema de utilizare și schimbarea propusă.
+title: "[Propunere] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Ce ai dori să poți face?
+      description: Descrie situația concretă în care îmbunătățirea ar fi utilă.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Cum ar putea funcționa?
+    validations:
+      required: true

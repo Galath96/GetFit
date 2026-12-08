@@ -1,63 +1,110 @@
-# GetFit
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand-wordmark-inverse.svg">
+    <img src="docs/images/brand-wordmark.svg" alt="GetFit" width="280">
+  </picture>
+</p>
 
-Programe personalizate de antrenament, în română, cu trei variante la alegere, un ciclu de 8 săptămâni și jurnal pe exerciții.
+<p align="center"><strong>Obiectivul tău. Ritmul tău. Programul tău.</strong></p>
+<p align="center">Antrenamente personalizate și alimentație, într-o aplicație pentru Android și Windows.</p>
 
-## Aplicația locală Windows și Android
+<p align="center">
+  <img alt="Versiunea 1.2.0" src="https://img.shields.io/badge/versiune-1.2.0-A8DCE7?labelColor=101422">
+  <img alt="Android 8 sau mai nou" src="https://img.shields.io/badge/Android-8%2B-A8DCE7?labelColor=101422">
+  <img alt="Windows pe 64 de biți" src="https://img.shields.io/badge/Windows-x64-A8DCE7?labelColor=101422">
+  <img alt="Interfață în română" src="https://img.shields.io/badge/limba-rom%C3%A2n%C4%83-A8DCE7?labelColor=101422">
+</p>
 
-Noua aplicație este în `device/`: maximum 4 profiluri cu PIN, funcționare offline fără server, alimentație din 78 de rețete, temă de noapte și animații. Instrucțiunile de construire, instalare și transfer al datelor sunt în [device/README.md](device/README.md). Versiunea web de mai jos este păstrată pentru compatibilitate și pentru istoricul SQLite.
+<p align="center">
+  <a href="https://github.com/Galath96/GetFit/releases/latest/download/GetFit-Android.apk"><strong>Descarcă pentru Android</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Galath96/GetFit/releases/latest/download/GetFit-Windows.zip"><strong>Descarcă pentru Windows</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Galath96/GetFit/releases/latest">Toate fișierele versiunii curente</a>
+</p>
 
-## Pornire pe Windows — versiunea web existentă
+![Ecranul principal GetFit, cu programul săptămânal și acces la jurnal](docs/images/acasa.png)
 
-1. Instalează Python **3.12**, cu opțiunea de adăugare în PATH.
-2. Extrage proiectul într-un folder și deschide **porneste.bat**. Prima instalare necesită Internet.
-3. Păstrează fereastra serverului deschisă. Browserul se deschide după ce aplicația este pregătită.
-4. Creează un cont, completează profilul și generează cele trei programe.
+## Descarcă și începe
 
-Datele sunt în `var/getfit.db`. La actualizare, oprește serverul și păstrează acest fișier, inclusiv o copie de rezervă. Înlocuiește sursele și pornește din nou: migrarea adaugă tabelele noi fără să șteargă utilizatori, profiluri, planuri sau jurnalul vechi. Arhiva de distribuție nu conține o bază de date sau conturi precreate.
+| Dispozitiv | Fișier | Instalare |
+| --- | --- | --- |
+| Android 8+ | [GetFit-Android.apk](https://github.com/Galath96/GetFit/releases/latest/download/GetFit-Android.apk) | Descarcă APK-ul pe telefon și deschide-l pentru instalare. |
+| Windows 10/11 x64 | [GetFit-Windows.zip](https://github.com/Galath96/GetFit/releases/latest/download/GetFit-Windows.zip) | Extrage arhiva și pornește `GetFit-Windows/GetFit.exe`. |
 
-Launcherul păstrează în `var/venv_backup_*` un mediu Python incompatibil sau cu importuri defecte și creează unul nou. Nu modifică baza de date în această operație.
+Aplicația funcționează fără conexiune la internet după instalare. Creezi un profil local, alegi un PIN și îți construiești programul. Pentru utilizare nu este necesară instalarea Python.
 
-## Utilizare
+[Instrucțiuni de instalare și actualizare](docs/INSTALL.md) · [Noutăți](CHANGELOG.md) · [Datele tale](docs/PRIVACY.md)
 
-- Profil: obiectiv, nivel, disponibilitate, echipament, preferințe și limitări. Greutatea corporală este opțională.
-- Generare: trei combinații diferite de exerciții pentru același obiectiv și aceleași zile. Dacă restricțiile nu permit trei combinații, aplicația cere revizuirea profilului.
-- Alegere: un program curent, cu data de început și opt săptămâni de antrenamente. Orarul de bază se repetă; variantele și programele anterioare rămân păstrate.
-- Jurnal: fiecare serie efectuată, repetări sau secunde, greutatea echipamentului, dificultatea 1–10, exerciții omise și observații. Greutatea corporală este o măsurătoare separată.
-- Feedback săptămânal: satisfacție, volum, încadrare în timp și observații. Poate fi completat după primul antrenament din săptămâna respectivă.
-- Ajustări: după cel puțin trei antrenamente înregistrate pe versiunea curentă, aplicația caută automat recomandări la salvarea jurnalului sau feedbackului. Utilizatorul poate solicita și o verificare separată. Pentru modificarea încărcării unui exercițiu sunt necesare cel puțin două observații ale lui. O alternativă pentru un exercițiu poate fi solicitată separat, înainte de acest prag.
-- Acceptare: propunerea explică modificările. Planul se schimbă numai după acceptare, din următoarea săptămână neîncepută. Pentru un program care încă nu a început, înlocuirea poate fi aplicată din prima săptămână. Istoricul și versiunile vechi rămân păstrate.
+## Cum te ajută GetFit
 
-Recomandările folosesc reguli explicite, nu învățare automată: dificultate medie de cel puțin 8/10 sugerează o reducere; cel mult 6/10 și seriile/repetările planificate îndeplinite permit un pas de progres. Pentru greutăți externe pozitive, ajustările orientative sunt −10% sau +2,5%; fără o greutate externă se caută o treaptă permisă de repetări/secunde sau serii, respectând timpul și restricțiile. Feedbackul de volum prea greu sau timp insuficient poate favoriza reducerea. Nu fiecare grup de trei antrenamente produce obligatoriu o schimbare. Observațiile libere se păstrează, dar nu sunt interpretate automat.
+- **Trei variante, aceeași țintă.** Introduci obiectivul, experiența, zilele disponibile și echipamentul. Alegi dintre trei combinații distincte, construite pentru aceleași condiții.
+- **Un program pentru opt săptămâni.** Zilele, exercițiile, încălzirea, seriile și repetările sunt organizate într-un singur loc.
+- **47 de exerciții cu animații.** Deschizi detaliile unei mișcări și urmărești demonstrația inclusă în aplicație, cu posibilitate de pauză și reluare.
+- **Un jurnal pe fiecare serie.** Înregistrezi repetările sau durata, greutatea de lucru și dificultatea. Greutatea corporală este opțională și se păstrează separat.
+- **Ajustări explicate.** După observații repetate, GetFit poate propune modificări și arată motivul. Tu accepți schimbarea înainte să fie aplicată săptămânilor viitoare.
+- **78 de rețete și meniuri săptămânale.** Fotografii, ingrediente și preparare completă; preferințele alimentare și zilele de antrenament participă la selectarea meselor.
+- **Până la patru profiluri pe dispozitiv.** Fiecare are propriul PIN, program, jurnal și meniu. Copiile de siguranță permit transferul datelor.
+- **Temă luminoasă și întunecată.** Aceeași identitate vizuală pe telefon și calculator, cu navigare adaptată ecranului.
 
-## Dezvoltare
+## Din aplicație
+
+| Programul tău | Alimentație |
+| --- | --- |
+| ![Program GetFit organizat pe săptămâni](docs/images/program.png) | ![Rețete și meniuri în GetFit](docs/images/alimentatie.png) |
+
+<details>
+<summary><strong>Vezi exercițiile cu animații și interfața pe telefon</strong></summary>
+
+<p><img src="docs/images/exercitii.png" alt="Demonstrație de genuflexiuni, deschisă în catalogul de exerciții" width="850"></p>
+<p align="center"><img src="docs/images/telefon.png" alt="Ecranul principal GetFit pe telefon, în tema întunecată" width="270"></p>
+
+Capturile folosesc profiluri fictive. Imaginile prezintă interfața aplicației.
+
+</details>
+
+## De la primul profil la următorul antrenament
+
+1. Creezi un profil și alegi un PIN de șase cifre.
+2. Completezi obiectivul, timpul disponibil, locul și echipamentul.
+3. Generezi variantele și alegi programul pe care îl urmezi.
+4. Înregistrezi fiecare antrenament și completezi evaluările săptămânale.
+5. Analizezi recomandările și accepți ajustările potrivite pentru săptămânile viitoare.
+
+Datele sunt păstrate pe dispozitiv, într-un profil criptat. Exportul și importul se găsesc în **Preferințe**. [Cum sunt păstrate datele și copiile](docs/PRIVACY.md).
+
+## Pentru dezvoltatori
+
+GetFit folosește o interfață comună HTML, CSS și JavaScript. Nucleul Python rulează local prin Pyodide și WebAssembly; Electron integrează aplicația în Windows, iar Android folosește WebView. Profilurile sunt păstrate în IndexedDB, cu criptare prin Web Crypto.
 
 ```bash
-UV_CACHE_DIR=/workspace/.uv-cache uv sync --frozen
-.venv/bin/python -m scripts.init_db
-.venv/bin/python -m scripts.start --no-browser
+git clone https://github.com/Galath96/GetFit.git
+cd GetFit
+uv sync --frozen
+uv run python device/tools/prepare.py
+uv run pytest -q
+node --test device/tests/*.test.*
 ```
 
-Comenzile se execută din rădăcina proiectului. Pe un sistem Linux obișnuit se poate folosi și `bash porneste.sh`. Aplicația ascultă implicit pe `127.0.0.1:8000`. `GETFIT_DATABASE_URL` permite o bază separată; `GETFIT_COOKIE_SECURE=true` se folosește în spatele HTTPS.
+Pentru dezvoltare sunt necesare Python 3.12, [uv](https://docs.astral.sh/uv/) și Node.js. Pregătirea inițială descarcă și verifică mediile de execuție. Testele de interfață folosesc Chromium sau Google Chrome, iar verificarea componentei Android pentru redarea video folosește JDK.
 
-Verificări:
+[Ghid de dezvoltare și construire](docs/DEVELOPMENT.md) · [Cum contribui](CONTRIBUTING.md) · [Documentația proiectului](docs/README.md)
 
-```bash
-.venv/bin/python -m pytest -q
-.venv/bin/ruff check getfit scripts migrations tests
-.venv/bin/ruff format --check getfit scripts migrations tests
-```
+| Director | Rol |
+| --- | --- |
+| [`device/`](device/) | Interfața locală și integrarea cu Android și Windows. |
+| [`getfit/`](getfit/) | Modele, catalog, validare, generare și adaptarea programelor. |
+| [`tests/`](tests/) și [`device/tests/`](device/tests/) | Verificări Python, JavaScript și de interfață. |
+| [`docs/`](docs/) | Instalare, dezvoltare, arhitectură și verificare. |
+| [`report/`](report/) | Materialele academice și rezultatele experimentale ale versiunii studiate. |
+| [`presentation/`](presentation/) și [`design/`](design/) | Materiale de prezentare, identitate vizuală și prototipuri. |
 
-Testul de browser folosește Chromium instalat în sistem și o bază temporară. Testele nu folosesc baza utilizatorului. Schema actuală este `0002`; catalogul are 74 de exerciții principale și 16 opțiuni de încălzire.
+Varianta FastAPI și SQLite este documentată separat în [ghidul versiunii pentru navigator](docs/legacy-web.md).
 
-## Structură
+## Echipa
 
-- `getfit/consumer.py`: trei variante cu același orar și validarea înregistrărilor pe exerciții.
-- `getfit/program_engine.py`: calendar, istoric, alternative și propuneri de ajustare.
-- `getfit/web/programs.py`: programul ales, jurnal, feedback și acceptarea propunerilor.
-- `getfit/templates/`, `getfit/static/`: interfață responsive, paletă `#A8DCE7`, `#101422`, `#FFFFFF`, `#272B3B`.
-- `getfit/optimization/`: algoritmii interni și validarea restricțiilor.
-- `migrations/versions/0002_consumer_programs.py`: migrare aditivă, cu păstrarea datelor existente.
+**Martînov Maxim · Volcanova Sabina · Nichifor Valeria** — TI-251, Universitatea Tehnică a Moldovei.
 
-SA, TS și ACO rămân în backend. Interfața obișnuită nu afișează numele lor, parametri, scoruri, măsurători de execuție sau curbe de căutare. Comanda tehnică `python -m scripts.run_benchmarks` și documentația inițială din `docs/` sunt păstrate separat pentru dezvoltare și analiză.
+Coordonator: **Muntean Mihai, asist. univ.**
 
-Engleza rămâne o etapă viitoare. Versiunea de dispozitiv pentru Android și Windows este documentată în `device/README.md`. Detaliile actualizării și acoperirea cerințelor sunt în `docs/consumer-release.md`.
+Pentru o problemă sau o propunere, deschide un [tichet](https://github.com/Galath96/GetFit/issues). Pentru detalii despre componentele și materialele incluse, consultă [proveniența și licențele](docs/ATTRIBUTIONS.md).
