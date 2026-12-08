@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Dependențe Python
@@ -29,7 +29,23 @@ jobs:
       - name: Activele aplicației locale
         run: uv run python device/tools/prepare.py
       - name: Verificări Python
-        run: uv run pytest -q
+        run: uv run pytest -q --junitxml=pytest-results.xml
+      - name: Detaliile verificărilor Python
+        if: always()
+        shell: python
+        run: |
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path = Path('pytest-results.xml')
+          if path.exists():
+              for case in ET.parse(path).findall('.//testcase'):
+                  error = case.find('failure')
+                  if error is None:
+                      error = case.find('error')
+                  if error is not None:
+                      message = (error.text or error.get('message', ''))[:12000]
+                      message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                      print('::error title=' + case.get('name', 'pytest') + '::' + message)
       - name: Verificări JavaScript
         run: node --test device/tests/*.test.*
       - name: Stilul surselor aplicației
