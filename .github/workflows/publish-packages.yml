@@ -1,0 +1,53 @@
+name: Publicarea pachetelor verificate
+
+on:
+  workflow_dispatch:
+    inputs:
+      transfer_ref:
+        description: Ramura temporară cu pachetele pregătite
+        required: true
+        default: getfit-release-assets
+      tag:
+        description: Eticheta versiunii pregătite în Releases
+        required: true
+        default: v1.2.0
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.transfer_ref }}
+      - name: Reconstituie și verifică pachetele
+        shell: python
+        run: |
+          import hashlib, json
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          data = json.loads((root / 'manifest.json').read_text())
+          expected = {'GetFit-Android.apk', 'GetFit-Windows.zip', 'SHA256SUMS.txt'}
+          assert {item['name'] for item in data['files']} == expected
+          output = root / 'dist-release'
+          output.mkdir()
+          for item in data['files']:
+              target = output / item['name']
+              with target.open('wb') as stream:
+                  for name in item['parts']:
+                      part = (root / name).resolve()
+                      assert part.is_relative_to(root / 'packages')
+                      stream.write(part.read_bytes())
+              assert target.stat().st_size == item['bytes']
+              assert hashlib.file_digest(target.open('rb'), 'sha256').hexdigest() == item['sha256']
+              print(item['name'], item['sha256'])
+      - name: Atașează fișierele versiunii pregătite
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          gh release upload "$RELEASE_TAG" dist-release/GetFit-Android.apk dist-release/GetFit-Windows.zip dist-release/SHA256SUMS.txt --clobber

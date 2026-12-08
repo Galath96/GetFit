@@ -60,3 +60,5 @@ Varianta pentru navigator și SQLite este păstrată pentru compatibilitate și 
 5. Publică notele versiunii și verifică legăturile din README și QR.
 
 QR-ul pentru prezentare folosește `https://github.com/Galath96/GetFit/releases/latest`. Următoarea versiune publicată actualizează destinația, păstrând același QR.
+
+Pentru distribuirea unor pachete deja construite și semnate, fluxul manual **Publicarea pachetelor verificate** poate prelua o ramură temporară de transfer. El reconstituie fișierele, verifică dimensiunile și amprentele declarate și le atașează versiunii pregătite. Ramura de transfer este eliminată după verificarea încărcării; pachetele distribuite rămân în Releases.
