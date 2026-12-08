@@ -11,6 +11,7 @@ git clone https://github.com/Galath96/GetFit.git
 cd GetFit
 uv sync --frozen
 uv run python device/tools/prepare.py
+uv run python device/tools/build_windows_repair.py
 ```
 
 Catalogul, animațiile, rețetele și fotografiile sunt incluse în surse. `prepare.py` construiește `dist/device/web`, descarcă mediul Pyodide și dependențele sale și verifică integritatea fișierelor. Reimportarea documentului alimentar este opțională; instrucțiunile sunt în [ghidul pentru dispozitive](../device/README.md).
@@ -25,6 +26,8 @@ uv run ruff format --check getfit scripts migrations tests device
 ```
 
 Testele de interfață folosesc Chromium sau Google Chrome disponibil în `PATH`. Testul redării parțiale Android folosește `javac` și `java`. Testele folosesc date fictive și baze temporare.
+
+Navigatorul folosit pentru verificarea animațiilor trebuie să poată decoda H.264/MP4. În GitHub Actions este selectat Google Chrome. Constructorul `build_windows_repair.py` generează scriptul verificat de testele transferului pe Windows, inclusiv pe căi cu spații.
 
 Verificarea APK-ului semnat și a instalatorului exact este executată când pachetele respective sunt construite. Construirea pe Linux și testele automate completează probele pe dispozitive; nu le înlocuiesc.
 

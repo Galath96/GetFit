@@ -82,6 +82,7 @@ git clone https://github.com/Galath96/GetFit.git
 cd GetFit
 uv sync --frozen
 uv run python device/tools/prepare.py
+uv run python device/tools/build_windows_repair.py
 uv run pytest -q
 node --test device/tests/*.test.*
 ```

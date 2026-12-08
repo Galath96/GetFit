@@ -27,7 +27,16 @@ jobs:
       - name: Dependențe Python
         run: uv sync --frozen
       - name: Activele aplicației locale
-        run: uv run python device/tools/prepare.py
+        run: |
+          uv run python device/tools/prepare.py
+          uv run python device/tools/build_windows_repair.py
+      - name: Navigator cu suport pentru animațiile MP4
+        run: |
+          chrome=$(command -v google-chrome)
+          mkdir -p "$RUNNER_TEMP/getfit-browser"
+          ln -s "$chrome" "$RUNNER_TEMP/getfit-browser/chromium"
+          echo "$RUNNER_TEMP/getfit-browser" >> "$GITHUB_PATH"
+          "$chrome" --version
       - name: Verificări Python
         run: uv run pytest -q --junitxml=pytest-results.xml
       - name: Detaliile verificărilor Python
